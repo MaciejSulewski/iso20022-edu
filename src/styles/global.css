@@ -97,8 +97,9 @@
   .lesson li {
     @apply my-1;
   }
+  /* anywhere, not break-word: it also lets a table column shrink, so a long path does not widen the table */
   .lesson :not(pre) > code {
-    @apply rounded bg-surface px-1 py-0.5 text-[0.9em] break-words;
+    @apply rounded bg-surface px-1 py-0.5 text-[0.9em] wrap-anywhere;
   }
   .lesson pre {
     @apply overflow-x-auto rounded border border-line bg-surface p-3 text-sm;
