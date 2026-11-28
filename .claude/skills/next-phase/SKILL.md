@@ -18,7 +18,7 @@ The loop every build session runs. The rules are in `CLAUDE.md`; this file is th
 ## 2. Per task
 
 1. **Branch** `feat|fix|docs/t-NNN-slug` off an up-to-date main (the `t-NNN` part lets `check:ledger --prs` find it).
-2. **Decide the process** ([[ADR-011 Process per task]]): complex (new island, shared state, new data format) → `superpowers:brainstorming`, a short spec in `docs/superpowers/specs/`, then a plan. Simple → plan only. No live approval round is needed for design calls; mark each one **[call]** in the spec and list them in the session note.
+2. **Decide the process** ([[ADR-011 Process per task]]): complex (new island, shared state, new data format) → `superpowers:brainstorming`, a short spec in `docs/superpowers/specs/`, then a plan. Simple → plan only. No live approval round is needed for design calls; mark each one **[call]** in the spec and list them in the session note. A throwaway spike goes in a separate `git worktree`, not on the task branch: `git mv` stages at once, and the guard blocks undoing it with `git checkout --`.
 3. **Plan** with `superpowers:writing-plans` into `docs/superpowers/plans/YYYY-MM-DD-t-NNN-slug-plan.md` (Task N headings, global constraints block).
 4. **Run** `superpowers:subagent-driven-development`. Its scripts live in the plugin cache; use the newest version: `ls -td ~/.claude/plugins/cache/claude-plugins-official/superpowers/*/skills/subagent-driven-development/scripts | head -1`, then `task-brief` and `review-package` from there. Per plan task:
    - implementer: `subagent_type: implementer` (Sonnet; Opus for a hard island or a tricky race). Brief = task brief path + global constraints + the commit trailer from the session's attribution reminder.
@@ -29,7 +29,7 @@ The loop every build session runs. The rules are in `CLAUDE.md`; this file is th
 5. **Gates, yourself:** `npm run verify` on the branch head. Quote its table (each gate's exit code). Never rely only on a subagent's report. Run it in the background; never run two builds at once.
 6. **PR:** push the branch, `gh pr create --body-file <file>` (body: what, why, links to spec and plan, the Claude Code footer). Post the review result with `gh pr comment <N> --body-file <file>`: each review round, findings fixed, minors deferred. Write bodies and long commit messages to a scratch file with the Write tool (`git commit -F <file>`), not inline, so no shell quoting breaks them.
 7. **Ledger tick on the branch, before merging:** mark the line `[x]` (add the line first if the task had none), add `✅ YYYY-MM-DD` and `[PR #N](url)` plus a short outcome, move it to Done, commit `docs: tick T-NNN`, push. For a task that needs more PRs, name each merged PR on its still-open line instead. A docs-only commit after step 5 needs `npm run check:ledger` and a green CI `build`, not a second `verify`.
-8. **CI:** `gh pr checks <N> --watch --interval 30` (in the background). Never `sleep`, never `gh event listen`.
+8. **CI:** `gh pr checks <N> --watch --interval 30` (in the background). If it prints "no checks reported" (it started before the checks registered), watch the head commit's run instead: `gh run watch <run-id> --exit-status`. Never `sleep`, never `gh event listen`.
 9. **Merge** under the merge rule in `CLAUDE.md`: `gh pr merge <N> --merge` only when review is clean, CI `build` is green for the head commit and no `#me` task blocks it. Stacked PRs: base first. Then `git switch main && git pull --ff-only`.
 
 ## 3. Between tasks
