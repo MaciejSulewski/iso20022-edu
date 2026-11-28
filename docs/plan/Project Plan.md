@@ -54,7 +54,8 @@ iso20022-edu/
                                 # also lesson-tools (Start-here tools), reveal (DOM)
     components/                 # Preact islands: Workspace (owns selection, hash and details; ADR-014) with
                                 # AnnotatedXml, SchemaTree, ElementPanel; Palette (Ctrl+K on every page, ADR-015);
-                                # FlowPlayer; Quiz; StartHere. ui/: Button, Badge (.astro), Tabs, Sheet, ThemeToggle
+                                # FlowPlayer; Quiz; StartHere; FallbackNotice.astro (pl pages with English content).
+                                # ui/: Button, Badge (.astro), Tabs, Sheet, ThemeToggle
     i18n/ui.en.json, ui.pl.json # all UI text goes through t(key, locale); pl has every en key (t.test.ts)
     i18n/t.ts, i18n/locale.ts   # t(); Locale, localeFromParam, pageBase (page-link prefix), switchHref
     layouts/Base.astro          # header (language switch, hreflang), palette, footer with disclaimer and licences

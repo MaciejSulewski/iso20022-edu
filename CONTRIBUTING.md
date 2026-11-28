@@ -22,6 +22,7 @@ The project plan, task ledger and decisions live in the `docs/` folder (an Obsid
 
 - English lessons in `src/content/lessons/en/` define the set; a Polish lesson goes in `src/content/lessons/pl/` with the same file name (slug).
 - Copy the English frontmatter and keep `step`, `order` and `relatedElements` the same (`check-content` fails otherwise). Translate `title`, `summary` and the body; keep element paths, message ids, XML and code unchanged.
+- Keep links inside a lesson relative (as `follow-the-flow.md` does): an absolute `/iso20022-edu/...` link leads a Polish reader to English (`check-i18n` fails on it).
 - Untranslated lessons show the English text with a notice, so a partial translation never breaks the build. See `docs/decisions/ADR-022 Polish locale.md`.
 
 ## Reporting a content error
