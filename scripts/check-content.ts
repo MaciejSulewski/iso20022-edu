@@ -26,6 +26,8 @@ export type Input = {
   samples: (File & { xml?: string | undefined })[];
   /** name is the file name, data the front matter. */
   lessons?: File[];
+  /** Polish lessons; each must have an English twin in `lessons`. */
+  plLessons?: File[];
   flows?: File[];
   mappings?: File[];
   glossary?: File[];
@@ -41,6 +43,7 @@ export function checkContent({
   annotations,
   samples,
   lessons = [],
+  plLessons = [],
   flows = [],
   mappings = [],
   glossary = [],
@@ -181,6 +184,20 @@ export function checkContent({
         errors.push(
           `${f.name}: relatedElements "${p}" does not resolve in ${schema.id}`,
         );
+  }
+  for (const f of plLessons) {
+    const slug = f.name.replace(/\.md$/, "");
+    const twin = lessons.find((e) => e.name === f.name);
+    if (!twin) {
+      errors.push(`Polish lesson ${slug} has no English twin`);
+      continue;
+    }
+    const pl = parsed({ ...f, name: `pl/${f.name}` }, LessonSchema);
+    const en = LessonSchema.safeParse(twin.data).data;
+    if (!pl || !en) continue;
+    for (const k of ["step", "order", "relatedElements"] as const)
+      if (JSON.stringify(pl[k]) !== JSON.stringify(en[k]))
+        errors.push(`Polish lesson ${slug} differs from English in ${k}`);
   }
   const missingSteps = STEPS.filter((s) => !byStep.has(s));
   if (requireAllSteps)
@@ -472,22 +489,26 @@ if (import.meta.main) {
       "utf8",
     ),
   );
-  const lessonDir = dir("lessons/en");
-  const lessons = readdirSync(lessonDir)
-    .filter((n) => n.endsWith(".md"))
-    .flatMap((name) => {
-      const m = /^---\r?\n([\s\S]*?)\r?\n---/.exec(
-        readFileSync(new URL(name, lessonDir), "utf8"),
-      );
+  const loadLessons = (d: string) => {
+    const lessonDir = dir(d);
+    if (!existsSync(lessonDir)) return [];
+    return readdirSync(lessonDir)
+      .filter((n) => n.endsWith(".md"))
+      .flatMap((name) => {
+        const m = /^---\r?\n([\s\S]*?)\r?\n---/.exec(
+          readFileSync(new URL(name, lessonDir), "utf8"),
+        );
 
-      try {
-        if (!m) throw new Error("no front matter between --- lines");
-        return [{ name, data: parseYaml(m[1]!) }];
-      } catch (e) {
-        loadErrors.push(`${name}: parse error: ${(e as Error).message}`);
-        return [];
-      }
-    });
+        try {
+          if (!m) throw new Error("no front matter between --- lines");
+          return [{ name, data: parseYaml(m[1]!) }];
+        } catch (e) {
+          loadErrors.push(`${d}/${name}: parse error: ${(e as Error).message}`);
+          return [];
+        }
+      });
+  };
+  const lessons = loadLessons("lessons/en");
   const {
     errors,
     coverage,
@@ -503,6 +524,7 @@ if (import.meta.main) {
     annotations: load("annotations"),
     samples,
     lessons,
+    plLessons: loadLessons("lessons/pl"),
     flows: load("flows"),
     mappings: load("mappings"),
     glossary: load("glossary"),
