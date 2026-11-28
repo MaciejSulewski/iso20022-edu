@@ -78,7 +78,10 @@ try {
         .map((a) => new URL(a.getAttribute("href")!, location.href))
         .filter(
           (u) =>
-            u.origin === location.origin && !/\.[a-z0-9]+$/i.test(u.pathname),
+            u.origin === location.origin &&
+            !/\.(css|js|json|svg|png|ico|xml|txt|webmanifest)$/i.test(
+              u.pathname,
+            ),
         )
         .map((u) => u.pathname),
       switchTo: [...document.querySelectorAll("header a[hreflang]")].map(

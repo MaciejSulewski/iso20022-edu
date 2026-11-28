@@ -86,34 +86,34 @@ try {
         }
       }
       // The palette open: empty (no listbox rows), with element rows, and with a Pages row.
-      if (!pl) await tab.getByRole("button", { name: "Search" }).click();
-      for (const [stage, query, group] of pl
-        ? []
-        : ([
-            ["palette, empty", "", ""],
-            ["palette, elements", "Id", "Elements"],
-            ["palette, pages", "money", "Pages"],
-          ] as const)) {
-        await tab.getByRole("combobox").fill(query);
-        // the expected group must be listed before the scan (the empty state lists none)
-        await settled(
-          tab,
-          `${page} ${stage}: group shown`,
-          (g) =>
-            [...document.querySelectorAll("dialog[open] [role=group]")].some(
-              (e) => e.firstElementChild?.textContent === g,
-            ) || g === "",
-          (v) => v,
-          group,
-        );
-        const { violations } = await new AxeBuilder({ page: tab }).analyze();
-        console.log(
-          `${violations.length ? "FAIL" : "ok  "} ${page} (${width}px ${theme}, ${stage}): ${violations.length} violation(s)`,
-        );
-        for (const v of violations) {
-          bad++;
-          console.log(`  ${v.id} [${v.impact}] ${v.help}`);
-          for (const n of v.nodes) console.log(`    ${n.target.join(" ")}`);
+      if (!pl) {
+        await tab.getByRole("button", { name: "Search" }).click();
+        for (const [stage, query, group] of [
+          ["palette, empty", "", ""],
+          ["palette, elements", "Id", "Elements"],
+          ["palette, pages", "money", "Pages"],
+        ] as const) {
+          await tab.getByRole("combobox").fill(query);
+          // the expected group must be listed before the scan (the empty state lists none)
+          await settled(
+            tab,
+            `${page} ${stage}: group shown`,
+            (g) =>
+              [...document.querySelectorAll("dialog[open] [role=group]")].some(
+                (e) => e.firstElementChild?.textContent === g,
+              ) || g === "",
+            (v) => v,
+            group,
+          );
+          const { violations } = await new AxeBuilder({ page: tab }).analyze();
+          console.log(
+            `${violations.length ? "FAIL" : "ok  "} ${page} (${width}px ${theme}, ${stage}): ${violations.length} violation(s)`,
+          );
+          for (const v of violations) {
+            bad++;
+            console.log(`  ${v.id} [${v.impact}] ${v.help}`);
+            for (const n of v.nodes) console.log(`    ${n.target.join(" ")}`);
+          }
         }
       }
       await tab.context().close();
