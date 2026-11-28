@@ -1,9 +1,9 @@
 ---
 import { getCollection, getEntry } from "astro:content";
-import Base from "../../layouts/Base.astro";
-import { resolvePath } from "../../lib/resolver";
-import { t } from "../../i18n/t";
-import type { Schema } from "../../../scripts/schema-model";
+import Base from "../../../layouts/Base.astro";
+import { resolvePath } from "../../../lib/resolver";
+import { t } from "../../../i18n/t";
+import type { Schema } from "../../../../scripts/schema-model";
 
 export async function getStaticPaths() {
   return (await getCollection("glossary")).map((term) => ({
@@ -15,11 +15,11 @@ export async function getStaticPaths() {
 const { term } = Astro.props;
 const { plain, message, elements, related, lesson } = term.data;
 const base = import.meta.env.BASE_URL;
-const schemas = import.meta.glob("../../data/schema/*.json", {
+const schemas = import.meta.glob("../../../data/schema/*.json", {
   import: "default",
   eager: true,
 }) as unknown as Record<string, Schema>;
-const schema = schemas[`../../data/schema/${message}.json`];
+const schema = schemas[`../../../data/schema/${message}.json`];
 if (!schema) throw new Error(`Schema JSON missing for ${message}`);
 const defs = elements.map((path) => {
   const r = resolvePath(schema, path);

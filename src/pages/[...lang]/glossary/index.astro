@@ -1,8 +1,8 @@
 ---
 import { getCollection } from "astro:content";
-import Base from "../../layouts/Base.astro";
-import { sortTerms } from "../../lib/glossary";
-import { t } from "../../i18n/t";
+import Base from "../../../layouts/Base.astro";
+import { sortTerms } from "../../../lib/glossary";
+import { t } from "../../../i18n/t";
 
 const terms = sortTerms(
   (await getCollection("glossary")).map((g) => ({ ...g.data })),

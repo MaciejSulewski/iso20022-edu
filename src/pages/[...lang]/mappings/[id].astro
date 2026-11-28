@@ -1,7 +1,7 @@
 ---
 import { getCollection, getEntry } from "astro:content";
-import Base from "../../layouts/Base.astro";
-import { t } from "../../i18n/t";
+import Base from "../../../layouts/Base.astro";
+import { t } from "../../../i18n/t";
 
 export async function getStaticPaths() {
   return (await getCollection("mappings")).map((mapping) => ({

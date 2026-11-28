@@ -1,10 +1,10 @@
 ---
 import { getCollection } from "astro:content";
-import Base from "../layouts/Base.astro";
-import StartHere from "../components/StartHere";
-import { STEPS } from "../lib/content-schemas";
-import { toolHref } from "../lib/lesson-tools";
-import { t, type UiKey } from "../i18n/t";
+import Base from "../../layouts/Base.astro";
+import StartHere from "../../components/StartHere";
+import { STEPS } from "../../lib/content-schemas";
+import { toolHref } from "../../lib/lesson-tools";
+import { t, type UiKey } from "../../i18n/t";
 
 const base = import.meta.env.BASE_URL;
 const lessons = await getCollection("lessons");
