@@ -59,7 +59,7 @@ Polish bank staff can use the whole site with Polish menus, labels and buttons. 
 - A lesson page for a fallback lesson:
   - shows a notice in the page language ("This lesson is not yet available in Polish; it is shown in English."), worded in Polish;
   - wraps the lesson's title, summary and body in an element with `lang="en"`.
-- Other content on Polish pages (glossary, flows, quiz, mapping, changelog, workspace annotations, lesson titles in lists) stays English:
+- Other content on Polish pages (glossary, flows, quiz, mapping, changelog, workspace annotations, lesson titles inside Polish link text on flow, glossary, mapping and quiz pages) stays English:
   - a page whose main content is a single content entry (glossary term, flow, quiz, mapping, changelog) gets the same notice once, near the top, and `lang="en"` on the content container where the container holds only content text **[call]**;
   - islands that mix Polish labels with English content (workspace, flow player, quiz) get no `lang` override: a known limit, noted in the ADR. **[call]**
 - Pagefind indexes both languages; it splits indexes by `<html lang>` on its own. The palette on a Polish page searches the Polish index.

@@ -4,7 +4,7 @@ Status: accepted 2026-11-28.
 
 **Decision.** The site has a full Polish mirror under `/pl/`, with English kept unprefixed at `/`.
 
-- **Routing.** Every page except `404.astro` lives in `src/pages/[...lang]/`; each `getStaticPaths` emits `lang: undefined` (English) and `lang: "pl"`. The tree JSON endpoints stay outside. `src/i18n/locale.ts` holds `Locale`, `localeFromParam`, `pageBase(locale)` (the prefix for page links) and `switchHref` (the same page in the other locale). Asset and data URLs keep `BASE_URL`.
+- **Routing.** Every page except `404.astro` lives in `src/pages/[...lang]/` (dev/ui: English only); each `getStaticPaths` emits `lang: undefined` (English) and `lang: "pl"`. The tree JSON endpoints stay outside. `src/i18n/locale.ts` holds `Locale`, `localeFromParam`, `pageBase(locale)` (the prefix for page links) and `switchHref` (the same page in the other locale). Asset and data URLs keep `BASE_URL`.
 - **Strings.** `t(key, locale)` reads `ui.<locale>.json`. `ui.pl.json` has exactly the keys of `ui.en.json`, none empty, with the same `{placeholders}`; `t.test.ts` enforces this, so a missing Polish string fails `npm test` instead of falling back at runtime. Plural-sensitive strings use wording that does not depend on the number, so there is no plural engine.
 - **Language switch.** A plain header link with `hreflang` and a visible `<span lang>` ("Polski" or "English"), plus an sr-only hint. No `aria-label`, because a label that differs from the visible text fails axe's label-content-name-mismatch. `Base.astro` adds `<link rel="alternate" hreflang>` for both versions; its `twin` prop is false on 404 and the dev page, which have no twin.
 - **Lessons.** Lessons live in `src/content/lessons/<locale>/<slug>.md` (collection id `<locale>/<slug>`). The English set defines the lessons. `src/lib/lessons.ts` gives the `pl/<slug>` entry when it exists, else the `en/<slug>` entry with `fallback: true`. `check-content` requires every Polish lesson to have an English twin with the same slug, `step`, `order` and `relatedElements`.
@@ -15,7 +15,7 @@ Status: accepted 2026-11-28.
 
 **Consequences.**
 
-- Known limit: islands and link texts that mix Polish labels with English content titles (workspace, flow player, quiz, lesson titles in lists) get no `lang` override, so a screen reader reads those English titles with Polish pronunciation.
+- Known limit: islands and link texts that mix Polish labels with English content titles (workspace, flow player, quiz, lesson titles inside Polish link text on flow, glossary, mapping and quiz pages) get no `lang` override, so a screen reader reads those English titles with Polish pronunciation.
 - Not translated yet: glossary, flows, quiz, mapping, changelog, workspace annotations and five of the six lessons. ISO definitions stay in English, because they are official text. The dev primitives page is English only.
 - No redirect by browser language and no remembered choice.
 - A new UI key needs both a `ui.en.json` and a `ui.pl.json` entry. A translated lesson keeps its English twin's slug, `step`, `order` and `relatedElements`.
