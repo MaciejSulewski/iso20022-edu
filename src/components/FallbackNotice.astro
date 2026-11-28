@@ -1,0 +1,16 @@
+---
+// Notice on a Polish page that shows English content. Renders nothing in English.
+import { t } from "../i18n/t";
+import type { Locale } from "../i18n/locale";
+
+const { locale } = Astro.props as { locale: Locale };
+---
+
+{locale !== "en" && (
+  <p
+    class="mb-5 max-w-[65ch] rounded border border-line border-l-4 border-l-accent bg-surface p-3 text-sm"
+    data-pagefind-ignore
+  >
+    {t("lang.fallback", locale)}
+  </p>
+)}

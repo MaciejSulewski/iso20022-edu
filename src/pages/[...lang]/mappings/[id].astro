@@ -1,4 +1,5 @@
 ---
+import FallbackNotice from "../../../components/FallbackNotice.astro";
 import { getCollection } from "astro:content";
 import { resolveLessons } from "../../../lib/lessons";
 import Base from "../../../layouts/Base.astro";
@@ -41,14 +42,7 @@ const tables = [
 
 <Base locale={locale} title={title} description={summary}>
   <article class="mx-auto max-w-5xl px-4">
-    {locale !== "en" && (
-      <p
-        class="mb-5 max-w-[65ch] rounded border border-line border-l-4 border-l-accent bg-surface p-3 text-sm"
-        data-pagefind-ignore
-      >
-        {t("lang.fallback", locale)}
-      </p>
-    )}
+    <FallbackNotice locale={locale} />
     <h1 class="text-3xl leading-tight font-bold" lang={en}>
       {title}
     </h1>
@@ -133,7 +127,10 @@ const tables = [
                       <td class="p-3">
                         {row.note}
                         {"codes" in row && row.codes && (
-                          <ul class="mt-2 space-y-1" lang={en && locale}>
+                          <ul
+                            class="mt-2 space-y-1"
+                            lang={en ? locale : undefined}
+                          >
                             <li class="text-muted">
                               {t("mapping.codes", locale)}
                             </li>
@@ -147,7 +144,10 @@ const tables = [
                           </ul>
                         )}
                       </td>
-                      <td class="p-3 whitespace-nowrap" lang={en && locale}>
+                      <td
+                        class="p-3 whitespace-nowrap"
+                        lang={en ? locale : undefined}
+                      >
                         {row.sources.map((i, k) => (
                           <>
                             {k > 0 && ", "}

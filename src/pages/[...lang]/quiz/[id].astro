@@ -1,4 +1,5 @@
 ---
+import FallbackNotice from "../../../components/FallbackNotice.astro";
 import { getCollection } from "astro:content";
 import { resolveLessons } from "../../../lib/lessons";
 import Base from "../../../layouts/Base.astro";
@@ -22,7 +23,7 @@ const en = locale === "en" ? undefined : "en";
 const lessons = resolveLessons(await getCollection("lessons"), locale);
 const lessonBySlug = (slug: string) =>
   lessons.find((l) => l.slug === slug)?.entry;
-const lessonLink = async (id: string, key: "quiz.lesson" | "quiz.back") => {
+const lessonLink = (id: string, key: "quiz.lesson" | "quiz.back") => {
   const entry = lessonBySlug(id);
   if (!entry) throw new Error(`Lesson "${id}" missing for quiz ${quiz.id}`);
   return {
@@ -32,18 +33,16 @@ const lessonLink = async (id: string, key: "quiz.lesson" | "quiz.back") => {
       .replace("{title}", entry.data.title),
   };
 };
-const back = await lessonLink(lesson, "quiz.back");
-const questions = await Promise.all(
-  quiz.data.questions.map(async (q) => ({
-    id: q.id,
-    prompt: q.prompt,
-    options: q.options,
-    answer: q.answer,
-    explanation: q.explanation,
-    elements: q.elements,
-    lesson: q.lesson ? await lessonLink(q.lesson, "quiz.lesson") : undefined,
-  })),
-);
+const back = lessonLink(lesson, "quiz.back");
+const questions = quiz.data.questions.map((q) => ({
+  id: q.id,
+  prompt: q.prompt,
+  options: q.options,
+  answer: q.answer,
+  explanation: q.explanation,
+  elements: q.elements,
+  lesson: q.lesson ? lessonLink(q.lesson, "quiz.lesson") : undefined,
+}));
 const labels = {
   form: t("quiz.form", locale),
   check: t("quiz.check", locale),
@@ -59,14 +58,7 @@ const labels = {
 
 <Base locale={locale} title={title} description={summary}>
   <article class="mx-auto max-w-5xl px-4">
-    {locale !== "en" && (
-      <p
-        class="mb-5 max-w-[65ch] rounded border border-line border-l-4 border-l-accent bg-surface p-3 text-sm"
-        data-pagefind-ignore
-      >
-        {t("lang.fallback", locale)}
-      </p>
-    )}
+    <FallbackNotice locale={locale} />
     <h1 class="text-3xl leading-tight font-bold" lang={en}>
       {title}
     </h1>
