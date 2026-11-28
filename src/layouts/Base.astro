@@ -124,11 +124,11 @@ const ogImage = new URL(`${import.meta.env.BASE_URL}og.png`, Astro.site);
           <a
             class="rounded border border-line px-3 py-1 text-sm text-fg"
             href={switchHref(Astro.url.pathname, other)}
-            aria-label={t("lang.switch.label", locale)}
-            lang={other}
             hreflang={other}
           >
-            {t("lang.switch", locale)}
+            {/* the hint stays hidden text, not aria-label: the accessible name must contain the visible word */}
+            <span lang={other}>{t("lang.switch", locale)}</span>
+            <span class="sr-only"> ({t("lang.switch.label", locale)})</span>
           </a>
         )}
         <ThemeToggle client:load label={t("theme.toggle", locale)} />

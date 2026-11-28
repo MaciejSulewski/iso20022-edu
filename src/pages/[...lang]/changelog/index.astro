@@ -24,7 +24,10 @@ const en = locale === "en" ? undefined : "en";
 >
   <div class="mx-auto max-w-2xl px-4">
     {locale !== "en" && (
-      <p class="mb-5 max-w-[65ch] rounded border border-line border-l-4 border-l-accent bg-surface p-3 text-sm">
+      <p
+        class="mb-5 max-w-[65ch] rounded border border-line border-l-4 border-l-accent bg-surface p-3 text-sm"
+        data-pagefind-ignore
+      >
         {t("lang.fallback", locale)}
       </p>
     )}

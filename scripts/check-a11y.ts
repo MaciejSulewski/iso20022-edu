@@ -7,7 +7,9 @@ import { settled } from "./ui-wait.ts";
 
 const pages = (readdirSync(DIST, { recursive: true }) as string[])
   .filter((f) => f.endsWith(".html"))
-  .map((f) => f.replaceAll("\\", "/"));
+  .map((f) => f.replaceAll("\\", "/"))
+  // shortcut: Polish pages are skipped here; T-126 Task 4 scans them without the English interaction stages
+  .filter((f) => !f.startsWith("pl/"));
 
 const { server, url } = await serveDist();
 
