@@ -4,17 +4,37 @@ import { getCollection } from "astro:content";
 import ThemeToggle from "../components/ui/ThemeToggle";
 import Palette from "../components/Palette";
 import { t } from "../i18n/t";
+import { pageBase, switchHref, type Locale } from "../i18n/locale";
 
-const lang = Astro.currentLocale ?? "en";
+interface Props {
+  locale: Locale;
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+  pagefind?: boolean;
+  twin?: boolean; // false: no page in the other locale (404, dev), so no switch or hreflang
+}
 const {
+  locale,
   title,
-  description = t("site.description"),
+  description = t("site.description", locale),
   noindex = false,
   pagefind = !noindex, // false keeps the page out of the Pagefind index
+  twin = true,
 } = Astro.props;
-const fullTitle = title ? `${title} · ${t("site.title")}` : t("site.title");
+const fullTitle = title
+  ? `${title} · ${t("site.title", locale)}`
+  : t("site.title", locale);
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const base = import.meta.env.BASE_URL;
+const pages = pageBase(locale);
+const other: Locale = locale === "en" ? "pl" : "en";
+const alternates = twin
+  ? (["en", "pl"] as const).map((l) => ({
+      hreflang: l,
+      href: new URL(switchHref(Astro.url.pathname, l), Astro.site),
+    }))
+  : [];
 // messages that have a page (the ones with a sample); each also has a tree index
 const samples = await getCollection("samples");
 const messages = (await getCollection("messages"))
@@ -22,32 +42,32 @@ const messages = (await getCollection("messages"))
   .map((m) => ({
     id: m.id,
     name: m.data.name,
-    url: `${base}messages/${m.id}/`,
+    url: `${pages}messages/${m.id}/`,
     indexUrl: `${base}tree/${m.id}/index.json`,
   }));
 const labels = {
-  open: t("palette.open"),
-  shortcut: t("palette.shortcut"),
-  shortcutMac: t("palette.shortcut.mac"),
-  title: t("palette.title"),
-  input: t("palette.input"),
-  hint: t("palette.hint"),
-  groupElements: t("palette.group.elements"),
-  groupPages: t("palette.group.pages"),
-  retry: t("palette.retry"),
+  open: t("palette.open", locale),
+  shortcut: t("palette.shortcut", locale),
+  shortcutMac: t("palette.shortcut.mac", locale),
+  title: t("palette.title", locale),
+  input: t("palette.input", locale),
+  hint: t("palette.hint", locale),
+  groupElements: t("palette.group.elements", locale),
+  groupPages: t("palette.group.pages", locale),
+  retry: t("palette.retry", locale),
   status: {
-    "palette.count": t("palette.count"),
-    "palette.count.one": t("palette.count.one"),
-    "palette.none": t("palette.none"),
-    "palette.showing": t("palette.showing"),
-    "palette.loading": t("palette.loading"),
-    "palette.error": t("palette.error"),
+    "palette.count": t("palette.count", locale),
+    "palette.count.one": t("palette.count.one", locale),
+    "palette.none": t("palette.none", locale),
+    "palette.showing": t("palette.showing", locale),
+    "palette.loading": t("palette.loading", locale),
+    "palette.error": t("palette.error", locale),
   },
 };
 const ogImage = new URL(`${import.meta.env.BASE_URL}og.png`, Astro.site);
 ---
 
-<html lang={lang}>
+<html lang={locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
@@ -67,18 +87,24 @@ const ogImage = new URL(`${import.meta.env.BASE_URL}og.png`, Astro.site);
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {alternates.map((a) => (
+      <link rel="alternate" hreflang={a.hreflang} href={a.href} />
+    ))}
+    {twin && (
+      <link rel="alternate" hreflang="x-default" href={alternates[0]!.href} />
+    )}
     <link
       rel="icon"
       type="image/svg+xml"
       href={`${import.meta.env.BASE_URL}favicon.svg`}
     />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content={t("site.title")} />
+    <meta property="og:site_name" content={t("site.title", locale)} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:alt" content={t("site.og_alt")} />
+    <meta property="og:image:alt" content={t("site.og_alt", locale)} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
@@ -86,7 +112,7 @@ const ogImage = new URL(`${import.meta.env.BASE_URL}og.png`, Astro.site);
   </head>
   <body>
     <header class="flex items-center justify-between gap-4 p-4">
-      <a href={import.meta.env.BASE_URL}>{t("site.title")}</a>
+      <a href={pages}>{t("site.title", locale)}</a>
       <div class="flex items-center gap-2">
         <Palette
           client:idle
@@ -94,7 +120,18 @@ const ogImage = new URL(`${import.meta.env.BASE_URL}og.png`, Astro.site);
           pagefindUrl={`${base}pagefind/pagefind.js`}
           labels={labels}
         />
-        <ThemeToggle client:load label={t("theme.toggle")} />
+        {twin && (
+          <a
+            class="rounded border border-line px-3 py-1 text-sm text-fg"
+            href={switchHref(Astro.url.pathname, other)}
+            aria-label={t("lang.switch.label", locale)}
+            lang={other}
+            hreflang={other}
+          >
+            {t("lang.switch", locale)}
+          </a>
+        )}
+        <ThemeToggle client:load label={t("theme.toggle", locale)} />
       </div>
     </header>
     <main
@@ -105,22 +142,22 @@ const ogImage = new URL(`${import.meta.env.BASE_URL}og.png`, Astro.site);
       <slot />
     </main>
     <footer class="mx-4 mt-8 mb-4 border-t border-line pt-4 text-sm text-muted">
-      <p>{t("footer.disclaimer")}</p>
+      <p>{t("footer.disclaimer", locale)}</p>
       <p class="mt-2 flex flex-wrap gap-x-4 gap-y-1">
         <a
           class="underline hover:text-fg"
           href="https://github.com/MaciejSulewski/iso20022-edu/blob/main/LICENSE"
         >
-          {t("footer.code_licence")}
+          {t("footer.code_licence", locale)}
         </a>
         <a
           class="underline hover:text-fg"
           href="https://github.com/MaciejSulewski/iso20022-edu/blob/main/CONTENT-LICENSE"
         >
-          {t("footer.content_licence")}
+          {t("footer.content_licence", locale)}
         </a>
-        <a class="underline hover:text-fg" href={`${base}changelog/`}>
-          {t("footer.changelog")}
+        <a class="underline hover:text-fg" href={`${pages}changelog/`}>
+          {t("footer.changelog", locale)}
         </a>
       </p>
     </footer>

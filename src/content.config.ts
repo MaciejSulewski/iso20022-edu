@@ -30,8 +30,9 @@ export const collections = {
   }),
   lessons: defineCollection({
     loader: glob({
-      pattern: "*.md",
-      base: "src/content/lessons/en",
+      // id is <locale>/<slug>
+      pattern: "*/*.md",
+      base: "src/content/lessons",
       generateId: ({ entry }) => entry.replace(/\.md$/, ""),
     }),
     schema: LessonSchema,
