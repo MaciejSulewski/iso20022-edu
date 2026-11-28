@@ -7,9 +7,7 @@ import { settled } from "./ui-wait.ts";
 
 const pages = (readdirSync(DIST, { recursive: true }) as string[])
   .filter((f) => f.endsWith(".html"))
-  .map((f) => f.replaceAll("\\", "/"))
-  // shortcut: Polish pages are skipped here; T-126 Task 4 scans them without the English interaction stages
-  .filter((f) => !f.startsWith("pl/"));
+  .map((f) => f.replaceAll("\\", "/"));
 
 const { server, url } = await serveDist();
 
@@ -17,12 +15,19 @@ const browser = await chromium.launch();
 let bad = 0;
 try {
   for (const page of pages) {
-    for (const [width, theme] of [
-      [1280, "light"],
-      [1280, "dark"],
-      [390, "light"],
-      [390, "dark"],
-    ] as const) {
+    // Polish pages: two views, no interaction stages (the stages find controls by their English names)
+    const pl = page.startsWith("pl/");
+    for (const [width, theme] of pl
+      ? ([
+          [1280, "light"],
+          [390, "dark"],
+        ] as const)
+      : ([
+          [1280, "light"],
+          [1280, "dark"],
+          [390, "light"],
+          [390, "dark"],
+        ] as const)) {
       const tab = await (
         await browser.newContext({ viewport: { width, height: 800 } })
       ).newPage();
@@ -81,12 +86,14 @@ try {
         }
       }
       // The palette open: empty (no listbox rows), with element rows, and with a Pages row.
-      await tab.getByRole("button", { name: "Search" }).click();
-      for (const [stage, query, group] of [
-        ["palette, empty", "", ""],
-        ["palette, elements", "Id", "Elements"],
-        ["palette, pages", "money", "Pages"],
-      ] as const) {
+      if (!pl) await tab.getByRole("button", { name: "Search" }).click();
+      for (const [stage, query, group] of pl
+        ? []
+        : ([
+            ["palette, empty", "", ""],
+            ["palette, elements", "Id", "Elements"],
+            ["palette, pages", "money", "Pages"],
+          ] as const)) {
         await tab.getByRole("combobox").fill(query);
         // the expected group must be listed before the scan (the empty state lists none)
         await settled(
