@@ -1,0 +1,89 @@
+---
+import FallbackNotice from "../../../components/FallbackNotice.astro";
+import { getCollection } from "astro:content";
+import { resolveLessons } from "../../../lib/lessons";
+import Base from "../../../layouts/Base.astro";
+import Quiz from "../../../components/Quiz";
+import { t } from "../../../i18n/t";
+import { localeFromParam, pageBase } from "../../../i18n/locale";
+
+export async function getStaticPaths() {
+  const all = await getCollection("quizzes");
+  return [undefined, "pl"].flatMap((lang) =>
+    all.map((quiz) => ({ params: { lang, id: quiz.id }, props: { quiz } })),
+  );
+}
+
+const { quiz } = Astro.props;
+const { title, summary, message, lesson } = quiz.data;
+const locale = localeFromParam(Astro.params.lang);
+const pages = pageBase(locale);
+// English-only content on a Polish page
+const en = locale === "en" ? undefined : "en";
+const lessons = resolveLessons(await getCollection("lessons"), locale);
+const lessonBySlug = (slug: string) =>
+  lessons.find((l) => l.slug === slug)?.entry;
+const lessonLink = (id: string, key: "quiz.lesson" | "quiz.back") => {
+  const entry = lessonBySlug(id);
+  if (!entry) throw new Error(`Lesson "${id}" missing for quiz ${quiz.id}`);
+  return {
+    href: `${pages}lessons/${id}/`,
+    text: t(key, locale)
+      .replace("{n}", String(entry.data.order))
+      .replace("{title}", entry.data.title),
+  };
+};
+const back = lessonLink(lesson, "quiz.back");
+const questions = quiz.data.questions.map((q) => ({
+  id: q.id,
+  prompt: q.prompt,
+  options: q.options,
+  answer: q.answer,
+  explanation: q.explanation,
+  elements: q.elements,
+  lesson: q.lesson ? lessonLink(q.lesson, "quiz.lesson") : undefined,
+}));
+const labels = {
+  form: t("quiz.form", locale),
+  check: t("quiz.check", locale),
+  retry: t("quiz.retry", locale),
+  score: t("quiz.score", locale),
+  right: t("quiz.right", locale),
+  wrong: t("quiz.wrong", locale),
+  skipped: t("quiz.skipped", locale),
+  answerIs: t("quiz.answerIs", locale),
+  elements: t("quiz.elements", locale),
+};
+---
+
+<Base locale={locale} title={title} description={summary}>
+  <article class="mx-auto max-w-5xl px-4">
+    <FallbackNotice locale={locale} />
+    <h1 class="text-3xl leading-tight font-bold" lang={en}>
+      {title}
+    </h1>
+    <p class="mt-3 max-w-[65ch] text-lg text-muted" lang={en}>
+      {summary}
+    </p>
+    <p class="mt-5 max-w-[65ch] rounded border border-line border-l-4 border-l-accent bg-surface p-3 text-sm">
+      {t("quiz.draft", locale)}
+    </p>
+    <p class="mt-5 max-w-[65ch]">{t("quiz.intro", locale)}</p>
+
+    <div class="mt-8">
+      <Quiz
+        client:load
+        questions={questions}
+        labels={labels}
+        elementBase={`${pages}messages/${message}/`}
+      />
+    </div>
+
+    <p class="mt-10">
+      <a href={back.href}>{back.text}</a>
+    </p>
+    <p class="mt-10 border-t border-line pt-4">
+      <a href={`${pages}lessons/`}>{t("lesson.all", locale)}</a>
+    </p>
+  </article>
+</Base>

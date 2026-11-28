@@ -251,6 +251,32 @@ test("a step without a lesson is an error only when required", () => {
   );
 });
 
+test("a Polish lesson needs an English twin", () => {
+  const i = {
+    ...withLessons(lessonFile("a.md", "lesson", 1)),
+    plLessons: [lessonFile("b.md", "lesson", 1)],
+  };
+  assert.match(errs(i), /Polish lesson b has no English twin/);
+});
+
+test("a Polish lesson must keep its twin's order", () => {
+  const i = {
+    ...withLessons(lessonFile("a.md", "lesson", 1)),
+    plLessons: [lessonFile("a.md", "lesson", 2)],
+  };
+  assert.match(errs(i), /Polish lesson a differs from English in order/);
+});
+
+test("a Polish lesson with the same step, order and relatedElements passes", () => {
+  const pl = lessonFile("a.md", "lesson", 1);
+  pl.data.title = "Polski tytuł";
+  const i = {
+    ...withLessons(lessonFile("a.md", "lesson", 1)),
+    plLessons: [pl],
+  };
+  assert.deepEqual(checkContent(i).errors, []);
+});
+
 const flowFile = () => ({
   name: "f.yaml",
   data: {

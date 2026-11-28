@@ -7,6 +7,7 @@ export type Step = {
   href: string;
   lessonHref?: string | undefined;
   lessonTitle?: string | undefined;
+  lessonLang?: string | undefined; // "en" when the title is an English fallback on a Polish page
 };
 type Labels = {
   progress: string; // contains {done} and {total}
@@ -94,7 +95,9 @@ export default function StartHere({
                 {/* step 1's tool is its lesson: one link, not two */}
                 {s.lessonHref && s.lessonHref !== s.href && (
                   <a href={s.lessonHref} class="mt-1 mr-4 inline-block text-sm">
-                    {labels.lesson.replace("{title}", s.lessonTitle ?? "")}
+                    {labels.lesson.split("{title}")[0]}
+                    <span lang={s.lessonLang}>{s.lessonTitle}</span>
+                    {labels.lesson.split("{title}")[1]}
                   </a>
                 )}
                 <a href={s.href} class="mt-1 inline-block text-sm">

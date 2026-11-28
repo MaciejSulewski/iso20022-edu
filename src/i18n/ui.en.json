@@ -203,5 +203,8 @@
   "quiz.answerIs": "The right answer: {answer}",
   "quiz.elements": "Look at it in the workspace",
   "quiz.lesson": "Read lesson {n}: {title}",
-  "quiz.back": "Back to lesson {n}: {title}"
+  "quiz.back": "Back to lesson {n}: {title}",
+  "lang.switch": "Polski",
+  "lang.switch.label": "Read this page in Polish",
+  "lang.fallback": "This content is not yet available in Polish; it is shown in English."
 }

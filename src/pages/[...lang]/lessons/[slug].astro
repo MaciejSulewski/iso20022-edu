@@ -1,0 +1,127 @@
+---
+import FallbackNotice from "../../../components/FallbackNotice.astro";
+import { getCollection, render } from "astro:content";
+import Base from "../../../layouts/Base.astro";
+import {
+  WORKSPACE_ID,
+  toolHref,
+  toolLabelKey,
+} from "../../../lib/lesson-tools";
+import { STEPS } from "../../../lib/content-schemas";
+import { resolveLessons } from "../../../lib/lessons";
+import { t } from "../../../i18n/t";
+import { localeFromParam, pageBase } from "../../../i18n/locale";
+
+export async function getStaticPaths() {
+  const all = await getCollection("lessons");
+  return [undefined, "pl"].flatMap((lang) => {
+    const lessons = resolveLessons(all, localeFromParam(lang));
+    return lessons.map((lesson, i) => ({
+      params: { lang, slug: lesson.slug },
+      props: { lesson, prev: lessons[i - 1], next: lessons[i + 1] },
+    }));
+  });
+}
+
+const { lesson, prev, next } = Astro.props;
+const { Content } = await render(lesson.entry);
+const { title, summary, step, order, relatedElements, sources } =
+  lesson.entry.data;
+const locale = localeFromParam(Astro.params.lang);
+const pages = pageBase(locale);
+// lang="en" only where a Polish page shows an English fallback
+const langOf = (l: { fallback: boolean } | undefined) =>
+  locale !== "en" && l?.fallback ? "en" : undefined;
+const tool = toolHref(step, pages);
+---
+
+<Base locale={locale} title={title} description={summary}>
+  <article class="mx-auto max-w-2xl px-4">
+    {langOf(lesson) && <FallbackNotice locale={locale} />}
+    <p class="text-sm text-muted">
+      {t("lesson.step", locale)
+        .replace("{n}", String(order))
+        .replace("{total}", String(STEPS.length))}
+    </p>
+    <h1 class="mt-1 text-3xl leading-tight font-bold" lang={langOf(lesson)}>
+      {title}
+    </h1>
+    <p class="mt-3 text-lg text-muted" lang={langOf(lesson)}>
+      {summary}
+    </p>
+    <p class="mt-5 rounded border border-line border-l-4 border-l-accent bg-surface p-3 text-sm">
+      {t("lesson.draft", locale)}
+    </p>
+
+    <div class="lesson mt-6" lang={langOf(lesson)}>
+      <Content />
+    </div>
+
+    {relatedElements.length > 0 && (
+      <section class="mt-10" aria-labelledby="related">
+        <h2 id="related" class="text-xl font-semibold">
+          {t("lesson.related", locale)}
+        </h2>
+        <ul class="mt-3 flex flex-wrap gap-2">
+          {relatedElements.map((path) => (
+            <li>
+              <a
+                class="inline-block rounded border border-line px-2 py-1 font-mono text-sm break-all"
+                href={`${pages}messages/${WORKSPACE_ID}/#${path}`}
+              >
+                {path}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {tool && (
+      <p class="mt-6">
+        <a href={tool}>{t(toolLabelKey(step), locale)}</a>
+      </p>
+    )}
+
+    <section class="mt-10" aria-labelledby="sources">
+      <h2 id="sources" class="text-xl font-semibold">
+        {t("lesson.sources", locale)}
+      </h2>
+      <ul class="mt-3 list-disc space-y-2 pl-6 text-sm">
+        {sources.map((s) => (
+          <li>
+            <a href={s.url} class="break-words">
+              {s.title}
+            </a>{" "}
+            <span class="text-muted">
+              ({t("lesson.retrieved", locale).replace("{date}", s.retrieved)})
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <nav
+      aria-label={t("lesson.nav", locale)}
+      class="mt-10 flex flex-wrap justify-between gap-4 border-t border-line pt-4"
+    >
+      {prev ? (
+        <a href={`${pages}lessons/${prev.slug}/`} rel="prev">
+          {t("lesson.prev", locale)}:{" "}
+          <span lang={langOf(prev)}>{prev.entry.data.title}</span>
+        </a>
+      ) : (
+        <span />
+      )}
+      {next && (
+        <a href={`${pages}lessons/${next.slug}/`} rel="next">
+          {t("lesson.next", locale)}:{" "}
+          <span lang={langOf(next)}>{next.entry.data.title}</span>
+        </a>
+      )}
+    </nav>
+    <p class="mt-4">
+      <a href={`${pages}lessons/`}>{t("lesson.all", locale)}</a>
+    </p>
+  </article>
+</Base>
