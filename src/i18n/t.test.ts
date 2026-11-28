@@ -9,7 +9,8 @@ test("t returns the English string", () => {
 });
 
 test("t returns the Polish string", () => {
-  assert.equal(t("site.title", "pl"), pl["site.title"]);
+  assert.notEqual(pl["notfound.title"], en["notfound.title"]);
+  assert.equal(t("notfound.title", "pl"), pl["notfound.title"]);
 });
 
 test("t throws on a missing key", () => {

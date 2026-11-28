@@ -30,4 +30,5 @@ test("switchHref moves a path between locales", () => {
     switchHref("/iso20022-edu/glossary/", "en", base),
     "/iso20022-edu/glossary/",
   );
+  assert.throws(() => switchHref("/other/", "pl", base), /outside base/);
 });

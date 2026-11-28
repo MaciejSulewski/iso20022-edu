@@ -22,6 +22,8 @@ export function switchHref(
   to: Locale,
   base: string = import.meta.env?.BASE_URL,
 ): string {
+  if (!pathname.startsWith(base))
+    throw new Error(`Path ${pathname} is outside base ${base}`);
   const rest = pathname.slice(base.length);
   const tail = rest === "pl" || rest.startsWith("pl/") ? rest.slice(3) : rest;
   return pageBase(to, base) + tail;
