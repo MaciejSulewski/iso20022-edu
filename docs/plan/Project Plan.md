@@ -34,7 +34,7 @@ Repo: `MaciejSulewski/iso20022-edu` on GitHub (Phase 0 is done). Plans and docs 
 ## 2. Repository structure (code map)
 ```
 iso20022-edu/
-  astro.config.mjs              # static output, base /iso20022-edu/, i18n en
+  astro.config.mjs              # static output, base /iso20022-edu/, i18n en + pl ([[ADR-022 Polish locale]])
   schemas/                      # official ISO pacs XSDs, unmodified ([[ADR-013 Commit the XSDs]]); THIRD-PARTY-NOTICES.md at the root
   src/
     content.config.ts           # collections, wired to the zod schemas in lib/content-schemas.ts
@@ -44,20 +44,24 @@ iso20022-edu/
       messages/<id>.yaml        # name, purpose, sources, lastReviewed
       annotations/<id>.yaml     # overlay: byPath, byType, codes
       samples/*.xml + *.yaml    # synthetic samples; `order` picks the default
-      lessons/en/*.md           # [[ADR-016 Lessons as Markdown content]]
+      lessons/<locale>/*.md     # en defines the set; pl/<slug> needs an en twin ([[ADR-016 Lessons as Markdown content]], [[ADR-022 Polish locale]])
       flows/*.yaml              # [[ADR-017 Flows as YAML content]]
       mappings/*.yaml           # MT 103 -> pacs.008
       glossary/*.yaml           # one term per file, [[ADR-018 Glossary as YAML content]]
       quizzes/*.yaml            # [[ADR-019 Quiz as YAML content]]
     lib/                        # unit-tested: resolver, schema-tree, xml-tree, xml-view, tree-view, workspace, palette,
-                                # flow, glossary, quiz (score), content-schemas; also lesson-tools (Start-here tools), reveal (DOM)
+                                # flow, glossary, quiz (score), content-schemas, lessons (locale resolver with English fallback);
+                                # also lesson-tools (Start-here tools), reveal (DOM)
     components/                 # Preact islands: Workspace (owns selection, hash and details; ADR-014) with
                                 # AnnotatedXml, SchemaTree, ElementPanel; Palette (Ctrl+K on every page, ADR-015);
                                 # FlowPlayer; Quiz; StartHere. ui/: Button, Badge (.astro), Tabs, Sheet, ThemeToggle
-    i18n/ui.en.json, i18n/t.ts  # all UI text goes through t()
-    layouts/Base.astro          # header, palette, footer with disclaimer and licences
-    pages/                      # index (Start here), messages/[id]/[...sample] (the workspace), lessons/, flows/[id],
-                                # mappings/[id] (static), glossary/ (static), quiz/[id], 404, dev/ui (primitives showcase),
+    i18n/ui.en.json, ui.pl.json # all UI text goes through t(key, locale); pl has every en key (t.test.ts)
+    i18n/t.ts, i18n/locale.ts   # t(); Locale, localeFromParam, pageBase (page-link prefix), switchHref
+    layouts/Base.astro          # header (language switch, hreflang), palette, footer with disclaimer and licences
+    pages/[...lang]/            # every page twice, at / (en) and /pl/: index (Start here), messages/[id]/[...sample]
+                                # (the workspace), lessons/, flows/[id], mappings/[id] (static), glossary/ (static), quiz/[id],
+                                # changelog/, dev/ui (primitives showcase, English only)
+    pages/                      # 404 (English only),
                                 # tree/[id]/index.json and tree/[id]/types/[type].json (static tree data, no page)
     styles/global.css           # Tailwind import, design tokens, dark mode
   scripts/

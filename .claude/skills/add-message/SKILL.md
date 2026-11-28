@@ -34,6 +34,7 @@ npm run import-xsd -- schemas/<id>.xsd src/data/schema src/data/erepository/<id>
 - **Glossary terms:** new terms for elements only this message has, in `src/content/glossary/`.
 - **Links:** to and from related lessons or flows, where they exist.
 - **Sources:** every new source goes in `docs/sources.md`.
+- **UI strings:** a new key in `src/i18n/ui.en.json` needs a `src/i18n/ui.pl.json` entry with the same `{placeholders}` (`npm test` fails otherwise). Content stays English and falls back on Polish pages ([[ADR-022 Polish locale]]).
 
 ## 3. Checks and review
 

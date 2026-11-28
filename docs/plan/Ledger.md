@@ -40,6 +40,7 @@ Order: T-112 first, then one message per task with the `add-message` skill (each
 - [ ] T-124 Multi-message flows as flow YAML: reject (pacs.002), return (pacs.004), cancellation (camt.056 and camt.029), initiation to statement (pain.001 to camt.053/054). Done when: each flow page steps through every message, links its workspace sample, and check-content resolves every message and path #agent #stage/2
 - [ ] T-125 Review the multi-message flows for accuracy #me #stage/2
 - [ ] T-126 Polish locale: `pl` UI strings, a language switch, English fallback for untranslated content. Complex: spec first. Done when: every UI string has a `pl` entry, one lesson is in Polish, and missing translations fall back to English with no build error #agent #stage/2
+- [ ] T-128 Review the Polish UI strings and the Polish lesson what-is-pacs008 #me #stage/2
 
 ## Done
 - [x] T-127 Changelog page (maintenance step 8) from a checked content file. Done when: `/changelog/` lists dated entries and [[maintenance]] step 8 points to it #agent #stage/2 ✅ 2026-11-25 [PR #69](https://github.com/MaciejSulewski/iso20022-edu/pull/69) (one YAML file per entry in `src/content/changelog/`, four seed entries from the ledger, footer link on every page, `check-changelog.ts`; [[ADR-021 Changelog as YAML content]])
@@ -125,3 +126,4 @@ Order: T-112 first, then one message per task with the `add-message` skill (each
 - [[ADR-019 Quiz as YAML content]]
 - [[ADR-020 Delegated merging and session loop]]
 - [[ADR-021 Changelog as YAML content]]
+- [[ADR-022 Polish locale]]
