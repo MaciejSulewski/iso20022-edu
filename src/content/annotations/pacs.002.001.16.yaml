@@ -62,7 +62,7 @@ byPath:
     explanation:
       en: The status code for this one payment, for example whether it was accepted or rejected. It is optional.
     notes:
-      en: "The codes come from a separate external code set for transaction status, which is not in the schema. The schema's rules only use RJCT (Rejected) at this level: it must not appear when the group status is an acceptance or PDNG, and it must appear when the group status is RJCT. The sample uses ACCP, the same code as its group status. By its name (AcceptedCustomerProfile) the payment passed a profile check. That is not the same as settled; the rules list ACSC (AcceptedSettlementCompleted) as a separate code."
+      en: "The codes come from a separate external code set for transaction status, which is not in the schema. The schema's rules only use RJCT (Rejected) at this level: it must not appear when the group status is an acceptance or PDNG, and it is the only code allowed when the group status is RJCT. The sample uses ACCP, the same code as its group status. By its name (AcceptedCustomerProfile) the payment passed a profile check. That is not the same as settled; the rules list ACSC (AcceptedSettlementCompleted) as a separate code."
     examples:
       - ACCP
       - RJCT
