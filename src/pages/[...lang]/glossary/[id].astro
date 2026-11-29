@@ -70,7 +70,7 @@ if (lesson && !lessonEntry)
         {t("glossary.official", locale)}
       </h2>
       <p class="mt-2 max-w-[65ch] text-sm text-muted">
-        {t("glossary.official.note", locale)}
+        {t("glossary.official.note", locale).replace("{message}", message)}
       </p>
       <dl class="mt-4 space-y-4" lang={en}>
         {defs.map((d) => (

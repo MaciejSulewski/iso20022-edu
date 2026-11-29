@@ -15,9 +15,18 @@ type Term = { id: string; term: string; message: string; elements: string[] };
 const terms = readdirSync(DIR)
   .filter((f) => f.endsWith(".yaml"))
   .map((f) => parseYaml(readFileSync(`${DIR}/${f}`, "utf8")) as Term);
-const schema = JSON.parse(
-  readFileSync("src/data/schema/pacs.008.001.14.json", "utf8"),
-) as Schema;
+const schemas = new Map<string, Schema>();
+const schemaOf = (message: string) => {
+  if (!schemas.has(message))
+    schemas.set(
+      message,
+      JSON.parse(
+        readFileSync(`src/data/schema/${message}.json`, "utf8"),
+      ) as Schema,
+    );
+  return schemas.get(message)!;
+};
+const schema = schemaOf("pacs.008.001.14");
 const WS = `${url}messages/pacs.008.001.14/`;
 const SM = "GrpHdr/SttlmInf/SttlmMtd";
 const smTerm = terms.find((t) => t.elements.includes(SM))!;
@@ -114,7 +123,9 @@ try {
     const [path, frag] = l.split("#");
     const r = await g.request.get(new URL(path!, url).href);
     if (r.status() !== 200) badStatus.push(`${path} ${r.status()}`);
-    if (frag && !resolvePath(schema, frag)) badPath.push(frag);
+    const message = path!.match(/\/messages\/([^/]+)\//)?.[1];
+    if (frag && !(message && resolvePath(schemaOf(message), frag)))
+      badPath.push(l);
   }
   check(
     all.size > terms.length && badStatus.length === 0,
@@ -167,7 +178,46 @@ try {
     (s) => s.path === `${BASE}glossary/${smTerm.id}/` && s.h1 === smTerm.term,
   );
 
-  // (d) an element with no term has no Glossary section
+  // (d) a term of another message: official text from its own schema, links to its own workspace and back
+  const ps = terms.find((t) => t.id === "payment-status")!;
+  const psDefs = ps.elements.map((p) => ({
+    path: p,
+    def: resolvePath(schemaOf(ps.message), p)!.definition!,
+  }));
+  const pp = await open(1280, `${url}glossary/${ps.id}/`);
+  await settle(
+    pp,
+    `/glossary/${ps.id}/ shows the ${ps.message} definitions and links to its workspace`,
+    () =>
+      [...document.querySelectorAll("#official ~ dl > div")].map((d) => ({
+        href: d.querySelector("a")?.getAttribute("href") ?? "",
+        def: d.querySelectorAll("dd")[1]?.textContent ?? "",
+      })),
+    (rows) =>
+      JSON.stringify(rows) ===
+      JSON.stringify(
+        psDefs.map((d) => ({
+          href: `${BASE}messages/${ps.message}/#${d.path}`,
+          def: d.def,
+        })),
+      ),
+  );
+  const TX = "TxInfAndSts/TxSts";
+  const pw = await open(1280, `${url}messages/${ps.message}/#${TX}`);
+  await settle(
+    pw,
+    `1280: the ${ps.message} Details pane for ${TX} links to /glossary/${ps.id}/`,
+    () => {
+      const h = [...document.querySelectorAll("section > h3")].find(
+        (x) => x.textContent === "Glossary",
+      );
+      const a = h?.parentElement?.querySelector("a");
+      return { text: a?.textContent ?? null, href: a?.getAttribute("href") };
+    },
+    (s) => s.text === ps.term && s.href === `${BASE}glossary/${ps.id}/`,
+  );
+
+  // (e) an element with no term has no Glossary section
   const n = await open(1280, `${WS}#${FREE}`);
   await settle(
     n,
@@ -189,7 +239,7 @@ try {
     FREE,
   );
 
-  // (e) no sideways scroll at 390px
+  // (f) no sideways scroll at 390px
   for (const to of [`${url}glossary/`, `${url}glossary/${smTerm.id}/`]) {
     const m = await open(390, to);
     await settle(

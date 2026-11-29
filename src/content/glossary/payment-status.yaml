@@ -1,0 +1,14 @@
+id: payment-status
+term: Payment status
+plain: >-
+  A short code a bank sends back in a status report to say how a payment it received is doing, for example accepted, pending or rejected. It can be given once for the whole original message and once for each payment in it. The codes come from a code set published outside the schema, and not every accepted code means the money has settled.
+message: pacs.002.001.16
+elements:
+  - TxInfAndSts/TxSts
+  - OrgnlGrpInfAndSts/GrpSts
+related:
+  - end-to-end-identification
+  - uetr
+lastReviewed:
+  date: "2026-11-29"
+  by: unreviewed (AI-drafted, pending T-115)
