@@ -1,10 +1,13 @@
 // Browser check for the Ctrl+K palette: lazy loading, opening, combobox behaviour, picks, errors, Pagefind, 390px.
 // Needs a built dist (npm run build, which also runs Pagefind).
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { parse as parseYaml } from "yaml";
 import { chromium, type Page } from "playwright";
 import { serveDist } from "./serve-dist.ts";
 import { throttle, verifying } from "./ui-wait.ts";
+import { elementResults } from "../src/lib/palette.ts";
+import { searchIndex } from "../src/lib/schema-tree.ts";
+import type { Schema } from "./schema-model.ts";
 
 const { server, url } = await serveDist();
 const MSG = "messages/pacs.008.001.14/";
@@ -19,6 +22,31 @@ const NAME = (
 ).name;
 const isInstg = (text: string | undefined) =>
   !!text?.endsWith(INSTG) && text.includes(NAME);
+// The landing page has no own message: its first element hit comes from the messages with a sample in id order,
+// computed here from the YAML and schema JSON the same way the palette does, so it holds for any number of messages.
+const QUERY = "InstructingAgent";
+const yamls = (dir: string) =>
+  readdirSync(`src/content/${dir}`)
+    .filter((f) => f.endsWith(".yaml"))
+    .map((f) => parseYaml(readFileSync(`src/content/${dir}/${f}`, "utf8")));
+const sampled = new Set(
+  yamls("samples").map((x: { message: string }) => x.message),
+);
+const pageMessages = (yamls("messages") as { id: string; name: string }[])
+  .filter((m) => sampled.has(m.id))
+  .sort((x, y) => x.id.localeCompare(y.id));
+const first = elementResults(
+  pageMessages.map((m) => ({
+    id: m.id,
+    index: searchIndex(
+      JSON.parse(
+        readFileSync(`src/data/schema/${m.id}.json`, "utf8"),
+      ) as Schema,
+    ),
+  })),
+  QUERY,
+).hits[0]!;
+const firstName = pageMessages.find((m) => m.id === first.id)!.name;
 
 const browser = await chromium.launch();
 let bad = 0;
@@ -230,40 +258,42 @@ try {
     (s) => s.open && s.focus === "INPUT:Search elements and pages",
     DIALOG,
   );
-  await input(a).fill("InstructingAgent");
+  await input(a).fill(QUERY);
   await settle(
     a,
-    `InstructingAgent lists ${NAME} ${INSTG}`,
+    `${QUERY}: the first row, selected, is ${firstName} ${first.path}`,
     view,
-    (s) => s.options.some((o) => isInstg(o.text)),
+    (s) => {
+      const t = s.options[0];
+      return (
+        !!t?.on &&
+        t.text.endsWith(first.path) &&
+        (pageMessages.length < 2 || t.text.includes(firstName))
+      );
+    },
     DIALOG,
   );
-  // move to the row with that exact path
-  for (let k = 0; k < 8; k++) {
-    const s = await a.evaluate(view, DIALOG);
-    if (isInstg(s.options[activeIdx(s)]?.text)) break;
-    await a.keyboard.press("ArrowDown");
-  }
   await a.keyboard.press("Enter");
-  await a.waitForURL(`${msgUrl}#${INSTG}`, { timeout: 5000 }).then(
-    () =>
-      check(true, "Enter lands on the message page with the path in the hash"),
+  const firstUrl = `${url}messages/${first.id}/#${first.path}`;
+  await a.waitForURL(firstUrl, { timeout: 5000 }).then(
+    () => check(true, `Enter lands on ${first.id} with the path in the hash`),
     () =>
       check(
         false,
-        `Enter lands on the message page with the path in the hash (at ${a.url()})`,
+        `Enter lands on ${first.id} with the path in the hash (at ${a.url()})`,
       ),
   );
   await settle(
     a,
     "the picked element is selected in the tree and the Details panel shows it",
-    () => ({
+    (path) => ({
       tree: !!document.querySelector(
-        `[role=treeitem][aria-selected='true'][data-path="GrpHdr/InstgAgt"]`,
+        `[role=treeitem][aria-selected='true'][data-path="${path}"]`,
       ),
       title: document.querySelector("[aria-live] h2")?.textContent,
     }),
-    (s) => s.tree && s.title === "InstructingAgent",
+    (s) => s.tree && s.title === first.name,
+    first.path,
   );
   check(
     a.errors.length === 0,
