@@ -19,7 +19,7 @@ import { elementPaths, parseXml } from "../src/lib/xml-tree.ts";
 
 type File = { name: string; data: unknown };
 export type Input = {
-  schema: Schema;
+  schemas: Schema[];
   messages: File[];
   annotations: File[];
   /** xml is undefined when the sample's file is missing. */
@@ -38,7 +38,7 @@ export type Input = {
 };
 
 export function checkContent({
-  schema,
+  schemas,
   messages,
   annotations,
   samples,
@@ -67,6 +67,14 @@ export function checkContent({
     if (!r.success) errors.push(`${f.name}: ${r.error?.message}`);
     return r.data;
   };
+  const byId = new Map(schemas.map((s) => [s.id, s]));
+  const schemaFor = (f: File, message: string) => {
+    const s = byId.get(message);
+    if (!s) errors.push(`${f.name}: no schema for message "${message}"`);
+    return s;
+  };
+  const setIn = (m: Map<string, Set<string>>, k: string) =>
+    m.get(k) ?? m.set(k, new Set()).get(k)!;
   const idMatches = (f: File, id: string) => {
     if (id !== f.name.replace(/\.yaml$/, ""))
       errors.push(`${f.name}: id "${id}" does not match the file name`);
@@ -79,32 +87,31 @@ export function checkContent({
     idMatches(f, m.id);
   }
 
-  const paths = new Set<string>();
-  const annotatedPaths = new Set<string>();
-  const annotatedTypes = new Set<string>();
+  // Keyed by message id.
+  const paths = new Map<string, Set<string>>();
+  const annotatedPaths = new Map<string, Set<string>>();
+  const annotatedTypes = new Map<string, Set<string>>();
   for (const f of annotations) {
     const a = parsed(f, AnnotationSchema);
     if (!a) continue;
-    if (!ids.has(a.message))
+    if (!ids.has(a.message)) {
       errors.push(
         `${f.name}: message "${a.message}" is not a known message id`,
       );
-    if (a.message !== schema.id) {
-      // shortcut: one schema loaded, extend when a second message arrives
-      if (ids.has(a.message))
-        errors.push(`${f.name}: no schema for message "${a.message}"`);
       continue;
     }
+    const schema = schemaFor(f, a.message);
+    if (!schema) continue;
     for (const k of Object.keys(a.byPath)) {
       const r = resolvePath(schema, k);
-      if (r) annotatedPaths.add(r.path);
+      if (r) setIn(annotatedPaths, a.message).add(r.path);
       else
         errors.push(
           `${f.name}: byPath "${k}" does not resolve in ${schema.id}`,
         );
     }
     for (const k of Object.keys(a.byType)) {
-      if (schema.complexTypes[k]) annotatedTypes.add(k);
+      if (schema.complexTypes[k]) setIn(annotatedTypes, a.message).add(k);
       else errors.push(`${f.name}: byType "${k}" is not a complex type`);
     }
     for (const [k, codes] of Object.entries(a.codes)) {
@@ -133,14 +140,15 @@ export function checkContent({
     orders.add(key);
     idMatches(f, s.id);
     sampleMessage.set(s.id, s.message);
-    if (!ids.has(s.message))
+    if (!ids.has(s.message)) {
       errors.push(
         `${f.name}: message "${s.message}" is not a known message id`,
       );
-    else if (s.message !== schema.id) {
-      errors.push(`${f.name}: no schema for message "${s.message}"`);
       continue;
     }
+    const schema = schemaFor(f, s.message);
+    if (!schema) continue;
+    const found = setIn(paths, s.message);
     if (f.xml === undefined) {
       errors.push(`${f.name}: file "${s.file}" does not exist`);
       continue;
@@ -151,7 +159,7 @@ export function checkContent({
       continue;
     }
     for (const p of new Set(elementPaths(raw))) {
-      if (resolvePath(schema, p)) paths.add(p);
+      if (resolvePath(schema, p)) found.add(p);
       else
         errors.push(
           `${s.file}: element "${p}" does not resolve in ${schema.id}`,
@@ -179,6 +187,14 @@ export function checkContent({
       errors.push(
         `${f.name}: order ${l.order} does not match: step "${l.step}" is position ${pos}`,
       );
+    if (!ids.has(l.message)) {
+      errors.push(
+        `${f.name}: message "${l.message}" is not a known message id`,
+      );
+      continue;
+    }
+    const schema = schemaFor(f, l.message);
+    if (!schema) continue;
     for (const p of l.relatedElements)
       if (!resolvePath(schema, p))
         errors.push(
@@ -195,7 +211,7 @@ export function checkContent({
     const pl = parsed({ ...f, name: `pl/${f.name}` }, LessonSchema);
     const en = LessonSchema.safeParse(twin.data).data;
     if (!pl || !en) continue;
-    for (const k of ["step", "order", "relatedElements"] as const)
+    for (const k of ["message", "step", "order", "relatedElements"] as const)
       if (JSON.stringify(pl[k]) !== JSON.stringify(en[k]))
         errors.push(`Polish lesson ${slug} differs from English in ${k}`);
   }
@@ -204,17 +220,15 @@ export function checkContent({
     for (const s of missingSteps) errors.push(`step "${s}" has no lesson`);
 
   const lessonIds = new Set(lessons.map((l) => l.name.replace(/\.md$/, "")));
-  const settlementCodes = (
-    schema.simpleTypes["SettlementMethod1Code"]?.codes ?? []
-  ).map((c) => (typeof c === "string" ? c : c.code));
   for (const f of flows) {
     const fl = parsed(f, FlowSchema);
     if (!fl) continue;
     idMatches(f, fl.id);
-    if (fl.message !== schema.id) {
-      errors.push(`${f.name}: no schema for message "${fl.message}"`);
-      continue;
-    }
+    const schema = schemaFor(f, fl.message);
+    if (!schema) continue;
+    const settlementCodes = (
+      schema.simpleTypes["SettlementMethod1Code"]?.codes ?? []
+    ).map((c) => (typeof c === "string" ? c : c.code));
     if (!lessonIds.has(fl.lesson))
       errors.push(`${f.name}: lesson "${fl.lesson}" is not a lesson id`);
     if (fl.sample && sampleMessage.get(fl.sample) !== fl.message)
@@ -272,10 +286,8 @@ export function checkContent({
     const m = parsed(f, MappingSchema);
     if (!m) continue;
     idMatches(f, m.id);
-    if (m.message !== schema.id) {
-      errors.push(`${f.name}: no schema for message "${m.message}"`);
-      continue;
-    }
+    const schema = schemaFor(f, m.message);
+    if (!schema) continue;
     if (!lessonIds.has(m.lesson))
       errors.push(`${f.name}: lesson "${m.lesson}" is not a lesson id`);
     const seenPaths = new Set<string>();
@@ -339,8 +351,7 @@ export function checkContent({
   const byElement = new Map<string, string>();
   for (const { f, t } of terms) {
     idMatches(f, t.id);
-    if (t.message !== schema.id)
-      errors.push(`${f.name}: no schema for message "${t.message}"`);
+    const schema = schemaFor(f, t.message);
     if (t.lesson && !lessonIds.has(t.lesson))
       errors.push(`${f.name}: lesson "${t.lesson}" is not a lesson id`);
     const key = t.term.toLowerCase();
@@ -348,7 +359,7 @@ export function checkContent({
     if (sameTerm)
       errors.push(`${f.name}: term "${t.term}" is already used by ${sameTerm}`);
     else byTerm.set(key, f.name);
-    if (t.message === schema.id)
+    if (schema)
       for (const p of t.elements) {
         const r = resolvePath(schema, p);
         if (!r) {
@@ -357,12 +368,13 @@ export function checkContent({
           );
           continue;
         }
-        const owner = byElement.get(r.path);
+        const claim = `${t.message}#${r.path}`;
+        const owner = byElement.get(claim);
         if (owner)
           errors.push(
             `${f.name}: element "${p}" is already claimed by ${owner}`,
           );
-        else byElement.set(r.path, f.name);
+        else byElement.set(claim, f.name);
       }
     const seenRelated = new Set<string>();
     for (const r of t.related) {
@@ -380,8 +392,7 @@ export function checkContent({
     const q = parsed(f, QuizSchema);
     if (!q) continue;
     idMatches(f, q.id);
-    if (q.message !== schema.id)
-      errors.push(`${f.name}: no schema for message "${q.message}"`);
+    const schema = schemaFor(f, q.message);
     if (!lessonIds.has(q.lesson))
       errors.push(`${f.name}: lesson "${q.lesson}" is not a lesson id`);
     const seenIds = new Set<string>();
@@ -400,7 +411,7 @@ export function checkContent({
         errors.push(
           `${f.name}: ${where}: lesson "${qn.lesson}" is not a lesson id`,
         );
-      if (q.message === schema.id)
+      if (schema)
         for (const p of qn.elements)
           if (!resolvePath(schema, p))
             errors.push(
@@ -430,13 +441,21 @@ export function checkContent({
         errors.push(`${f.name}: message "${m}" is not a known message id`);
   }
 
-  const annotated = [...paths].filter((p) => {
-    const r = resolvePath(schema, p);
-    return r && (annotatedPaths.has(r.path) || annotatedTypes.has(r.typeName));
-  }).length;
+  const coverage = [...paths]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([message, found]) => {
+      const schema = byId.get(message)!;
+      const byPath = annotatedPaths.get(message);
+      const byType = annotatedTypes.get(message);
+      const annotated = [...found].filter((p) => {
+        const r = resolvePath(schema, p);
+        return r && (byPath?.has(r.path) || byType?.has(r.typeName));
+      }).length;
+      return { message, annotated, total: found.size };
+    });
   return {
     errors,
-    coverage: { annotated, total: paths.size },
+    coverage,
     lessons: { count: byStep.size, missingSteps },
     flows: flows.length,
     mappings: mappings.length,
@@ -483,12 +502,10 @@ if (import.meta.main) {
       xml: file && existsSync(url) ? readFileSync(url, "utf8") : undefined,
     };
   });
-  const schema: Schema = JSON.parse(
-    readFileSync(
-      new URL("../src/data/schema/pacs.008.001.14.json", import.meta.url),
-      "utf8",
-    ),
-  );
+  const schemaDir = new URL("../src/data/schema/", import.meta.url);
+  const schemas: Schema[] = readdirSync(schemaDir)
+    .filter((n) => n.endsWith(".json"))
+    .map((n) => JSON.parse(readFileSync(new URL(n, schemaDir), "utf8")));
   const loadLessons = (d: string) => {
     const lessonDir = dir(d);
     if (!existsSync(lessonDir)) return [];
@@ -519,7 +536,7 @@ if (import.meta.main) {
     quizzes: quizCount,
     changelog: changelogCount,
   } = checkContent({
-    schema,
+    schemas,
     messages: load("messages"),
     annotations: load("annotations"),
     samples,
@@ -532,22 +549,30 @@ if (import.meta.main) {
     changelog: load("changelog"),
     requireAllSteps: true,
   });
-  console.log(
-    `Coverage: ${coverage.annotated} of ${coverage.total} distinct sample element paths annotated`,
-  );
+  for (const c of coverage)
+    console.log(
+      `Coverage ${c.message}: ${c.annotated} of ${c.total} distinct sample element paths annotated`,
+    );
   console.log(`Flows: ${flowCount}`);
   console.log(`Mappings: ${mappingCount}`);
   console.log(`Glossary: ${glossaryCount}`);
   console.log(`Quizzes: ${quizCount}`);
   console.log(`Changelog: ${changelogCount}`);
   console.log(`Lessons: ${lessonInfo.count} of ${STEPS.length} steps`);
-  const byType = new Set(
-    load("annotations").flatMap((f) =>
-      Object.keys((f.data as { byType?: object }).byType ?? {}),
-    ),
+  const annotationData = load("annotations").map(
+    (f) => f.data as { message?: string; byType?: object },
   );
-  const st = sharedTypes(schema, byType);
-  console.log(`Shared types: ${st.overlaid} of ${st.total} overlaid`);
+  for (const schema of schemas) {
+    const byType = new Set(
+      annotationData
+        .filter((a) => a.message === schema.id)
+        .flatMap((a) => Object.keys(a.byType ?? {})),
+    );
+    const st = sharedTypes(schema, byType);
+    console.log(
+      `Shared types ${schema.id}: ${st.overlaid} of ${st.total} overlaid`,
+    );
+  }
   errors.unshift(...loadErrors);
   if (errors.length) {
     console.error(errors.map((e) => `ERROR ${e}`).join("\n"));

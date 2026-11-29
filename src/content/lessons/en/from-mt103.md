@@ -3,6 +3,7 @@ title: From MT 103 to pacs.008
 summary: What an MT 103 is, why pacs.008 breaks information into more parts, two examples of how that looks in the schema, and where to find the MT 103 mapping table.
 step: mapping
 order: 5
+message: pacs.008.001.14
 relatedElements:
   - CdtTrfTxInf/Dbtr/PstlAdr
   - CdtTrfTxInf/Dbtr/PstlAdr/AdrLine

@@ -3,6 +3,7 @@ title: Exploring the schema tree
 summary: How to use the full element tree, from the numbers in brackets to choices, shared types, the filter, search and links.
 step: tree
 order: 3
+message: pacs.008.001.14
 relatedElements:
   - CdtTrfTxInf
   - CdtTrfTxInf/PmtTpInf

@@ -3,6 +3,7 @@ title: Czym jest pacs.008?
 summary: pacs.008 to komunikat, który jeden bank wysyła do kolejnego, aby przekazać dalej płatność klienta.
 step: lesson
 order: 1
+message: pacs.008.001.14
 relatedElements:
   - GrpHdr/MsgId
   - CdtTrfTxInf/PmtId/EndToEndId

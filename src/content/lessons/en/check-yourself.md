@@ -3,6 +3,7 @@ title: "Check yourself: a recap"
 summary: Eight questions on lessons 1 to 5, with answers underneath, for you to mark yourself.
 step: quiz
 order: 6
+message: pacs.008.001.14
 relatedElements:
   - GrpHdr/SttlmInf/SttlmMtd
   - CdtTrfTxInf/PmtId/EndToEndId

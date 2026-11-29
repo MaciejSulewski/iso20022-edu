@@ -66,6 +66,7 @@ export const LessonSchema = z.strictObject({
   summary: z.string().min(1),
   step: z.enum(STEPS),
   order: z.number().int().min(1).max(STEPS.length),
+  message: z.string().min(1),
   relatedElements: z.array(z.string()).default([]),
   sources: Sources,
   lastReviewed: Reviewed,

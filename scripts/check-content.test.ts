@@ -14,7 +14,7 @@ const schema: Schema = JSON.parse(
 const id = "pacs.008.001.14";
 const loc = { en: "x" };
 const base = (): Input => ({
-  schema,
+  schemas: [schema],
   messages: [
     {
       name: `${id}.yaml`,
@@ -56,7 +56,7 @@ test("clean content passes and coverage counts annotated paths", () => {
   const r = checkContent(base());
   assert.deepEqual(r.errors, []);
   // GrpHdr, MsgId, NbOfTxs: only MsgId is annotated.
-  assert.deepEqual(r.coverage, { annotated: 1, total: 3 });
+  assert.deepEqual(r.coverage, [{ message: id, annotated: 1, total: 3 }]);
 });
 
 test("dead byPath key fails", () => {
@@ -153,7 +153,7 @@ test("repeated siblings count once", () => {
     `<Document><${schema.root}><GrpHdr><MsgId>1</MsgId></GrpHdr><CdtTrfTxInf><PmtId/></CdtTrfTxInf><CdtTrfTxInf><PmtId/></CdtTrfTxInf></${schema.root}></Document>`;
   const r = checkContent(i);
   assert.deepEqual(r.errors, []);
-  assert.equal(r.coverage.total, 4);
+  assert.equal(r.coverage[0]!.total, 4);
 });
 
 test("sharedTypes counts types used by two or more elements and those overlaid", () => {
@@ -187,6 +187,7 @@ const lessonFile = (name: string, step: string, order: number) => ({
   name,
   data: {
     title: "T",
+    message: id,
     summary: "S",
     step,
     order,
@@ -819,4 +820,120 @@ test("changelog messages must be known message ids", () => {
     errs(withChangelog((d) => (d.messages = ["pacs.999"]))),
     /2026-11-24-quiz\.yaml: message "pacs.999" is not a known message id/,
   );
+});
+
+// A tiny synthetic second message: Document/FIToFIPmtStsRpt/GrpHdr/MsgId.
+const id2 = "pacs.002.001.16";
+const text = { base: "string", maxLength: 35 };
+const el = (tag: string, type: string) => ({
+  tag,
+  isoName: tag,
+  type,
+  min: 1,
+  max: 1,
+  definition: "d",
+});
+const second: Schema = {
+  id: id2,
+  root: "FIToFIPmtStsRpt",
+  complexTypes: {
+    Report: {
+      isoName: "R",
+      definition: "d",
+      choice: false,
+      elements: [el("GrpHdr", "Header")],
+    },
+    Header: {
+      isoName: "H",
+      definition: "d",
+      choice: false,
+      elements: [el("MsgId", "Max35Text")],
+    },
+  },
+  simpleTypes: { Max35Text: text },
+};
+const withSecond = (i: Input = base()) => {
+  i.schemas.push(second);
+  i.messages.push({
+    name: `${id2}.yaml`,
+    data: { ...(i.messages[0]!.data as object), id: id2 },
+  });
+  i.annotations.push({
+    name: `${id2}.yaml`,
+    data: { message: id2, byPath: { "GrpHdr/MsgId": { explanation: loc } } },
+  });
+  i.samples.push({
+    name: "p.yaml",
+    data: {
+      id: "p",
+      message: id2,
+      file: "p.xml",
+      title: "t",
+      scenario: "s",
+      order: 1,
+    },
+    xml: `<Document><FIToFIPmtStsRpt><GrpHdr><MsgId>1</MsgId></GrpHdr></FIToFIPmtStsRpt></Document>`,
+  });
+  return i;
+};
+
+test("each item resolves in its own message's schema", () => {
+  const i = withSecond();
+  assert.deepEqual(checkContent(i).errors, []);
+  (i.annotations[1]!.data as { byPath: object }).byPath = {
+    CdtTrfTxInf: { explanation: loc },
+  };
+  assert.match(
+    errs(i),
+    /byPath "CdtTrfTxInf" does not resolve in pacs.002.001.16/,
+  );
+});
+
+test("coverage is reported per message", () => {
+  assert.deepEqual(checkContent(withSecond()).coverage, [
+    { message: id2, annotated: 1, total: 2 },
+    { message: id, annotated: 1, total: 3 },
+  ]);
+});
+
+test("a known message without a schema is an error", () => {
+  const i = base();
+  i.messages.push({
+    name: "pacs.004.001.15.yaml",
+    data: { ...(i.messages[0]!.data as object), id: "pacs.004.001.15" },
+  });
+  const copy = structuredClone(sample(i));
+  Object.assign(copy.data as object, { id: "r", message: "pacs.004.001.15" });
+  copy.name = "r.yaml";
+  i.samples.push(copy);
+  assert.match(errs(i), /r\.yaml: no schema for message "pacs.004.001.15"/);
+});
+
+test("lesson relatedElements resolve in the lesson's message", () => {
+  const l = lessonFile("a.md", "lesson", 1);
+  l.data.message = id2;
+  const i = { ...withSecond(), lessons: [l] };
+  assert.deepEqual(checkContent(i).errors, []);
+  l.data.relatedElements = ["CdtTrfTxInf"];
+  assert.match(
+    errs(i),
+    /a\.md: relatedElements "CdtTrfTxInf" does not resolve in pacs.002.001.16/,
+  );
+  l.data.message = "pacs.999.001.01";
+  assert.match(
+    errs(i),
+    /a\.md: message "pacs.999.001.01" is not a known message id/,
+  );
+});
+
+test("a Polish lesson must name the same message as its twin", () => {
+  const pl = lessonFile("a.md", "lesson", 1);
+  pl.data.message = id2;
+  pl.data.relatedElements = ["GrpHdr/MsgId"];
+  const i = {
+    ...withSecond(),
+    lessons: [lessonFile("a.md", "lesson", 1)],
+    plLessons: [pl],
+  };
+  assert.match(errs(i), /Polish lesson a differs from English in message/);
 });
