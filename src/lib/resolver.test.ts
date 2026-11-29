@@ -25,6 +25,20 @@ test("pacs.002 schema: own root type, paths resolve", () => {
   assert.equal(resolvePath(s, "GrpHdr/MsgId")?.typeName, "Max35Text");
 });
 
+test("pacs.004 schema: own root type, paths resolve", () => {
+  const s: Schema = JSON.parse(
+    readFileSync(
+      new URL("../data/schema/pacs.004.001.15.json", import.meta.url),
+      "utf8",
+    ),
+  );
+  assert.equal(rootTypeName(s), "PaymentReturnV15");
+  assert.equal(
+    resolvePath(s, "TxInf/RtrdIntrBkSttlmAmt")?.typeName,
+    "ActiveCurrencyAndAmount",
+  );
+});
+
 test("simple element by path", () => {
   const r = resolvePath(schema, "GrpHdr/MsgId");
   assert.equal(r?.kind, "simple");
