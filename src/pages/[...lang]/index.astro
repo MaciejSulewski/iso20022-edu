@@ -66,8 +66,9 @@ const labels = {
     </h2>
     <p class="mt-2 mb-4 text-muted">{t("home.start.intro", locale)}</p>
     <StartHere client:load steps={steps} labels={labels} />
-    <p class="mt-4">
+    <p class="mt-4 flex flex-wrap gap-x-6 gap-y-1">
       <a href={`${pages}lessons/`}>{t("home.start.alllessons", locale)}</a>
+      <a href={`${pages}messages/`}>{t("home.start.allmessages", locale)}</a>
     </p>
   </div>
 </Base>
