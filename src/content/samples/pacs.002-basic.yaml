@@ -1,0 +1,9 @@
+id: pacs.002-basic
+message: pacs.002.001.16
+file: pacs.002-basic.xml
+order: 1
+title: Acceptance of the basic credit transfer
+scenario: >-
+  The creditor agent reports back that the credit transfer from the
+  pacs.008-basic sample was accepted, for the whole message and for its one
+  transaction. All parties are fictional.
