@@ -28,6 +28,7 @@ Rules:
 Order: T-112 first, then one message per task with the `add-message` skill (each with a `#me` review task), then the multi-message flows. pacs.002.001.16 and pacs.004.001.15 XSDs are already in `schemas/`.
 - [ ] T-115 Review the pacs.002 content for accuracy #me #stage/2
 - [ ] T-117 Review the pacs.004 content for accuracy #me #stage/2
+- [ ] T-129 Make `check:content` fail when a message that has an overlay leaves a sample element unannotated (today the coverage line only drops and the gate exits 0). Done when: removing one `byPath` entry from a message overlay fails `npm run check:content`, shown once and restored #agent #stage/2
 - [ ] T-118 Add camt.056 (FI to FI payment cancellation request) and camt.029 (resolution of investigation) with the `add-message` skill, one synthetic pair. Done when: as T-114, for both messages #agent #stage/2
 - [ ] T-119 Review the camt.056 and camt.029 content for accuracy #me #stage/2
 - [ ] T-120 Add pain.001 (customer credit transfer initiation) with the `add-message` skill: the debtor's instruction that leads to the basic pacs.008 sample. Done when: as T-114 #agent #stage/2

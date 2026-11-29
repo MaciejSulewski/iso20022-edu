@@ -40,6 +40,7 @@ npm run import-xsd -- schemas/<id>.xsd src/data/schema src/data/erepository/<id>
 
 - **Changelog entry:** add `src/content/changelog/YYYY-MM-DD-slug.yaml` (step 8 of `docs/maintenance.md`) with `messages: [<id>]`, so `/changelog/` names the new message.
 - `npm run check:content` must be clean, and its `Coverage <id>:` line for the new message must show every sample element annotated.
+- As soon as the sample is in, run `npm run build` and `npm run check:ui` once: a new message changes palette results and page lists, and in T-112 and T-116 that broke browser checks after clean task reviews (reviewers do not run `dist/` checks).
 - Run `npm run verify` on the branch head.
 - Reviews run as usual: `task-reviewer`, and `content-reviewer` for every text file.
 - Add a `#me` ledger task to review the new message's content for accuracy, and link it from the session note's "Important for the owner".
