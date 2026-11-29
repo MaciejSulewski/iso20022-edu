@@ -113,7 +113,14 @@ try {
 
   // 3. the pacs.002 link leads to its workspace page; a click opens the details panel
   await en.locator(`a[href="${BASE}messages/${PACS002}/"]`).click();
-  await en.waitForURL(`${url}messages/${PACS002}/`).catch(() => {}); // a miss shows in the read below
+  // wait for the navigation before reading, so the read never runs in the page being left
+  check(
+    await en.waitForURL(`${url}messages/${PACS002}/`).then(
+      () => true,
+      () => false,
+    ),
+    `3. the ${PACS002} link opens ${BASE}messages/${PACS002}/`,
+  );
   await settle(
     en,
     `3a. the ${PACS002} page has h1 "${pacs002?.name}" and the XML pane shows the <${root}> content: ${top?.join(", ")}`,
