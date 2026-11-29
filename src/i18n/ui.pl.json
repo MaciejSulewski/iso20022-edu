@@ -185,7 +185,7 @@
   "changelog.title": "Historia zmian",
   "changelog.lead": "Co i kiedy zmieniło się w serwisie. Najnowsze na górze.",
   "glossary.title": "Słowniczek",
-  "glossary.lead": "Znaczenie głównych elementów komunikatów płatniczych z tej strony wyjaśnione prostym językiem. Każde hasło prowadzi do oficjalnej definicji ISO i do elementu w obszarze roboczym.",
+  "glossary.lead": "Znaczenie głównych elementów komunikatów płatniczych omawianych w serwisie, wyjaśnione prostym językiem. Każde hasło prowadzi do oficjalnej definicji ISO i do elementu w obszarze roboczym.",
   "glossary.draft": "Szkic przygotowany przez AI na podstawie definicji ISO, jeszcze niesprawdzony przez człowieka. Nie należy na nim polegać przy prawdziwych płatnościach.",
   "glossary.list": "Hasła",
   "glossary.link": "Przejdź do słowniczka",
