@@ -1,0 +1,8 @@
+id: 2026-11-29-pacs002
+date: "2026-11-29"
+title: A second message, pacs.002 status report
+summary: >-
+  A new Messages page lists every message the site covers.
+  The first addition is pacs.002.001.16, the status report a bank sends back to say whether a payment was accepted or rejected, with an annotated sample that answers the first pacs.008 sample.
+messages:
+  - pacs.002.001.16
