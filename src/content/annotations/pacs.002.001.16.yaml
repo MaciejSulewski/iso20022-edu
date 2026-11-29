@@ -17,7 +17,7 @@ byPath:
       - "2026-11-23T10:15:00Z"
   OrgnlGrpInfAndSts:
     explanation:
-      en: The block that points back to the original message as a whole and can give one status for everything in it. It quotes the original message's reference and its message type, so the receiving bank knows which of its own messages is being answered.
+      en: The block that points back to the original message as a whole and can give one status for everything in it. It quotes the original message's reference and its message type, so the receiving bank knows which of its own messages is being answered. It is optional and can repeat. When it is left out, each transaction block must name its original message itself.
   OrgnlGrpInfAndSts/OrgnlMsgId:
     explanation:
       en: "A copy of the message reference (GrpHdr/MsgId) of the original message this report answers. In the sample it is MSG-2026-0001, the MsgId of the first pacs.008 sample, which is how the two samples are linked."
@@ -26,14 +26,14 @@ byPath:
       - MSG-2026-0042
   OrgnlGrpInfAndSts/OrgnlMsgNmId:
     explanation:
-      en: The message type and version of the original message, for example pacs.008.001.14 for a credit transfer. A status report can answer several kinds of message, so this says which kind is meant.
+      en: The message type and version of the original message, for example pacs.008.001.14 for a credit transfer. Naming the type means the receiving bank does not have to work out the kind of message from the reference alone.
     examples:
       - pacs.008.001.14
   OrgnlGrpInfAndSts/GrpSts:
     explanation:
       en: One status code for the whole original message. It is optional; the status of each payment can also be given on its own in the transaction block.
     notes:
-      en: "The codes are not listed in the schema. They come from an external code set that ISO 20022 publishes separately, and a field holds up to four characters. The schema's own rules name some of them: ACCP (AcceptedCustomerProfile), ACTC, ACSP, ACSC and ACWC count as accepted, PDNG as pending, RJCT as rejected and RCVD as received. The rules also keep the two levels consistent: with an accepted or pending group status no payment may be RJCT, and with RJCT for the group every payment status that is given must be RJCT as well. The sample uses ACCP."
+      en: "The codes are not listed in the schema. They come from an external code set that ISO 20022 publishes separately, and a field holds up to four characters. The schema's own rules name some of them: ACCP (AcceptedCustomerProfile), ACTC, ACSP, ACSC and ACWC count as accepted, PDNG as pending, RJCT as rejected and RCVD as received. The rules also keep the two levels consistent: with an accepted or pending group status no payment may be RJCT, and with RJCT for the group every payment status that is given must be RJCT as well, and with RCVD for the group, no payment status may be given at all. The sample uses ACCP."
     examples:
       - ACCP
       - RJCT
@@ -54,7 +54,7 @@ byPath:
       - E2E-INV-0457
   TxInfAndSts/OrgnlUETR:
     explanation:
-      en: A copy of the UETR of the original payment, the unique identifier that follows the payment from start to end. With it any bank in the chain can match this status to the payment it handled. In the sample it is the UETR of the first pacs.008 sample.
+      en: A copy of the UETR of the original payment, the unique identifier that follows the payment from start to end. It lets the receiver match this status to the original payment even when other references differ. In the sample it is the UETR of the first pacs.008 sample.
     examples:
       - 8a562c67-ca16-48ba-b074-65581be6f011
       - 3f1d7c52-9b8e-4a6d-8c4f-2e7a15d0b9c3
@@ -62,20 +62,20 @@ byPath:
     explanation:
       en: The status code for this one payment, for example whether it was accepted or rejected. It is optional.
     notes:
-      en: "Like the group status, the codes come from an external ISO 20022 code set, not from the schema. The schema's rules count ACCP (AcceptedCustomerProfile) as an acceptance and RJCT as a rejection. The sample uses ACCP, so the payment from the pacs.008 sample is accepted."
+      en: "The codes come from a separate external code set for transaction status, which is not in the schema. The schema's rules only use RJCT (Rejected) at this level: it must not appear when the group status is an acceptance or PDNG, and it must appear when the group status is RJCT. The sample uses ACCP, the same code as its group status. By its name (AcceptedCustomerProfile) the payment passed a profile check. That is not the same as settled; the rules list ACSC (AcceptedSettlementCompleted) as a separate code."
     examples:
       - ACCP
       - RJCT
   TxInfAndSts/InstgAgt:
     explanation:
-      en: "The instructing agent: here, the bank that sends this status report. It is not the bank that sent the original payment."
+      en: "The instructing agent. In a status report this is the bank that sends the report. Read it as 'who sends this report', not 'who sent the payment'."
     notes:
-      en: "The roles turn round compared with the pacs.008. In the first pacs.008 sample TESTGB2LXXX (the debtor's bank) sends the payment. In this report TESTDEFFXXX (the creditor's bank) sends the status back, so it is the instructing agent here."
+      en: "The roles turn round compared with the pacs.008. In the first pacs.008 sample TESTGB2LXXX is the debtor's agent, which the pacs.008 sample treats as the sending bank. In this report TESTDEFFXXX (the creditor's bank) sends the status back, so it is the instructing agent here."
   TxInfAndSts/InstdAgt:
     explanation:
-      en: "The instructed agent: here, the bank that receives this status report. It is not the bank that received the original payment."
+      en: "The instructed agent. In a status report this is the bank that receives the report. Read it as 'who receives this report', not 'who received the payment'."
     notes:
-      en: In this sample it is TESTGB2LXXX, the debtor's bank that sent the original pacs.008, now on the receiving end of the answer.
+      en: In this sample it is TESTGB2LXXX, the debtor's agent, which the pacs.008 sample treats as the sending bank, now on the receiving end of the answer.
   TxInfAndSts/InstgAgt/FinInstnId/BICFI:
     explanation:
       en: The BIC (ISO 9362) of the bank that sends this status report. In the sample it is the creditor's bank of the pacs.008. The sample's BIC is fictional.
