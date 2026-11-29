@@ -2,11 +2,7 @@
 import FallbackNotice from "../../../components/FallbackNotice.astro";
 import { getCollection, render } from "astro:content";
 import Base from "../../../layouts/Base.astro";
-import {
-  WORKSPACE_ID,
-  toolHref,
-  toolLabelKey,
-} from "../../../lib/lesson-tools";
+import { toolLabelKey, toolPath } from "../../../lib/lesson-tools";
 import { STEPS } from "../../../lib/content-schemas";
 import { resolveLessons } from "../../../lib/lessons";
 import { t } from "../../../i18n/t";
@@ -25,14 +21,27 @@ export async function getStaticPaths() {
 
 const { lesson, prev, next } = Astro.props;
 const { Content } = await render(lesson.entry);
-const { title, summary, step, order, relatedElements, sources } =
+const { title, summary, step, order, message, relatedElements, sources } =
   lesson.entry.data;
 const locale = localeFromParam(Astro.params.lang);
 const pages = pageBase(locale);
 // lang="en" only where a Polish page shows an English fallback
 const langOf = (l: { fallback: boolean } | undefined) =>
   locale !== "en" && l?.fallback ? "en" : undefined;
-const tool = toolHref(step, pages);
+const ref = (e: { id: string; data: { message: string; lesson: string } }) => ({
+  id: e.id,
+  message: e.data.message,
+  lesson: e.data.lesson,
+});
+const toolRel = toolPath(
+  { slug: lesson.slug, step, message },
+  {
+    flows: (await getCollection("flows")).map(ref),
+    mappings: (await getCollection("mappings")).map(ref),
+    quizzes: (await getCollection("quizzes")).map(ref),
+  },
+);
+const tool = toolRel && pages + toolRel;
 ---
 
 <Base locale={locale} title={title} description={summary}>
@@ -67,7 +76,7 @@ const tool = toolHref(step, pages);
             <li>
               <a
                 class="inline-block rounded border border-line px-2 py-1 font-mono text-sm break-all"
-                href={`${pages}messages/${WORKSPACE_ID}/#${path}`}
+                href={`${pages}messages/${message}/#${path}`}
               >
                 {path}
               </a>
