@@ -75,6 +75,16 @@ export function elementResults(
   return { hits, total: all.length };
 }
 
+/** Messages by id, except that the one whose page `pathname` is on comes first, so its element hits lead. */
+export function ownFirst<T extends { id: string; url: string }>(
+  messages: T[],
+  pathname: string,
+): T[] {
+  const byId = [...messages].sort((x, y) => x.id.localeCompare(y.id));
+  const own = byId.find((m) => pathname.startsWith(m.url));
+  return own ? [own, ...byId.filter((m) => m !== own)] : byId;
+}
+
 /** A Pagefind hit once its `data()` is loaded (only the fields used here). */
 export type PageData = {
   url: string;

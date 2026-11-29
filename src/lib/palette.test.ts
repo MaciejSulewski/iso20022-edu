@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   elementResults,
   excerptParts,
+  ownFirst,
   pageResults,
   shouldOpen,
   splitName,
@@ -177,4 +178,24 @@ test("an excerpt keeps only text and mark; other markup is dropped", () => {
       { text: " c <i> & d", match: false },
     ],
   );
+});
+
+test("ownFirst: id order, the page's own message first", () => {
+  const m = (id: string) => ({ id, url: `/b/pl/messages/${id}/` });
+  const all = [
+    m("pacs.008.001.14"),
+    m("camt.056.001.12"),
+    m("pacs.002.001.16"),
+  ];
+  const ids = (path: string) => ownFirst(all, path).map((x) => x.id);
+  assert.deepEqual(ids("/b/pl/"), [
+    "camt.056.001.12",
+    "pacs.002.001.16",
+    "pacs.008.001.14",
+  ]);
+  assert.deepEqual(
+    ids("/b/pl/messages/pacs.008.001.14/pacs.008-intermediary/"),
+    ["pacs.008.001.14", "camt.056.001.12", "pacs.002.001.16"],
+  );
+  assert.deepEqual(ids("/b/pl/messages/")[0], "camt.056.001.12");
 });

@@ -5,6 +5,7 @@ import ThemeToggle from "../components/ui/ThemeToggle";
 import Palette from "../components/Palette";
 import { t } from "../i18n/t";
 import { pageBase, switchHref, type Locale } from "../i18n/locale";
+import { ownFirst } from "../lib/palette";
 
 interface Props {
   locale: Locale;
@@ -35,16 +36,20 @@ const alternates = twin
       href: new URL(switchHref(Astro.url.pathname, l), Astro.site),
     }))
   : [];
-// messages that have a page (the ones with a sample); each also has a tree index
+// messages that have a page (the ones with a sample); each also has a tree index.
+// On a message page that message comes first, so the palette lists its elements before the others'.
 const samples = await getCollection("samples");
-const messages = (await getCollection("messages"))
-  .filter((m) => samples.some((s) => s.data.message === m.id))
-  .map((m) => ({
-    id: m.id,
-    name: m.data.name,
-    url: `${pages}messages/${m.id}/`,
-    indexUrl: `${base}tree/${m.id}/index.json`,
-  }));
+const messages = ownFirst(
+  (await getCollection("messages"))
+    .filter((m) => samples.some((s) => s.data.message === m.id))
+    .map((m) => ({
+      id: m.id,
+      name: m.data.name,
+      url: `${pages}messages/${m.id}/`,
+      indexUrl: `${base}tree/${m.id}/index.json`,
+    })),
+  Astro.url.pathname,
+);
 const labels = {
   open: t("palette.open", locale),
   shortcut: t("palette.shortcut", locale),
