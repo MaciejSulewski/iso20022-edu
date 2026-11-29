@@ -1,0 +1,14 @@
+id: payment-status
+term: Payment status
+plain: >-
+  A short code a bank sends back in a status report to say how a payment it received is doing, for example accepted, pending or rejected. It can be given for each original message as a whole and for each payment in it, though with the message-level code RCVD (received) no per-payment status may be added. The report finds the payment by repeating its original references, such as the end-to-end reference and the UETR. The codes come from two code sets published outside the schema, one for whole messages and one for single payments, and not every accepted code means the money has settled.
+message: pacs.002.001.16
+elements:
+  - TxInfAndSts/TxSts
+  - OrgnlGrpInfAndSts/GrpSts
+related:
+  - end-to-end-identification
+  - uetr
+lastReviewed:
+  date: "2026-11-29"
+  by: unreviewed (AI-drafted, pending T-115)
