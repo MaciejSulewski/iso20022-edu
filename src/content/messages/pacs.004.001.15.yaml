@@ -1,0 +1,14 @@
+id: pacs.004.001.15
+family: pacs
+name: PaymentReturn
+purpose: >-
+  Sent by an agent to hand the funds of an earlier, already settled payment
+  back along the chain to the agent it came from, with a reason for the return.
+  It can undo a credit transfer or a direct debit.
+sources:
+  - title: ISO 20022 message definitions (pacs.004.001.15)
+    url: https://www.iso20022.org/iso-20022-message-definitions
+    retrieved: "2026-11-29"
+lastReviewed:
+  date: "2026-11-29"
+  by: unreviewed (AI-drafted, pending T-117)
