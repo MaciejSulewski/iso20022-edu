@@ -64,6 +64,7 @@ const lesson = {
   summary: "One sentence.",
   step: "lesson",
   order: 1,
+  message: "pacs.008.001.14",
   relatedElements: ["GrpHdr/MsgId"],
   sources: [
     { title: "t", url: "https://example.org/a", retrieved: "2026-11-22" },
@@ -84,6 +85,8 @@ test("lesson without sources, with an unknown step, an http url or an extra key 
   assert.ok(bad({ sources: undefined }));
   assert.ok(bad({ step: "video" }));
   assert.ok(bad({ order: 7 }));
+  assert.ok(bad({ message: undefined }));
+  assert.ok(bad({ message: "" }));
   assert.ok(
     bad({ sources: [{ ...lesson.sources[0], url: "http://example.org/a" }] }),
   );

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Fictional teaching sample: all BICs, IBANs, names and amounts are synthetic. -->
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.002.001.16">
+  <FIToFIPmtStsRpt>
+    <GrpHdr>
+      <MsgId>STS-2026-0001</MsgId>
+      <CreDtTm>2026-11-23T08:00:00Z</CreDtTm>
+    </GrpHdr>
+    <OrgnlGrpInfAndSts>
+      <OrgnlMsgId>MSG-2026-0001</OrgnlMsgId>
+      <OrgnlMsgNmId>pacs.008.001.14</OrgnlMsgNmId>
+      <GrpSts>ACCP</GrpSts>
+    </OrgnlGrpInfAndSts>
+    <TxInfAndSts>
+      <OrgnlInstrId>INSTR-0001</OrgnlInstrId>
+      <OrgnlEndToEndId>E2E-0001</OrgnlEndToEndId>
+      <OrgnlUETR>8a562c67-ca16-48ba-b074-65581be6f011</OrgnlUETR>
+      <TxSts>ACCP</TxSts>
+      <InstgAgt>
+        <FinInstnId>
+          <BICFI>TESTDEFFXXX</BICFI>
+        </FinInstnId>
+      </InstgAgt>
+      <InstdAgt>
+        <FinInstnId>
+          <BICFI>TESTGB2LXXX</BICFI>
+        </FinInstnId>
+      </InstdAgt>
+    </TxInfAndSts>
+  </FIToFIPmtStsRpt>
+</Document>

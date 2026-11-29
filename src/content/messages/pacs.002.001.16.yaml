@@ -1,0 +1,14 @@
+id: pacs.002.001.16
+family: pacs
+name: FIToFIPaymentStatusReport
+purpose: >-
+  Sent by an agent back to the party that passed it an instruction, to say
+  whether that instruction was accepted, rejected or is still pending. Most
+  often it answers a credit transfer or direct debit.
+sources:
+  - title: ISO 20022 message definitions (pacs.002.001.16)
+    url: https://www.iso20022.org/iso-20022-message-definitions
+    retrieved: "2026-11-29"
+lastReviewed:
+  date: "2026-11-29"
+  by: unreviewed (AI-drafted, pending T-115)

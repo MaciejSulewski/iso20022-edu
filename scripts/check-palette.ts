@@ -1,5 +1,7 @@
 // Browser check for the Ctrl+K palette: lazy loading, opening, combobox behaviour, picks, errors, Pagefind, 390px.
 // Needs a built dist (npm run build, which also runs Pagefind).
+import { readFileSync } from "node:fs";
+import { parse as parseYaml } from "yaml";
 import { chromium, type Page } from "playwright";
 import { serveDist } from "./serve-dist.ts";
 import { throttle, verifying } from "./ui-wait.ts";
@@ -9,6 +11,14 @@ const MSG = "messages/pacs.008.001.14/";
 const msgUrl = `${url}${MSG}`;
 const E2E = "CdtTrfTxInf/PmtId/EndToEndId";
 const INSTG = "GrpHdr/InstgAgt";
+// With more than one message a row names its message; the pacs.008 row is told apart by that name (from the YAML).
+const NAME = (
+  parseYaml(
+    readFileSync("src/content/messages/pacs.008.001.14.yaml", "utf8"),
+  ) as { name: string }
+).name;
+const isInstg = (text: string | undefined) =>
+  !!text?.endsWith(INSTG) && text.includes(NAME);
 
 const browser = await chromium.launch();
 let bad = 0;
@@ -223,15 +233,15 @@ try {
   await input(a).fill("InstructingAgent");
   await settle(
     a,
-    "InstructingAgent lists GrpHdr/InstgAgt",
+    `InstructingAgent lists ${NAME} ${INSTG}`,
     view,
-    (s) => s.options.some((o) => o.text.endsWith(INSTG)),
+    (s) => s.options.some((o) => isInstg(o.text)),
     DIALOG,
   );
   // move to the row with that exact path
   for (let k = 0; k < 8; k++) {
     const s = await a.evaluate(view, DIALOG);
-    if (s.options[activeIdx(s)]?.text.endsWith(INSTG)) break;
+    if (isInstg(s.options[activeIdx(s)]?.text)) break;
     await a.keyboard.press("ArrowDown");
   }
   await a.keyboard.press("Enter");
@@ -269,14 +279,14 @@ try {
   await input(w).fill("InstructingAgent");
   await settle(
     w,
-    "workspace page: InstructingAgent is listed",
+    `workspace page: the first ${INSTG} hit is the page's own message, ${NAME}`,
     view,
-    (s) => s.options.some((o) => o.text.endsWith(INSTG)),
+    (s) => isInstg(s.options.find((o) => o.text.endsWith(INSTG))?.text),
     DIALOG,
   );
   for (let k = 0; k < 8; k++) {
     const s = await w.evaluate(view, DIALOG);
-    if (s.options[activeIdx(s)]?.text.endsWith(INSTG)) break;
+    if (isInstg(s.options[activeIdx(s)]?.text)) break;
     await w.keyboard.press("ArrowDown");
   }
   await w.keyboard.press("Enter");

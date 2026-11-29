@@ -39,8 +39,9 @@ try {
         theme,
       );
       // The workspace page shows one pane at a time at 390: scan each tab, with an element selected.
+      // Workspace pages are messages/<id>/...; messages/index.html is the plain index.
       const stages: [string, (() => Promise<unknown>) | null][] = [["", null]];
-      if (width === 390 && page.startsWith("messages/"))
+      if (width === 390 && /^messages\/[^/]+\//.test(page))
         stages.splice(
           0,
           1,

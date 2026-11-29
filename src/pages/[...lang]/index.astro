@@ -3,7 +3,7 @@ import { getCollection } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import StartHere from "../../components/StartHere";
 import { STEPS } from "../../lib/content-schemas";
-import { toolHref } from "../../lib/lesson-tools";
+import { toolPath } from "../../lib/lesson-tools";
 import { resolveLessons } from "../../lib/lessons";
 import { t, type UiKey } from "../../i18n/t";
 import { localeFromParam, pageBase } from "../../i18n/locale";
@@ -14,14 +14,30 @@ export const getStaticPaths = () =>
 const locale = localeFromParam(Astro.params.lang);
 const pages = pageBase(locale);
 const lessons = resolveLessons(await getCollection("lessons"), locale);
+const ref = (e: { id: string; data: { message: string; lesson: string } }) => ({
+  id: e.id,
+  message: e.data.message,
+  lesson: e.data.lesson,
+});
+const tools = {
+  flows: (await getCollection("flows")).map(ref),
+  mappings: (await getCollection("mappings")).map(ref),
+  quizzes: (await getCollection("quizzes")).map(ref),
+};
 // Every step shows "Open step" for its tool and links its lesson; step 1's tool is its lesson.
-// Every step must have a lesson and a tool: the build fails otherwise.
+// Every step must have a lesson and exactly one tool: the build fails otherwise.
 const steps = STEPS.map((id) => {
   const lesson = lessons.find((l) => l.entry.data.step === id);
   if (!lesson) throw new Error(`Start-here step "${id}" has no lesson`);
   const lessonHref = `${pages}lessons/${lesson.slug}/`;
-  const href = id === "lesson" ? lessonHref : toolHref(id, pages);
-  if (!href) throw new Error(`Start-here step "${id}" has no tool`);
+  const href =
+    id === "lesson"
+      ? lessonHref
+      : pages +
+        toolPath(
+          { slug: lesson.slug, step: id, message: lesson.entry.data.message },
+          tools,
+        );
   return {
     id,
     title: t(`home.step.${id}.title` as UiKey, locale),
@@ -50,8 +66,9 @@ const labels = {
     </h2>
     <p class="mt-2 mb-4 text-muted">{t("home.start.intro", locale)}</p>
     <StartHere client:load steps={steps} labels={labels} />
-    <p class="mt-4">
+    <p class="mt-4 flex flex-wrap gap-x-6 gap-y-1">
       <a href={`${pages}lessons/`}>{t("home.start.alllessons", locale)}</a>
+      <a href={`${pages}messages/`}>{t("home.start.allmessages", locale)}</a>
     </p>
   </div>
 </Base>

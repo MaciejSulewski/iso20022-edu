@@ -29,17 +29,17 @@ npm run import-xsd -- schemas/<id>.xsd src/data/schema src/data/erepository/<id>
 ## 2. Content
 
 - **Message metadata:** `src/content/messages/<id>.yaml`. Copy the pacs.008 file's shape: name, purpose, `mtEquivalent`, sources, and `lastReviewed` set to unreviewed.
-- **Synthetic sample:** `src/content/samples/<sample>.xml` plus its YAML (fictional BICs, test IBANs), valid under `xmllint --schema schemas/<id>.xsd`. Add it to the per-file schema map that T-112 gives `check:xml` (today `check:xml` validates every sample against the pacs.008 XSD only, so this skill needs T-112 merged).
+- **Synthetic sample:** `src/content/samples/<sample>.xml` plus its YAML (fictional BICs, test IBANs), valid under `xmllint --schema schemas/<id>.xsd`. `npm run check:xml` picks `schemas/<id>.xsd` from the sample YAML's `message`; no map entry is needed.
 - **Overlay:** `src/content/annotations/<id>.yaml`. Cover every element of the sample: `byPath` first, then `byType` for shared types, then `codes`. Use your own wording; the official definition is shown by the site, never typed.
-- **Glossary terms:** new terms for elements only this message has, in `src/content/glossary/`.
-- **Links:** to and from related lessons or flows, where they exist.
+- **Glossary terms:** new terms for elements only this message has, in `src/content/glossary/`. `scripts/check-glossary.ts` and the UI strings `glossary.official.note` and `glossary.draft` still assume pacs.008.001.14; generalise them in the first task that adds a term for another message.
+- **Links:** to and from related lessons or flows, where they exist. A new lesson needs `message: <id>` in its front matter. A Start-here step takes the one flow, mapping or quiz with the same `lesson` and `message` as its lesson; a second match fails the build.
 - **Sources:** every new source goes in `docs/sources.md`.
 - **UI strings:** a new key in `src/i18n/ui.en.json` needs a `src/i18n/ui.pl.json` entry with the same `{placeholders}` (`npm test` fails otherwise). Content stays English and falls back on Polish pages ([[ADR-022 Polish locale]]).
 
 ## 3. Checks and review
 
 - **Changelog entry:** add `src/content/changelog/YYYY-MM-DD-slug.yaml` (step 8 of `docs/maintenance.md`) with `messages: [<id>]`, so `/changelog/` names the new message.
-- `npm run check:content` must be clean (coverage report: every sample element annotated).
+- `npm run check:content` must be clean, and its `Coverage <id>:` line for the new message must show every sample element annotated.
 - Run `npm run verify` on the branch head.
 - Reviews run as usual: `task-reviewer`, and `content-reviewer` for every text file.
 - Add a `#me` ledger task to review the new message's content for accuracy, and link it from the session note's "Important for the owner".

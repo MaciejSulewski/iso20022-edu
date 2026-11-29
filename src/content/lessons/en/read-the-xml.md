@@ -3,6 +3,7 @@ title: Reading the annotated XML
 summary: How to read the sample message on the workspace page, from its markers to its code values.
 step: xml
 order: 2
+message: pacs.008.001.14
 relatedElements:
   - GrpHdr
   - GrpHdr/SttlmInf/SttlmMtd

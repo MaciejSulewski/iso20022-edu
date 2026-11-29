@@ -59,7 +59,7 @@ iso20022-edu/
     i18n/ui.en.json, ui.pl.json # all UI text goes through t(key, locale); pl has every en key (t.test.ts)
     i18n/t.ts, i18n/locale.ts   # t(); Locale, localeFromParam, pageBase (page-link prefix), switchHref
     layouts/Base.astro          # header (language switch, hreflang), palette, footer with disclaimer and licences
-    pages/[...lang]/            # every page twice, at / (en) and /pl/: index (Start here), messages/[id]/[...sample]
+    pages/[...lang]/            # every page twice, at / (en) and /pl/: index (Start here), messages/ (index), messages/[id]/[...sample]
                                 # (the workspace), lessons/, flows/[id], mappings/[id] (static), glossary/ (static), quiz/[id],
                                 # changelog/, dev/ui (primitives showcase, English only)
     pages/                      # 404 (English only),
@@ -67,7 +67,8 @@ iso20022-edu/
     styles/global.css           # Tailwind import, design tokens, dark mode
   scripts/
     import-xsd.ts, extract-erepository.ts, schema-diff.ts, schema-model.ts   # generation, the yearly diff, the zod model
-    check-content.ts            # cross-reference rules for every collection, coverage report (runs in build)
+    check-content.ts            # cross-reference rules for every collection, each against its message's schema; coverage per message (runs in build)
+    check-xml.ts                # xmllint per message, XSD from each sample's `message` (npm run check:xml)
     check-ledger.ts             # ledger format; --prs checks merged task branches
     check-*.ts (UI)             # Playwright browser checks in check:ui; settled() in ui-wait.ts
     check-a11y.ts, check-js-size.ts, serve-dist.ts

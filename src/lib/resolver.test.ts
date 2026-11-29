@@ -14,6 +14,17 @@ const schema: Schema = JSON.parse(
 test("root type is the message type", () =>
   assert.equal(rootTypeName(schema), "FIToFICustomerCreditTransferV14"));
 
+test("pacs.002 schema: own root type, paths resolve", () => {
+  const s: Schema = JSON.parse(
+    readFileSync(
+      new URL("../data/schema/pacs.002.001.16.json", import.meta.url),
+      "utf8",
+    ),
+  );
+  assert.equal(rootTypeName(s), "FIToFIPaymentStatusReportV16");
+  assert.equal(resolvePath(s, "GrpHdr/MsgId")?.typeName, "Max35Text");
+});
+
 test("simple element by path", () => {
   const r = resolvePath(schema, "GrpHdr/MsgId");
   assert.equal(r?.kind, "simple");
