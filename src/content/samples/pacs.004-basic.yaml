@@ -5,5 +5,6 @@ order: 1
 title: Return of the basic credit transfer
 scenario: >-
   The creditor agent sends the EUR 1000.00 of the pacs.008-basic credit transfer
-  back to the debtor agent, with reason code AC04 (the account is closed). All
-  parties are fictional.
+  back to the debtor agent, with return reason code AC04. AC04 comes from the
+  ISO external return reason code list; the SEPA credit transfer guidelines
+  (EPC) map their "Account closed" reason to it. All parties are fictional.
