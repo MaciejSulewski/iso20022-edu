@@ -1,7 +1,7 @@
 id: return-reason
 term: Return reason
 plain: >-
-  Why a bank sends a payment's money back in a payment return. It is given per returned payment, either as a short code from a list that ISO 20022 publishes outside the schema, or as a text the banks have agreed between themselves, and it can come with free text and the name of the party that issued the return. The return finds the original payment by repeating its references, such as the end-to-end reference and the UETR.
+  Why a bank sends a payment's money back in a payment return. It is given for each returned payment, or once for the whole original message when the entire message is returned, either as a short code from an external code list kept outside the schema, or as a text the banks have agreed between themselves, and it can come with free text, and it can name the party that issued the return. The return finds the original payment by repeating its references, such as the end-to-end reference and the UETR.
 message: pacs.004.001.15
 elements:
   - TxInf/RtrRsnInf

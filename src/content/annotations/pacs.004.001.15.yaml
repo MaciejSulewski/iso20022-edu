@@ -71,7 +71,7 @@ byPath:
       - E2E-INV-0457
   TxInf/OrgnlUETR:
     explanation:
-      en: A copy of the UETR of the original payment, the unique identifier that follows the payment from start to end. It lets the receiving bank find the original payment even when other references differ. In the sample it is the UETR of the pacs.008-basic sample.
+      en: A copy of the UETR of the original payment, the unique identifier that follows the payment from start to end. It gives the receiving bank one more reference to match the return to the original payment. In the sample it is the UETR of the pacs.008-basic sample.
     examples:
       - 8a562c67-ca16-48ba-b074-65581be6f011
       - 3f1d7c52-9b8e-4a6d-8c4f-2e7a15d0b9c3
@@ -91,7 +91,7 @@ byPath:
       - Ccy="USD", value 2450.50
   TxInf/IntrBkSttlmDt:
     explanation:
-      en: "The day the two banks settle the return: the money leaves the balance of the bank that owes it and reaches the bank it is due to. It is the date of the return, not of the original payment."
+      en: "The settlement day of the return itself: the day the returned funds move between the two banks. The original payment's settlement date is a different element."
     notes:
       en: The date sits either here or once in the header for all payments, never both, and one of the two must be given. In the sample the original payment settled on 2026-11-23 and the return settles on 2026-11-24.
     examples:
@@ -158,6 +158,6 @@ codes:
     CRED:
       en: The creditor pays all the fees for this payment.
     SHAR:
-      en: The two sides split the fees. The debtor pays the fees on the sending side and the creditor pays the fees on the receiving side.
+      en: "The fees are split. For a credit transfer, the debtor pays the sending-side fees and the creditor the receiving-side ones; for a direct debit it is the other way round. The schema does not say how these roles apply in a return."
     SLEV:
       en: The fees follow the rules of the service level or scheme the payment uses.
