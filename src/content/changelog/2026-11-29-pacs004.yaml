@@ -1,0 +1,8 @@
+id: 2026-11-29-pacs004
+date: "2026-11-29"
+title: A third message, pacs.004 payment return
+summary: >-
+  pacs.004.001.15 joins the Messages page. It is the message a bank uses to send the money of an earlier payment back, with a reason.
+  Its annotated sample returns the first pacs.008 sample and explains the copied original references, the original and returned amounts and the reason code.
+messages:
+  - pacs.004.001.15

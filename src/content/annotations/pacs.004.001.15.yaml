@@ -1,0 +1,163 @@
+message: pacs.004.001.15
+byPath:
+  GrpHdr:
+    explanation:
+      en: "The header block at the top of the payment return. It holds what applies to the return as a whole: its own reference, when it was made, how many returned payments it carries and how the banks settle them. It can also give a total returned amount, a settlement date for all payments, the sending and receiving banks and a flag that returns a whole original message at once; this sample uses none of them."
+  GrpHdr/MsgId:
+    explanation:
+      en: The reference the bank sending this return gives to the return message itself, so the receiving bank can quote it later. It is a new reference, not the one of the payment message being returned; that one sits in OrgnlMsgId.
+    examples:
+      - RTR-2026-0001
+      - RTR-2026-0042
+  GrpHdr/CreDtTm:
+    explanation:
+      en: The moment the sending bank created this return message, as a date and a time. In the sample the return is made on 2026-11-24, three days after the pacs.008 it returns was created and one day after that payment settled.
+    examples:
+      - "2026-11-24T09:00:00Z"
+      - "2026-11-25T14:30:00Z"
+  GrpHdr/NbOfTxs:
+    explanation:
+      en: How many returned payments the message contains. The receiving bank can compare it with the transaction blocks it actually received. This sample returns one payment and carries one transaction block.
+    notes:
+      en: The schema's rules tie it to the group return flag (GrpRtr). When that flag is false, the number must equal the number of transaction blocks, and at least one must be present.
+    examples:
+      - "1"
+  GrpHdr/SttlmInf:
+    explanation:
+      en: The block that says how the two banks settle the returned money between themselves, that is, how the funds actually move back, as opposed to the message that asks for it.
+  GrpHdr/SttlmInf/SttlmMtd:
+    explanation:
+      en: "The way the two banks settle the return. The codes are the same as in a credit transfer: the instructed bank settles, the instructing bank settles, a separate cover payment moves the funds, or a clearing system does."
+    notes:
+      en: "The sample uses INDA, so the bank that receives this return (the instructed agent, here TESTGB2LXXX) does the settling. A schema rule forbids COVE when the payments being returned are direct debits; this sample returns a credit transfer."
+    examples:
+      - INDA
+  TxInf:
+    explanation:
+      en: "One block per returned payment. It points back to the original payment by copies of its references, says how much money goes back and can give the reason. The message can repeat this block for many payments."
+    notes:
+      en: The block is left out only when the whole original message is returned at once (GrpRtr is true); the schema's rules then forbid it. When the flag is false, at least one block must be present.
+  TxInf/RtrId:
+    explanation:
+      en: "A new reference the bank sending the return gives to this one returned payment, for use between it and the bank that receives the return. It is not a copy of any reference of the original payment. It is optional."
+    examples:
+      - RTR-0001
+      - RTR-0042
+  TxInf/OrgnlGrpInf:
+    explanation:
+      en: The block that names the original message this payment came in, by its reference and its message type, and optionally its creation time. The return message can also name the original message once at its top level (OrgnlGrpInf); when it does, this block must not appear in the transaction blocks. This sample gives it per transaction.
+  TxInf/OrgnlGrpInf/OrgnlMsgId:
+    explanation:
+      en: "A copy of the message reference (GrpHdr/MsgId) of the original message. In the sample it is MSG-2026-0001, the MsgId of the pacs.008-basic sample, which links the return to that payment message."
+    examples:
+      - MSG-2026-0001
+      - MSG-2026-0042
+  TxInf/OrgnlGrpInf/OrgnlMsgNmId:
+    explanation:
+      en: The message type and version of the original message, for example pacs.008.001.14 for a credit transfer. It tells the receiving bank what kind of message is being returned.
+    examples:
+      - pacs.008.001.14
+  TxInf/OrgnlInstrId:
+    explanation:
+      en: A copy of the instruction reference (InstrId) of the original payment. In the sample it is INSTR-0001, as in the pacs.008-basic sample.
+    examples:
+      - INSTR-0001
+      - INSTR-0042
+  TxInf/OrgnlEndToEndId:
+    explanation:
+      en: A copy of the end-to-end reference (EndToEndId) of the original payment, the reference the party that started the payment set. In the sample it is E2E-0001, as in the pacs.008-basic sample.
+    examples:
+      - E2E-0001
+      - E2E-INV-0457
+  TxInf/OrgnlUETR:
+    explanation:
+      en: A copy of the UETR of the original payment, the unique identifier that follows the payment from start to end. It lets the receiving bank find the original payment even when other references differ. In the sample it is the UETR of the pacs.008-basic sample.
+    examples:
+      - 8a562c67-ca16-48ba-b074-65581be6f011
+      - 3f1d7c52-9b8e-4a6d-8c4f-2e7a15d0b9c3
+  TxInf/OrgnlIntrBkSttlmAmt:
+    explanation:
+      en: A copy of the amount that moved between the banks in the original payment, with its currency in the Ccy attribute. It describes what was sent, not what goes back. It is optional. In the sample it is EUR 1000.00, the IntrBkSttlmAmt of the pacs.008-basic sample.
+    examples:
+      - Ccy="EUR", value 1000.00
+      - Ccy="USD", value 2450.50
+  TxInf/RtrdIntrBkSttlmAmt:
+    explanation:
+      en: The amount that moves between the banks in this return, with its currency in the Ccy attribute. It is the only element the transaction block requires. It accepts only currencies in use today.
+    notes:
+      en: "Do not confuse it with OrgnlIntrBkSttlmAmt, the amount of the original payment. The two are separate elements, so a return can state an amount that differs from the original; in the sample both are EUR 1000.00. When the header gives a total returned amount, the schema's rules require every returned amount to be in the total's currency and the total to equal their sum."
+    examples:
+      - Ccy="EUR", value 1000.00
+      - Ccy="USD", value 2450.50
+  TxInf/IntrBkSttlmDt:
+    explanation:
+      en: "The day the two banks settle the return: the money leaves the balance of the bank that owes it and reaches the bank it is due to. It is the date of the return, not of the original payment."
+    notes:
+      en: The date sits either here or once in the header for all payments, never both, and one of the two must be given. In the sample the original payment settled on 2026-11-23 and the return settles on 2026-11-24.
+    examples:
+      - "2026-11-24"
+      - "2026-11-25"
+  TxInf/ChrgBr:
+    explanation:
+      en: "Says who pays the fees for processing the return. It applies to the return message, not to the original payment. The codes are the same as in a credit transfer: shared (SHAR), all on the debtor (DEBT), all on the creditor (CRED), or following the rules of the service level or scheme in use (SLEV)."
+    notes:
+      en: The sample uses SHAR, the same code the pacs.008-basic sample used for the original payment.
+    examples:
+      - SHAR
+      - SLEV
+  TxInf/InstgAgt:
+    explanation:
+      en: "The instructing agent. In a payment return this is the bank that sends the return. Read it as 'who sends this return', not 'who sent the original payment'."
+    notes:
+      en: "The roles turn round compared with the pacs.008. In the pacs.008-basic sample TESTGB2LXXX is the debtor's agent, which the sample treats as the sending bank, and TESTDEFFXXX the creditor's agent. In this return TESTDEFFXXX sends the money back, so it is the instructing agent here."
+  TxInf/InstdAgt:
+    explanation:
+      en: "The instructed agent. In a payment return this is the bank that receives the return. Read it as 'who receives this return', not 'who received the original payment'."
+    notes:
+      en: In this sample it is TESTGB2LXXX, the debtor's agent of the pacs.008-basic sample, which now gets the money back.
+  TxInf/InstgAgt/FinInstnId/BICFI:
+    explanation:
+      en: The BIC (ISO 9362) of the bank that sends this return. In the sample it is the creditor's bank of the pacs.008. The sample's BIC is fictional.
+    examples:
+      - TESTDEFFXXX
+  TxInf/InstdAgt/FinInstnId/BICFI:
+    explanation:
+      en: The BIC (ISO 9362) of the bank that receives this return. In the sample it is the debtor's bank of the pacs.008. The sample's BIC is fictional.
+    examples:
+      - TESTGB2LXXX
+  TxInf/RtrRsnInf:
+    explanation:
+      en: "The block that explains why the payment goes back. It can name the party that issued the return, give the reason and add free text. It is optional and can repeat."
+  TxInf/RtrRsnInf/Rsn:
+    explanation:
+      en: A choice between two ways to give the return reason. Use a code from an external code list (Cd) or a text the parties have agreed between themselves (Prtry), never both.
+  TxInf/RtrRsnInf/Rsn/Cd:
+    explanation:
+      en: The return reason as a code from an external list that is kept outside this message's schema. The schema only requires one to four characters, so which codes are valid depends on that list.
+    notes:
+      en: "The sample uses AC04. AC04 comes from the ISO external return reason code list; the SEPA credit transfer guidelines (EPC) map their 'Account closed' reason to it."
+    examples:
+      - AC04
+byType:
+  FinancialInstitutionIdentification23:
+    explanation:
+      en: The block that identifies a bank. It can hold a BIC, a clearing-system member identifier, a legal entity identifier (LEI) or another identifier, and also the bank's name and address. This sample uses only a BIC.
+codes:
+  SettlementMethod1Code:
+    INDA:
+      en: The bank that receives the instruction does the settling.
+    INGA:
+      en: The bank that sends the instruction does the settling, then passes the payment on to the next bank.
+    COVE:
+      en: The banks settle with a separate cover payment instead of through this message.
+    CLRG:
+      en: The banks settle through a payment clearing system.
+  ChargeBearerType1Code:
+    DEBT:
+      en: The debtor pays all the fees for this payment.
+    CRED:
+      en: The creditor pays all the fees for this payment.
+    SHAR:
+      en: The two sides split the fees. The debtor pays the fees on the sending side and the creditor pays the fees on the receiving side.
+    SLEV:
+      en: The fees follow the rules of the service level or scheme the payment uses.
