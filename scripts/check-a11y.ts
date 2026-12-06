@@ -46,7 +46,8 @@ try {
           0,
           1,
           ["XML tab", null],
-          ["Details tab", () => tab.click('[data-id="GrpHdr/MsgId"]')],
+          // the first element of the sample: not every message has GrpHdr/MsgId (camt has Assgnmt/Id)
+          ["Details tab", () => tab.locator("[data-id]").first().click()],
           ["Tree tab", () => tab.getByRole("tab", { name: "Tree" }).click()],
           [
             "XML tab, selected",
