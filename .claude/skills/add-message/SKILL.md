@@ -39,7 +39,7 @@ npm run import-xsd -- schemas/<id>.xsd src/data/schema src/data/erepository/<id>
 ## 3. Checks and review
 
 - **Changelog entry:** add `src/content/changelog/YYYY-MM-DD-slug.yaml` (step 8 of `docs/maintenance.md`) with `messages: [<id>]`, so `/changelog/` names the new message.
-- `npm run check:content` must be clean, and its `Coverage <id>:` line for the new message must show every sample element annotated.
+- `npm run check:content` must be clean. Once the message has an annotation file, every sample element needs an overlay entry (`byPath` or `byType`): a gap fails the check with `<id>: sample element "<path>" has no overlay entry`, and the `Coverage <id>:` line shows the count.
 - As soon as the sample is in, run `npm run build` and `npm run check:ui` once: a new message changes palette results and page lists, and in T-112 and T-116 that broke browser checks after clean task reviews (reviewers do not run `dist/` checks).
 - Run `npm run verify` on the branch head.
 - Reviews run as usual: `task-reviewer`, and `content-reviewer` for every text file.

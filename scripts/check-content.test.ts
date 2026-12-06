@@ -33,7 +33,14 @@ const base = (): Input => ({
   annotations: [
     {
       name: `${id}.yaml`,
-      data: { message: id, byPath: { "GrpHdr/MsgId": { explanation: loc } } },
+      data: {
+        message: id,
+        byPath: {
+          GrpHdr: { explanation: loc },
+          "GrpHdr/MsgId": { explanation: loc },
+          "GrpHdr/NbOfTxs": { explanation: loc },
+        },
+      },
     },
   ],
   samples: [
@@ -55,8 +62,25 @@ const base = (): Input => ({
 test("clean content passes and coverage counts annotated paths", () => {
   const r = checkContent(base());
   assert.deepEqual(r.errors, []);
-  // GrpHdr, MsgId, NbOfTxs: only MsgId is annotated.
+  // GrpHdr, MsgId, NbOfTxs: all annotated.
+  assert.deepEqual(r.coverage, [{ message: id, annotated: 3, total: 3 }]);
+});
+
+test("a sample element without an overlay entry fails", () => {
+  const i = base();
+  anno(i).byPath = { "GrpHdr/MsgId": { explanation: loc } };
+  const r = checkContent(i);
   assert.deepEqual(r.coverage, [{ message: id, annotated: 1, total: 3 }]);
+  assert.deepEqual(r.errors, [
+    `${id}: sample element "GrpHdr" has no overlay entry`,
+    `${id}: sample element "GrpHdr/NbOfTxs" has no overlay entry`,
+  ]);
+});
+
+test("a message without an annotation file may have unannotated samples", () => {
+  const i = base();
+  i.annotations = [];
+  assert.doesNotMatch(errs(i), /has no overlay entry/);
 });
 
 test("dead byPath key fails", () => {
@@ -151,9 +175,15 @@ test("repeated siblings count once", () => {
   const i = base();
   sample(i).xml =
     `<Document><${schema.root}><GrpHdr><MsgId>1</MsgId></GrpHdr><CdtTrfTxInf><PmtId/></CdtTrfTxInf><CdtTrfTxInf><PmtId/></CdtTrfTxInf></${schema.root}></Document>`;
+  anno(i).byPath = {
+    GrpHdr: { explanation: loc },
+    "GrpHdr/MsgId": { explanation: loc },
+    CdtTrfTxInf: { explanation: loc },
+    "CdtTrfTxInf/PmtId": { explanation: loc },
+  };
   const r = checkContent(i);
   assert.deepEqual(r.errors, []);
-  assert.equal(r.coverage[0]!.total, 4);
+  assert.deepEqual(r.coverage, [{ message: id, annotated: 4, total: 4 }]);
 });
 
 test("sharedTypes counts types used by two or more elements and those overlaid", () => {
@@ -860,7 +890,13 @@ const withSecond = (i: Input = base()) => {
   });
   i.annotations.push({
     name: `${id2}.yaml`,
-    data: { message: id2, byPath: { "GrpHdr/MsgId": { explanation: loc } } },
+    data: {
+      message: id2,
+      byPath: {
+        GrpHdr: { explanation: loc },
+        "GrpHdr/MsgId": { explanation: loc },
+      },
+    },
   });
   i.samples.push({
     name: "p.yaml",
@@ -891,8 +927,8 @@ test("each item resolves in its own message's schema", () => {
 
 test("coverage is reported per message", () => {
   assert.deepEqual(checkContent(withSecond()).coverage, [
-    { message: id2, annotated: 1, total: 2 },
-    { message: id, annotated: 1, total: 3 },
+    { message: id2, annotated: 2, total: 2 },
+    { message: id, annotated: 3, total: 3 },
   ]);
 });
 

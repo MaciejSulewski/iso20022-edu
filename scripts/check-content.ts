@@ -91,6 +91,7 @@ export function checkContent({
   const paths = new Map<string, Set<string>>();
   const annotatedPaths = new Map<string, Set<string>>();
   const annotatedTypes = new Map<string, Set<string>>();
+  const overlaid = new Set<string>();
   for (const f of annotations) {
     const a = parsed(f, AnnotationSchema);
     if (!a) continue;
@@ -100,6 +101,7 @@ export function checkContent({
       );
       continue;
     }
+    overlaid.add(a.message);
     const schema = schemaFor(f, a.message);
     if (!schema) continue;
     for (const k of Object.keys(a.byPath)) {
@@ -447,11 +449,19 @@ export function checkContent({
       const schema = byId.get(message)!;
       const byPath = annotatedPaths.get(message);
       const byType = annotatedTypes.get(message);
-      const annotated = [...found].filter((p) => {
-        const r = resolvePath(schema, p);
-        return r && (byPath?.has(r.path) || byType?.has(r.typeName));
-      }).length;
-      return { message, annotated, total: found.size };
+      // found holds only paths that resolve, so a miss here is a real gap.
+      const missing = [...found].filter((p) => {
+        const r = resolvePath(schema, p)!;
+        return !(byPath?.has(r.path) || byType?.has(r.typeName));
+      });
+      if (overlaid.has(message))
+        for (const p of missing.sort())
+          errors.push(`${message}: sample element "${p}" has no overlay entry`);
+      return {
+        message,
+        annotated: found.size - missing.length,
+        total: found.size,
+      };
     });
   return {
     errors,

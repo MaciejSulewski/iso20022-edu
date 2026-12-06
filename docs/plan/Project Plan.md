@@ -120,7 +120,7 @@ How a click resolves an element: the generated structure (ISO name, definition, 
   - a sample element doesn't resolve in the schema;
   - an overlay path, quiz ref or mapping path doesn't exist;
   - a flow points to a missing sample.
-- It reports annotation coverage (the share of elements in the samples that have an overlay).
+- It reports annotation coverage (the share of elements in the samples that have an overlay), and fails when a message with an annotation file has a sample element without an overlay entry.
 - Each collection's own rules (flows, mappings, glossary, quiz, lessons) are in `scripts/check-content.ts`.
 
 ## 4. UI (key screens)
