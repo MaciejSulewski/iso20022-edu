@@ -39,18 +39,18 @@ byPath:
       - TESTDEFFXXX
   Assgnmt/CreDtTm:
     explanation:
-      en: "The moment the assignment was created, as a date and a time. In the sample it is 2026-11-23, the day the original payment settled."
+      en: "The moment the assignment was created, as a date and a time. In the sample the assignment is made on 2026-11-23, the interbank settlement date of the original payment."
     examples:
       - "2026-11-23T10:00:00Z"
       - "2026-11-24T08:15:00Z"
   Case:
     explanation:
-      en: "The investigation case this request belongs to. The request opens (or joins) a case, and the answer will quote the same case so the two messages can be matched."
+      en: "The investigation case this request belongs to. It is optional. When the answer (camt.029) also gives the case, the two messages can be matched by it."
     notes:
-      en: "The schema allows the case at message level or at transaction level but not at both; two of its rules say so. This sample puts it at message level only. This request does not cancel anything by itself: it asks, and the receiving bank answers in a separate message."
+      en: "The case can be given at one of three levels: the whole message (here), the original message group, or one transaction. The schema's rules say to use only one, and this sample uses the message level only. This request does not cancel anything by itself: it asks, and the receiving bank answers in a separate message."
   Case/Id:
     explanation:
-      en: "The reference that identifies the case. Every message about this case repeats it. The sample uses CASE-2026-0001, and the answer sample repeats it."
+      en: "The reference that identifies the case. The sample uses CASE-2026-0001; the answer sample gives the same id."
     examples:
       - CASE-2026-0001
       - CASE-2026-0042
@@ -69,15 +69,15 @@ byPath:
       - TESTGB2LXXX
   Undrlyg:
     explanation:
-      en: "The block that points to the payment or payments the request is about. It is repeatable, so one request message can concern several."
+      en: "The block that points to the payment the request is about. The schema lets it repeat, but its usage note says one cancellation request message deals with only one original payment instruction."
   Undrlyg/TxInf:
     explanation:
-      en: "One block for one payment to cancel. It carries copies of the original payment's references, so the receiving bank can find it, and the reason for the request. The schema says a block concerns one original payment instruction."
+      en: "The block for the payment to cancel. It carries copies of the original payment's references, so the receiving bank can find it, and the reason for the request."
     notes:
       en: "The copies are not new data. In the sample they repeat what the pacs.008-basic sample holds."
   Undrlyg/TxInf/CxlId:
     explanation:
-      en: "A reference the assigning bank gives to this cancellation request, for reconciliation or to link tasks about it. It is new; it is not a copy of any reference of the original payment. It is optional."
+      en: "A reference the assigning bank gives to this cancellation request, so both banks can match later messages and work about this request to it. It is new; it is not a copy of any reference of the original payment. It is optional."
     examples:
       - CXL-0001
       - CXL-0042
@@ -92,7 +92,7 @@ byPath:
       - MSG-2026-0042
   Undrlyg/TxInf/OrgnlGrpInf/OrgnlMsgNmId:
     explanation:
-      en: "The message type and version of the original message. In the sample it is pacs.008.001.14, a credit transfer between banks."
+      en: "The message type and version of the original message. In the sample it is pacs.008.001.14, a customer credit transfer passed between banks."
     examples:
       - pacs.008.001.14
   Undrlyg/TxInf/OrgnlInstrId:
