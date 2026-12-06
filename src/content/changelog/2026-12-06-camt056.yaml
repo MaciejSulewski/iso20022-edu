@@ -1,0 +1,8 @@
+id: 2026-12-06-camt056
+date: "2026-12-06"
+title: A fourth message, camt.056 payment cancellation request
+summary: >-
+  camt.056.001.12 joins the Messages page. It is the message a bank uses to ask the bank it sent a payment to to cancel that payment, and can give a reason.
+  Its annotated sample asks to cancel the first pacs.008 sample and explains the case, the sender and receiver roles, the copied original references and the reason code.
+messages:
+  - camt.056.001.12

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Fictional teaching sample: all BICs, IBANs, names and amounts are synthetic. -->
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:camt.056.001.12">
+  <FIToFIPmtCxlReq>
+    <Assgnmt>
+      <Id>CXL-2026-0001</Id>
+      <Assgnr>
+        <Agt>
+          <FinInstnId>
+            <BICFI>TESTGB2LXXX</BICFI>
+          </FinInstnId>
+        </Agt>
+      </Assgnr>
+      <Assgne>
+        <Agt>
+          <FinInstnId>
+            <BICFI>TESTDEFFXXX</BICFI>
+          </FinInstnId>
+        </Agt>
+      </Assgne>
+      <CreDtTm>2026-11-23T10:00:00Z</CreDtTm>
+    </Assgnmt>
+    <Case>
+      <Id>CASE-2026-0001</Id>
+      <Cretr>
+        <Agt>
+          <FinInstnId>
+            <BICFI>TESTGB2LXXX</BICFI>
+          </FinInstnId>
+        </Agt>
+      </Cretr>
+    </Case>
+    <Undrlyg>
+      <TxInf>
+        <CxlId>CXL-0001</CxlId>
+        <OrgnlGrpInf>
+          <OrgnlMsgId>MSG-2026-0001</OrgnlMsgId>
+          <OrgnlMsgNmId>pacs.008.001.14</OrgnlMsgNmId>
+        </OrgnlGrpInf>
+        <OrgnlInstrId>INSTR-0001</OrgnlInstrId>
+        <OrgnlEndToEndId>E2E-0001</OrgnlEndToEndId>
+        <OrgnlUETR>8a562c67-ca16-48ba-b074-65581be6f011</OrgnlUETR>
+        <OrgnlIntrBkSttlmAmt Ccy="EUR">1000.00</OrgnlIntrBkSttlmAmt>
+        <OrgnlIntrBkSttlmDt>2026-11-23</OrgnlIntrBkSttlmDt>
+        <CxlRsnInf>
+          <Rsn>
+            <Cd>DUPL</Cd>
+          </Rsn>
+        </CxlRsnInf>
+      </TxInf>
+    </Undrlyg>
+  </FIToFIPmtCxlReq>
+</Document>

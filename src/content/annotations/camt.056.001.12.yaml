@@ -1,0 +1,146 @@
+message: camt.056.001.12
+byPath:
+  Assgnmt:
+    explanation:
+      en: "The block that says who sends this request to whom. It holds a reference for the assignment, the sending bank (the assigner), the receiving bank (the assignee) and the time the assignment was made."
+    notes:
+      en: "Here the request is the start of an investigation case, so the assignment is how the case is handed from one bank to the other. A later answer (camt.029) turns the two roles round."
+  Assgnmt/Id:
+    explanation:
+      en: "The reference the sending bank gives to this assignment, so the receiving bank can quote it. It is not the reference of the payment to cancel; that one sits further down, in the copies of the original references."
+    examples:
+      - CXL-2026-0001
+      - CXL-2026-0042
+  Assgnmt/Assgnr:
+    explanation:
+      en: "The assigner: the party that hands the case over. The schema says it is also the sender of the message."
+    notes:
+      en: "In the sample the assigner is TESTGB2LXXX, the bank that sent the original pacs.008-basic payment. It is the one that now asks for the cancellation."
+  Assgnmt/Assgnr/Agt:
+    explanation:
+      en: "The assigner given as a bank (an agent), here by its financial institution identification."
+  Assgnmt/Assgnr/Agt/FinInstnId/BICFI:
+    explanation:
+      en: "The BIC (ISO 9362) of the bank that sends this request. The sample's BIC is fictional."
+    examples:
+      - TESTGB2LXXX
+  Assgnmt/Assgne:
+    explanation:
+      en: "The assignee: the party to which the case is handed. The schema says it is also the receiver of the message."
+    notes:
+      en: "In the sample the assignee is TESTDEFFXXX, the bank that received the original payment. It is the bank asked to cancel, and the one that answers."
+  Assgnmt/Assgne/Agt:
+    explanation:
+      en: "The assignee given as a bank (an agent), here by its financial institution identification."
+  Assgnmt/Assgne/Agt/FinInstnId/BICFI:
+    explanation:
+      en: "The BIC (ISO 9362) of the bank that receives this request. The sample's BIC is fictional."
+    examples:
+      - TESTDEFFXXX
+  Assgnmt/CreDtTm:
+    explanation:
+      en: "The moment the assignment was created, as a date and a time. In the sample the assignment is made on 2026-11-23, the interbank settlement date of the original payment."
+    examples:
+      - "2026-11-23T10:00:00Z"
+      - "2026-11-24T08:15:00Z"
+  Case:
+    explanation:
+      en: "The investigation case this request belongs to. It is optional. When the answer (camt.029) also gives the case, the two messages can be matched by it."
+    notes:
+      en: "The case can be given at one of three levels: the whole message (here), the original message group, or one transaction. The schema's rules say to use only one, and this sample uses the message level only. This request does not cancel anything by itself: it asks, and the receiving bank answers in a separate message."
+  Case/Id:
+    explanation:
+      en: "The reference that identifies the case. The sample uses CASE-2026-0001; the answer sample gives the same id."
+    examples:
+      - CASE-2026-0001
+      - CASE-2026-0042
+  Case/Cretr:
+    explanation:
+      en: "The creator of the case: the party that opened it. It can be, but need not be, the same party as the assigner."
+    notes:
+      en: "In the sample the creator is TESTGB2LXXX, the same bank as the assigner."
+  Case/Cretr/Agt:
+    explanation:
+      en: "The case creator given as a bank (an agent), here by its financial institution identification."
+  Case/Cretr/Agt/FinInstnId/BICFI:
+    explanation:
+      en: "The BIC (ISO 9362) of the bank that created the case. The sample's BIC is fictional."
+    examples:
+      - TESTGB2LXXX
+  Undrlyg:
+    explanation:
+      en: "The block that points to the payment the request is about. The schema lets it repeat, but its usage note says one cancellation request message deals with only one original payment instruction."
+  Undrlyg/TxInf:
+    explanation:
+      en: "The block for the payment to cancel. It carries copies of the original payment's references, so the receiving bank can find it, and the reason for the request."
+    notes:
+      en: "The copies are not new data. In the sample they repeat what the pacs.008-basic sample holds."
+  Undrlyg/TxInf/CxlId:
+    explanation:
+      en: "A reference the assigning bank gives to this cancellation request, so both banks can match later messages and work about this request to it. It is new; it is not a copy of any reference of the original payment. It is optional."
+    examples:
+      - CXL-0001
+      - CXL-0042
+  Undrlyg/TxInf/OrgnlGrpInf:
+    explanation:
+      en: "The block that names the original message the payment came in, by its message reference and its message type."
+  Undrlyg/TxInf/OrgnlGrpInf/OrgnlMsgId:
+    explanation:
+      en: "A copy of the message reference (GrpHdr/MsgId) of the original message. In the sample it is MSG-2026-0001, the MsgId of the pacs.008-basic sample."
+    examples:
+      - MSG-2026-0001
+      - MSG-2026-0042
+  Undrlyg/TxInf/OrgnlGrpInf/OrgnlMsgNmId:
+    explanation:
+      en: "The message type and version of the original message. In the sample it is pacs.008.001.14, a customer credit transfer passed between banks."
+    examples:
+      - pacs.008.001.14
+  Undrlyg/TxInf/OrgnlInstrId:
+    explanation:
+      en: "A copy of the instruction reference (InstrId) of the original payment. In the sample it is INSTR-0001, as in the pacs.008-basic sample."
+    examples:
+      - INSTR-0001
+      - INSTR-0042
+  Undrlyg/TxInf/OrgnlEndToEndId:
+    explanation:
+      en: "A copy of the end-to-end reference (EndToEndId) of the original payment, the reference the party that started the payment set. In the sample it is E2E-0001, as in the pacs.008-basic sample."
+    examples:
+      - E2E-0001
+      - E2E-INV-0457
+  Undrlyg/TxInf/OrgnlUETR:
+    explanation:
+      en: "A copy of the UETR of the original payment, the unique identifier that follows the payment from start to end. It gives the receiving bank one more way to find the payment. In the sample it is the UETR of the pacs.008-basic sample."
+    examples:
+      - 8a562c67-ca16-48ba-b074-65581be6f011
+      - 3f1d7c52-9b8e-4a6d-8c4f-2e7a15d0b9c3
+  Undrlyg/TxInf/OrgnlIntrBkSttlmAmt:
+    explanation:
+      en: "A copy of the amount that moved between the banks in the original payment, with its currency in the Ccy attribute. In the sample it is EUR 1000.00, the IntrBkSttlmAmt of the pacs.008-basic sample."
+    notes:
+      en: "It describes the payment to cancel, not an amount to pay back. It is optional."
+    examples:
+      - Ccy="EUR", value 1000.00
+      - Ccy="USD", value 2450.50
+  Undrlyg/TxInf/OrgnlIntrBkSttlmDt:
+    explanation:
+      en: "A copy of the settlement date of the original payment. In the sample it is 2026-11-23, the date in the pacs.008-basic sample."
+    examples:
+      - "2026-11-23"
+      - "2026-11-24"
+  Undrlyg/TxInf/CxlRsnInf:
+    explanation:
+      en: "The block that says why the cancellation is asked for. It can name the party that issues the request, give the reason and add free text. It is optional and can repeat."
+  Undrlyg/TxInf/CxlRsnInf/Rsn:
+    explanation:
+      en: "A choice between two ways to give the reason. Use a code from an external code list (Cd) or a text the parties have agreed between themselves (Prtry), never both."
+  Undrlyg/TxInf/CxlRsnInf/Rsn/Cd:
+    explanation:
+      en: "The reason as a code from an external list that is kept outside this message's schema. The schema lists no values for it, so which codes are valid depends on that list."
+    notes:
+      en: "The sample uses DUPL. It is a code from an external list that this site did not read, so this page does not say what it means. The element's job is to tell the receiving bank why the sender asks for the cancellation. Asking is not cancelling: the receiving bank decides and answers in a separate message (camt.029)."
+    examples:
+      - DUPL
+byType:
+  FinancialInstitutionIdentification23:
+    explanation:
+      en: "The block that identifies a bank. It can hold a BIC, a clearing-system member identifier, a legal entity identifier (LEI) or another identifier, and also the bank's name and address. This sample uses only a BIC."

@@ -1,0 +1,153 @@
+message: camt.029.001.14
+byPath:
+  Assgnmt:
+    explanation:
+      en: "The block that says who sends this answer to whom. It holds a reference for the assignment, the sending bank (the assigner), the receiving bank (the assignee) and the time the assignment was made."
+    notes:
+      en: "The roles are turned round compared with the camt.056 request. The bank that was asked to cancel (the assignee there) is now the sender, and the bank that asked is the receiver."
+  Assgnmt/Id:
+    explanation:
+      en: "The reference the answering bank gives to this assignment, so the receiving bank can quote it. It is new; it is not a copy of the request's assignment reference or of any reference of the original payment."
+    examples:
+      - RES-2026-0001
+      - RES-2026-0042
+  Assgnmt/Assgnr:
+    explanation:
+      en: "The assigner: the party that hands the case over. The schema says it is also the sender of the message."
+    notes:
+      en: "In the sample the assigner is TESTDEFFXXX, the bank that received the original pacs.008-basic payment and the camt.056-basic request. It is now the one that answers."
+  Assgnmt/Assgnr/Agt:
+    explanation:
+      en: "The assigner given as a bank (an agent), here by its financial institution identification."
+  Assgnmt/Assgnr/Agt/FinInstnId/BICFI:
+    explanation:
+      en: "The BIC (ISO 9362) of the bank that sends this answer. The sample's BIC is fictional."
+    examples:
+      - TESTDEFFXXX
+  Assgnmt/Assgne:
+    explanation:
+      en: "The assignee: the party the case is handed to. The schema says it is also the receiver of the message."
+    notes:
+      en: "In the sample the assignee is TESTGB2LXXX, the bank that sent the original payment and asked for its cancellation."
+  Assgnmt/Assgne/Agt:
+    explanation:
+      en: "The assignee given as a bank (an agent), here by its financial institution identification."
+  Assgnmt/Assgne/Agt/FinInstnId/BICFI:
+    explanation:
+      en: "The BIC (ISO 9362) of the bank that receives this answer. The sample's BIC is fictional."
+    examples:
+      - TESTGB2LXXX
+  Assgnmt/CreDtTm:
+    explanation:
+      en: "The moment the assignment was created, as a date and a time. In the sample the answer is made on 2026-11-23, an hour after the request."
+    examples:
+      - "2026-11-23T11:00:00Z"
+      - "2026-11-24T09:30:00Z"
+  RslvdCase:
+    explanation:
+      en: "The investigation case that this answer resolves. It is optional. When the request (camt.056) also gives the case, the two messages can be matched by it."
+    notes:
+      en: "The case can be given at one of four levels: the message (here), the original group (the cancellation request as a whole), the payment information or the transaction. The schema's rules say to use only one level, and this sample uses the message level only."
+  RslvdCase/Id:
+    explanation:
+      en: "The reference that identifies the case. The sample uses CASE-2026-0001, the same id as in the camt.056-basic request."
+    examples:
+      - CASE-2026-0001
+      - CASE-2026-0042
+  RslvdCase/Cretr:
+    explanation:
+      en: "The creator of the case: the party that opened it. The schema's usage text for the message says it is forwarded until it reaches the case creator."
+    notes:
+      en: "In the sample the creator is TESTGB2LXXX, the bank that opened the case in the camt.056-basic request. It is also the receiver of this answer."
+  RslvdCase/Cretr/Agt:
+    explanation:
+      en: "The case creator given as a bank (an agent), here by its financial institution identification."
+  RslvdCase/Cretr/Agt/FinInstnId/BICFI:
+    explanation:
+      en: "The BIC (ISO 9362) of the bank that created the case. The sample's BIC is fictional."
+    examples:
+      - TESTGB2LXXX
+  Sts:
+    explanation:
+      en: "The status of the investigation, which is the status of the case as a whole. It is a choice of one of four forms."
+    notes:
+      en: "This is not the status of the single payment. That one is given further down, in TxCxlSts. The sample uses the Conf form, a coded confirmation."
+  Sts/Conf:
+    explanation:
+      en: "A four-character code for where the investigation stands, taken from an ISO external code list kept outside this message's schema. The schema lists no values for it."
+    notes:
+      en: "The sample uses CNCL. It is a code from an external list that this site did not read, so this page does not say what it means. The element's job is to tell the receiving bank the outcome or state of the case. The schema also has a rule that names two other codes, PECR and RJCR: with either one, the cancellation details must be present. The sample uses neither."
+    examples:
+      - CNCL
+  CxlDtls:
+    explanation:
+      en: "The details of the payments the cancellation request was about. It is optional and can repeat."
+  CxlDtls/TxInfAndSts:
+    explanation:
+      en: "The block for one payment. It repeats the original payment's references so the receiving bank can find it, and gives the status of the cancellation request for that payment."
+    notes:
+      en: "Two other blocks at the same level give a status for the whole cancellation request message or for one payment information block. The sample uses this transaction block only."
+  CxlDtls/TxInfAndSts/CxlStsId:
+    explanation:
+      en: "A reference the assigner (here the answering bank) gives to this cancellation status, so both banks can match later messages and tasks to this status. It is new; it is not a copy of any reference of the original payment. It is optional."
+    examples:
+      - RES-0001
+      - RES-0042
+  CxlDtls/TxInfAndSts/OrgnlGrpInf:
+    explanation:
+      en: "The block that identifies the original message of the payment being answered, by its message reference and its message type. In this sample that message is the pacs.008-basic one; the schema does not fix which kind of message it is."
+  CxlDtls/TxInfAndSts/OrgnlGrpInf/OrgnlMsgId:
+    explanation:
+      en: "A copy of the message reference (GrpHdr/MsgId) of the original message. In the sample it is MSG-2026-0001, the MsgId of the pacs.008-basic sample."
+    examples:
+      - MSG-2026-0001
+      - MSG-2026-0042
+  CxlDtls/TxInfAndSts/OrgnlGrpInf/OrgnlMsgNmId:
+    explanation:
+      en: "The message type and version of the original message. In the sample it is pacs.008.001.14, a customer credit transfer passed between banks."
+    examples:
+      - pacs.008.001.14
+  CxlDtls/TxInfAndSts/OrgnlInstrId:
+    explanation:
+      en: "A copy of the instruction reference (InstrId) of the original payment. In the sample it is INSTR-0001, as in the pacs.008-basic sample."
+    examples:
+      - INSTR-0001
+      - INSTR-0042
+  CxlDtls/TxInfAndSts/OrgnlEndToEndId:
+    explanation:
+      en: "A copy of the end-to-end reference (EndToEndId) of the original payment, the reference the party that started the payment set. In the sample it is E2E-0001, as in the pacs.008-basic sample."
+    examples:
+      - E2E-0001
+      - E2E-INV-0457
+  CxlDtls/TxInfAndSts/OrgnlUETR:
+    explanation:
+      en: "A copy of the UETR of the original payment, the unique identifier that follows the payment from start to end. In the sample it is the UETR of the pacs.008-basic sample."
+    examples:
+      - 8a562c67-ca16-48ba-b074-65581be6f011
+      - 3f1d7c52-9b8e-4a6d-8c4f-2e7a15d0b9c3
+  CxlDtls/TxInfAndSts/TxCxlSts:
+    explanation:
+      en: "The status of the cancellation request for this payment, as one of three codes from the schema: RJCR (request rejected), ACCR (cancellation accepted) or PDCR (request pending)."
+    notes:
+      en: "It differs from Sts/Conf: Sts/Conf is about the case, TxCxlSts is about one payment. The sample gives ACCR, so the answer says the cancellation of this payment is accepted. It is optional."
+    examples:
+      - ACCR
+      - PDCR
+  CxlDtls/TxInfAndSts/OrgnlIntrBkSttlmAmt:
+    explanation:
+      en: "A copy of the amount that moved between the banks in the original payment, with its currency in the Ccy attribute. In the sample it is EUR 1000.00, the IntrBkSttlmAmt of the pacs.008-basic sample."
+    notes:
+      en: "It describes the payment the request was about, not an amount to pay back. It is optional."
+    examples:
+      - Ccy="EUR", value 1000.00
+      - Ccy="USD", value 2450.50
+  CxlDtls/TxInfAndSts/OrgnlIntrBkSttlmDt:
+    explanation:
+      en: "A copy of the settlement date of the original payment. In the sample it is 2026-11-23, the date in the pacs.008-basic sample."
+    examples:
+      - "2026-11-23"
+      - "2026-11-24"
+byType:
+  FinancialInstitutionIdentification23:
+    explanation:
+      en: "The block that identifies a bank. It can hold a BIC, a clearing-system member identifier, a legal entity identifier (LEI) or another identifier, and also the bank's name and address. This sample uses only a BIC."
