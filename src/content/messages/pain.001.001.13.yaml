@@ -3,9 +3,11 @@ family: pain
 name: CustomerCreditTransferInitiation
 purpose: >-
   Sent by a customer, or by a party acting for the customer, to the customer's
-  bank to ask it to make one or more credit transfers from the customer's
-  account. It runs from customer to bank, so it comes before any interbank
-  message such as pacs.008.
+  bank (directly or through a forwarding bank) to ask it to make one or more
+  credit transfers from the customer's account. It runs from customer to bank,
+  so it usually comes before an interbank message such as pacs.008. The
+  schema's scope also lists book transfers at the debtor agent, so an
+  interbank message does not always follow.
 sources:
   - title: ISO 20022 message definitions (pain.001.001.13)
     url: https://www.iso20022.org/iso-20022-message-definitions
