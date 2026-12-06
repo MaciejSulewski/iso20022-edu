@@ -1,0 +1,12 @@
+id: camt.029-basic
+message: camt.029.001.14
+file: camt.029-basic.xml
+order: 1
+title: Positive answer to the cancellation request
+scenario: >-
+  On 2026-11-23 the creditor agent TESTDEFFXXX answers the cancellation request
+  of camt.056-basic (case CASE-2026-0001, created by TESTGB2LXXX): the
+  cancellation of the EUR 1000.00 credit transfer of pacs.008-basic is carried
+  out. Like the pacs.002, pacs.004 and camt.056 samples, this is one alternative
+  follow-up to pacs.008-basic, not a step in a single story. All parties are
+  fictional.
