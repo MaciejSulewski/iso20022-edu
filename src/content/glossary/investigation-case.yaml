@@ -1,0 +1,12 @@
+id: investigation-case
+term: Investigation case
+plain: >-
+  A piece of work between banks, such as a request to cancel a payment, that gets its own id so the banks can follow it. The answer to it can name the same case, and the two messages can then be matched by the id. It is optional in the message, and the schema lets it sit at one of four levels: the message, the original group, the payment information or the transaction.
+message: camt.029.001.14
+elements:
+  - RslvdCase
+related:
+  - cancellation-reason
+lastReviewed:
+  date: "2026-12-06"
+  by: unreviewed (AI-drafted, pending T-119)

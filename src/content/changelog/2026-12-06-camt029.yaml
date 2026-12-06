@@ -1,0 +1,8 @@
+id: 2026-12-06-camt029
+date: "2026-12-06"
+title: A fifth message, camt.029 resolution of investigation
+summary: >-
+  camt.029.001.14 joins the Messages page. It is the message a bank can use to answer an investigation case, such as a camt.056 cancellation request, and say how it ended.
+  Its annotated sample answers the camt.056 sample and explains the turned-round roles, the case, the two statuses and the copied original references.
+messages:
+  - camt.029.001.14
