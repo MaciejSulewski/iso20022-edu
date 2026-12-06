@@ -17,8 +17,8 @@ byPath:
     explanation:
       en: The moment the message was created, as a date and a time. In the sample it is the morning of 2026-11-21.
     examples:
-      - 2026-11-21T08:00:00Z
-      - 2026-11-24T14:30:00Z
+      - "2026-11-21T08:00:00Z"
+      - "2026-11-24T14:30:00Z"
   GrpHdr/NbOfTxs:
     explanation:
       en: How many individual payments the whole message contains. The schema requires it in the group header; the payment instruction can also give its own count, which is optional. The sample has one payment, so it is 1.
@@ -60,8 +60,8 @@ byPath:
     explanation:
       en: The requested execution date as a plain date, the first of the two choices. The other choice is a date with a time.
     examples:
-      - 2026-11-21
-      - 2026-11-24
+      - "2026-11-21"
+      - "2026-11-24"
   PmtInf/Dbtr:
     explanation:
       en: "The debtor: the party whose account is to be debited and that owes the money to the creditor."
