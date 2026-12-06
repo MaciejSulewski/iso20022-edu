@@ -2,10 +2,10 @@ id: camt.029.001.14
 family: camt
 name: ResolutionOfInvestigation
 purpose: >-
-  The answer to an investigation case. It closes or updates the case that an
-  earlier request, such as a camt.056 cancellation request, opened, and says
-  what was done about it. It is sent by the party the case was assigned to,
-  back to the party that assigned it.
+  It reports how an investigation case ended, for example a camt.056
+  cancellation request. It goes from the party the case was assigned to back
+  towards the party that created or assigned it. Inside the message the
+  Assgnmt block names the sender as the assigner.
 sources:
   - title: ISO 20022 message definitions (camt.029.001.14)
     url: https://www.iso20022.org/iso-20022-message-definitions

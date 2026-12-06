@@ -13,7 +13,7 @@ byPath:
       - RES-2026-0042
   Assgnmt/Assgnr:
     explanation:
-      en: "The assigner: the party that assigns the case. The schema says it is also the sender of the message, and that the assigner must be the sender."
+      en: "The assigner: the party that hands the case over. The schema says it is also the sender of the message."
     notes:
       en: "In the sample the assigner is TESTDEFFXXX, the bank that received the original pacs.008-basic payment and the camt.056-basic request. It is now the one that answers."
   Assgnmt/Assgnr/Agt:
@@ -26,7 +26,7 @@ byPath:
       - TESTDEFFXXX
   Assgnmt/Assgne:
     explanation:
-      en: "The assignee: the party to which the case is assigned. The schema says it is also the receiver of the message, and that the assignee must be the receiver."
+      en: "The assignee: the party the case is handed to. The schema says it is also the receiver of the message."
     notes:
       en: "In the sample the assignee is TESTGB2LXXX, the bank that sent the original payment and asked for its cancellation."
   Assgnmt/Assgne/Agt:
@@ -47,7 +47,7 @@ byPath:
     explanation:
       en: "The investigation case that this answer resolves. It is optional. When the request (camt.056) also gives the case, the two messages can be matched by it."
     notes:
-      en: "The case can be given at one of four levels: the message (here), the original group, the payment information or the transaction. The schema's rules say to use only one level, and this sample uses the message level only."
+      en: "The case can be given at one of four levels: the message (here), the original group (the cancellation request as a whole), the payment information or the transaction. The schema's rules say to use only one level, and this sample uses the message level only."
   RslvdCase/Id:
     explanation:
       en: "The reference that identifies the case. The sample uses CASE-2026-0001, the same id as in the camt.056-basic request."
@@ -74,9 +74,9 @@ byPath:
       en: "This is not the status of the single payment. That one is given further down, in TxCxlSts. The sample uses the Conf form, a coded confirmation."
   Sts/Conf:
     explanation:
-      en: "The status of the investigation, as a code from an external code list that is kept outside this message's schema. The schema lists no values for it."
+      en: "A four-character code for where the investigation stands, taken from an ISO external code list kept outside this message's schema. The schema lists no values for it."
     notes:
-      en: "The sample uses CNCL. It is a code from an external list that this site did not read, so this page does not say what it means. The element's job is to tell the receiving bank how the case ended. The schema also has a rule that names two other codes, PECR and RJCR: with either one, the cancellation details must be present. The sample uses neither."
+      en: "The sample uses CNCL. It is a code from an external list that this site did not read, so this page does not say what it means. The element's job is to tell the receiving bank the outcome or state of the case. The schema also has a rule that names two other codes, PECR and RJCR: with either one, the cancellation details must be present. The sample uses neither."
     examples:
       - CNCL
   CxlDtls:
@@ -86,16 +86,16 @@ byPath:
     explanation:
       en: "The block for one payment. It repeats the original payment's references so the receiving bank can find it, and gives the status of the cancellation request for that payment."
     notes:
-      en: "Two other blocks at the same level can give the same details by original message group or by payment information. The sample uses this transaction block only."
+      en: "Two other blocks at the same level give a status for the whole cancellation request message or for one payment information block. The sample uses this transaction block only."
   CxlDtls/TxInfAndSts/CxlStsId:
     explanation:
-      en: "A reference the assigner (here the answering bank) gives to this cancellation status, to reconcile or link work about the request. It is new; it is not a copy of any reference of the original payment. It is optional."
+      en: "A reference the assigner (here the answering bank) gives to this cancellation status, so both banks can match later messages and tasks to this status. It is new; it is not a copy of any reference of the original payment. It is optional."
     examples:
       - RES-0001
       - RES-0042
   CxlDtls/TxInfAndSts/OrgnlGrpInf:
     explanation:
-      en: "The block that names the original message the payment came in, by its message reference and its message type."
+      en: "The block that identifies the original message of the payment being answered, by its message reference and its message type. In this sample that message is the pacs.008-basic one; the schema does not fix which kind of message it is."
   CxlDtls/TxInfAndSts/OrgnlGrpInf/OrgnlMsgId:
     explanation:
       en: "A copy of the message reference (GrpHdr/MsgId) of the original message. In the sample it is MSG-2026-0001, the MsgId of the pacs.008-basic sample."
