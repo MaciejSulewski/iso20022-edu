@@ -1,0 +1,15 @@
+id: pain.001.001.13
+family: pain
+name: CustomerCreditTransferInitiation
+purpose: >-
+  Sent by a customer, or by a party acting for the customer, to the customer's
+  bank to ask it to make one or more credit transfers from the customer's
+  account. It runs from customer to bank, so it comes before any interbank
+  message such as pacs.008.
+sources:
+  - title: ISO 20022 message definitions (pain.001.001.13)
+    url: https://www.iso20022.org/iso-20022-message-definitions
+    retrieved: "2026-12-06"
+lastReviewed:
+  date: "2026-12-06"
+  by: unreviewed (AI-drafted, pending T-121)
