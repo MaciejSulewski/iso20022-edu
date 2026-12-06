@@ -1,0 +1,11 @@
+id: camt.056-basic
+message: camt.056.001.12
+file: camt.056-basic.xml
+order: 1
+title: Cancellation request for the basic credit transfer
+scenario: >-
+  On 2026-11-23 the debtor agent TESTGB2LXXX asks the creditor agent TESTDEFFXXX
+  to cancel the EUR 1000.00 credit transfer of the pacs.008-basic sample, with
+  cancellation reason code DUPL. Like the pacs.002 and pacs.004 samples, this is
+  one alternative follow-up to pacs.008-basic, not a step in a single story. All
+  parties are fictional.

@@ -39,6 +39,17 @@ test("pacs.004 schema: own root type, paths resolve", () => {
   );
 });
 
+test("camt.056 schema: own root type, paths resolve", () => {
+  const s: Schema = JSON.parse(
+    readFileSync(
+      new URL("../data/schema/camt.056.001.12.json", import.meta.url),
+      "utf8",
+    ),
+  );
+  assert.equal(rootTypeName(s), "FIToFIPaymentCancellationRequestV12");
+  assert.ok(resolvePath(s, "Undrlyg/TxInf/OrgnlEndToEndId"));
+});
+
 test("simple element by path", () => {
   const r = resolvePath(schema, "GrpHdr/MsgId");
   assert.equal(r?.kind, "simple");

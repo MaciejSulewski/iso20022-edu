@@ -1,0 +1,15 @@
+id: camt.056.001.12
+family: camt
+name: FIToFIPaymentCancellationRequest
+purpose: >-
+  Sent by a bank to the bank it earlier sent a payment instruction to, asking it
+  to cancel that payment. The same message can also ask for a refund of a
+  payment that has already been processed. It is only a request: the answer
+  comes in a separate message, camt.029.
+sources:
+  - title: ISO 20022 message definitions (camt.056.001.12)
+    url: https://www.iso20022.org/iso-20022-message-definitions
+    retrieved: "2026-12-06"
+lastReviewed:
+  date: "2026-12-06"
+  by: unreviewed (AI-drafted, pending T-119)
