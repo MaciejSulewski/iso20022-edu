@@ -1,6 +1,8 @@
-// Browser check for the flow page: stepping, roles, settlement and message text, links, hash, variants, 390px, palette.
+// Browser check for the flow pages: stepping, roles, settlement and message text, links, hash, variants, 390px, palette, and the multi-message flows.
 // Needs a built dist (npm run build, which also runs Pagefind).
+import { readdirSync, readFileSync } from "node:fs";
 import { chromium, type Page } from "playwright";
+import { parse as parseYaml } from "yaml";
 import { serveDist } from "./serve-dist.ts";
 import { throttle, verifying } from "./ui-wait.ts";
 
@@ -389,6 +391,86 @@ try {
     },
     (rows) => rows.some((r) => r.startsWith(TITLE)),
   );
+
+  // the multi-message flows: one variant (no tabs); every step checked against the flow YAML
+  const samples = readdirSync("src/content/samples")
+    .filter((f) => f.endsWith(".yaml"))
+    .map(
+      (f) =>
+        parseYaml(readFileSync(`src/content/samples/${f}`, "utf8")) as {
+          id: string;
+          message: string;
+          order: number;
+        },
+    );
+  // the lowest-order sample of a message is at /messages/<id>/, the others under their id
+  const sampleHref = (id: string) => {
+    const m = samples.find((s) => s.id === id)!.message;
+    const first = samples
+      .filter((s) => s.message === m)
+      .sort((x, y) => x.order - y.order)[0]!.id;
+    return `${BASE}messages/${m}/${first === id ? "" : `${id}/`}`;
+  };
+  for (const id of [
+    "pacs.002-status",
+    "pacs.004-return",
+    "camt.056-cancellation",
+    "pain.001-to-camt.053",
+  ]) {
+    const f = parseYaml(
+      readFileSync(`src/content/flows/${id}.yaml`, "utf8"),
+    ) as {
+      message: string;
+      participants: { id: string }[];
+      variants: {
+        id: string;
+        steps: (Omit<Step, "sample" | "elements"> & {
+          messageId?: string;
+          sample?: string;
+          elements?: string[];
+        })[];
+      }[];
+    };
+    const steps = f.variants[0]!.steps;
+    const p = await open(1280, `${url}flows/${id}/`);
+    await settle(
+      p,
+      `${id}: one variant, so no tab list`,
+      () => document.querySelectorAll("[role=tab]").length,
+      (n) => n === 0,
+    );
+    const seen = new Set<string>();
+    for (const [i, e] of steps.entries()) {
+      if (i > 0) await next(p).click();
+      const roles = (r: Record<string, string>) =>
+        JSON.stringify(Object.entries(r).sort());
+      const s = await settle(
+        p,
+        `${id} step ${i + 1}: roles, label, element links and sample link match the data`,
+        read,
+        (x) =>
+          x.counter === `Step ${i + 1} of ${steps.length}` &&
+          x.hash === (i ? `#${f.variants[0]!.id}/${i + 1}` : "") &&
+          roles(x.roles) ===
+            roles({ [e.from]: "Sender", [e.to]: "Receiver" }) &&
+          x.message === (e.message ?? null) &&
+          JSON.stringify(x.elements.map((l) => l.text)) ===
+            JSON.stringify(e.elements ?? []) &&
+          x.elements.every(
+            (l) =>
+              l.href ===
+              `${BASE}messages/${e.messageId ?? f.message}/#${l.text}`,
+          ) &&
+          JSON.stringify(x.sample) ===
+            JSON.stringify(e.sample ? [sampleHref(e.sample)] : []),
+      );
+      for (const r of Object.keys(s?.roles ?? {})) seen.add(r);
+    }
+    check(
+      f.participants.every((x) => seen.has(x.id)),
+      `${id}: every participant is Sender or Receiver somewhere`,
+    );
+  }
 } finally {
   await browser.close();
   server.close();
