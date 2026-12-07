@@ -134,9 +134,9 @@ test("flow without variants fails", () => {
   assert.ok(!FlowSchema.safeParse({ ...flow(), variants: undefined }).success);
 });
 
-test("flow with an unknown variant id fails", () => {
+test("flow with a non-kebab variant id fails", () => {
   const f = flow();
-  f.variants[0]!.id = "parallel";
+  f.variants[0]!.id = "Not Kebab";
   assert.ok(!FlowSchema.safeParse(f).success);
 });
 
@@ -255,4 +255,11 @@ test("changelog entry with a bad date fails", () => {
   assert.ok(
     !ChangelogSchema.safeParse({ ...entry(), date: "24.11.2026" }).success,
   );
+});
+
+test("flow step may name a message and a sample id; variant id is kebab-case", () => {
+  const f = flow();
+  Object.assign(f.variants[0]!.steps[0]!, { messageId: "m2", sample: "s2" });
+  f.variants[0]!.id = "story";
+  assert.ok(FlowSchema.safeParse(f).success);
 });
