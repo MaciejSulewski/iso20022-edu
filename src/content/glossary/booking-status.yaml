@@ -1,0 +1,12 @@
+id: booking-status
+term: Booking status
+plain: >-
+  A mandatory part of every entry on an account report. It tells whether the bank has already booked the movement on the account or only reports it. The status is given as a code from an external code set that this site did not read, so it does not explain the codes here; the camt.053 sample has the code BOOK. The schema adds that the camt.053 statement contains booked entries only, and that the booking date is the actual booking date when the status is booked.
+message: camt.053.001.14
+elements:
+  - Stmt/Ntry/Sts
+related:
+  - end-to-end-identification
+lastReviewed:
+  date: "2026-12-07"
+  by: unreviewed (AI-drafted, pending T-123)
