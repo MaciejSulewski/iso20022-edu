@@ -338,7 +338,7 @@ const flowFile = () => ({
             text: "x",
             elements: ["GrpHdr/MsgId"],
             settlement: "INDA",
-            sample: true as boolean | undefined,
+            sample: true as boolean | string | undefined,
           },
           { from: "b", to: "a", title: "t", text: "x" },
         ],
@@ -923,6 +923,63 @@ test("each item resolves in its own message's schema", () => {
     errs(i),
     /byPath "CdtTrfTxInf" does not resolve in pacs.002.001.16/,
   );
+});
+
+const withStory = (
+  edit?: (st: FlowData["variants"][number]["steps"][number]) => void,
+) => {
+  const i = withSecond(
+    withFlow((d) => {
+      const st = d.variants[0]!.steps[1]! as Record<string, unknown>;
+      Object.assign(st, {
+        messageId: id2,
+        sample: "p",
+        elements: ["GrpHdr/MsgId"],
+      });
+      edit?.(st as never);
+    }),
+  );
+  return i;
+};
+
+test("a flow step resolves its elements in its own message", () => {
+  assert.deepEqual(checkContent(withStory()).errors, []);
+  const bad = withStory((st) => (st.elements = ["GrpHdr/NbOfTxs"]));
+  assert.match(
+    errs(bad),
+    /f\.yaml: element "GrpHdr\/NbOfTxs" does not resolve in pacs.002.001.16/,
+  );
+});
+
+test("a flow step with messageId needs a string sample", () => {
+  const i = withStory((st) => delete (st as { sample?: unknown }).sample);
+  assert.match(
+    errs(i),
+    /f\.yaml: step 2 names pacs.002.001.16 and needs a sample id/,
+  );
+});
+
+test("a flow step sample must belong to the step's message", () => {
+  const i = withStory((st) => (st.sample = "s"));
+  assert.match(
+    errs(i),
+    /f\.yaml: step 2 sample "s" is not a sample of pacs.002.001.16/,
+  );
+});
+
+test("a flow needs a step that shows its lead message", () => {
+  const i = withStory();
+  const st = (i.flows![0]!.data as FlowData).variants[0]!.steps[0]! as Record<
+    string,
+    unknown
+  >;
+  Object.assign(st, {
+    messageId: id2,
+    sample: "p",
+    elements: [],
+    settlement: undefined,
+  });
+  assert.match(errs(i), /no step shows the lead message/);
 });
 
 test("coverage is reported per message", () => {
