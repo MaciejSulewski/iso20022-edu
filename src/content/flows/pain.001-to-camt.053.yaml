@@ -61,11 +61,14 @@ variants:
         to: creditorAgent
         title: The debtor agent pays the creditor agent
         text: >-
-          The debtor's bank turns the instruction into a pacs.008 to the
-          creditor's bank, to settle on 2026-11-23. It is a new message with
-          its own MsgId. The end-to-end id is the one the debtor gave; in this
-          story the instruction id and the UETR are the same as in the pain.001
-          too, a choice of the samples.
+          In this story the debtor's bank then sends the creditor's bank a
+          pacs.008, to settle on 2026-11-23. It is a new message with its own
+          MsgId. The end-to-end id is the one the debtor set, as the party that
+          started the payment; the schema says it travels the whole chain
+          unchanged. In this story the instruction id and the UETR are the same
+          as in the pain.001 too, a choice of the samples. The schema calls
+          InstrId a reference between two neighbouring parties, so its reuse
+          here is only the samples' choice.
         message: pacs.008
         messageId: pacs.008.001.14
         sample: pacs.008-basic
@@ -77,14 +80,15 @@ variants:
           - CdtTrfTxInf/IntrBkSttlmAmt
       - from: creditorAgent
         to: creditor
-        title: "One way: the bank notifies the credit"
+        title: The bank notifies the credit
         text: >-
           The creditor's bank credits the account of Example Creditor GmbH and
-          tells it so in a camt.054 on the afternoon of 2026-11-23. The
-          notification reports the one entry and holds no balances. The entry
-          repeats the payment's references, so the creditor can see which
-          payment the money belongs to. This step and the next are
-          alternatives in this story, not two steps that must both happen.
+          tells it so in a camt.054 at 14:05 UTC on 2026-11-23. The
+          notification reports the one entry and holds no balances. In this
+          sample the entry repeats the payment's references, so the creditor
+          can see which payment the money belongs to. The story shows two ways
+          the bank can report this credit; this site's sources do not say
+          whether a bank sends one of them or both.
         message: camt.054
         messageId: camt.054.001.14
         sample: camt.054-basic
@@ -95,10 +99,10 @@ variants:
           - Ntfctn/Ntry/NtryDtls/TxDtls/Refs/EndToEndId
       - from: creditorAgent
         to: creditor
-        title: "The other way: the day's statement"
+        title: The bank reports the day's statement
         text: >-
-          Instead, the creditor's bank can report the credit in the statement
-          for the day. Shortly after midnight it sends a camt.053 for
+          Or the creditor's bank can report the credit in the statement for
+          the day. Shortly after midnight it sends a camt.053 for
           2026-11-23 with two balances, EUR 5000.00 and EUR 6000.00, and the one
           entry for the credit, which makes up the difference. The entry carries the same references as in the
           notification.

@@ -48,9 +48,9 @@ variants:
         to: debtorAgent
         title: The creditor agent sends the money back
         text: >-
-          A day after the settlement date, the creditor agent sends the money
-          back to the debtor agent in a payment return. In this sample it
-          returns the full EUR 1000.00 and gives the reason code AC04; the
+          In this sample, on 2026-11-24, a day after the payment settled, the
+          creditor agent sends the money back to the debtor agent in a payment
+          return. It returns the full EUR 1000.00 and gives the reason code AC04; the
           pacs.004 page says what this site knows about that code. The return
           names the original payment by copies of its message id, end-to-end
           id and UETR, so the debtor agent can match it to what it sent.
@@ -62,4 +62,5 @@ variants:
           - TxInf/OrgnlEndToEndId
           - TxInf/OrgnlUETR
           - TxInf/RtrdIntrBkSttlmAmt
+          - TxInf/IntrBkSttlmDt
           - TxInf/RtrRsnInf/Rsn/Cd

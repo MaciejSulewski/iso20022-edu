@@ -47,13 +47,14 @@ variants:
         to: debtorAgent
         title: The creditor agent reports the status
         text: >-
-          The creditor agent answers the debtor agent: the payment passed its
-          checks. The report names the pacs.008 it answers by its MsgId and the
-          one payment by copies of its references. In this sample the status
-          for the message and for the payment is ACCP. The schema's rules count
-          it as accepted; it does not say the payment has settled. The rules treat RJCT as the
-          rejected status, so a rejection would come in this same message with
-          RJCT; this site has no sample of one.
+          The creditor agent answers the debtor agent with a status report. The
+          report names the pacs.008 it answers by its MsgId and the one payment
+          by copies of its references. In this sample the status for the
+          original message as a whole and for the payment is ACCP. The schema's
+          rules count it as accepted; it does not say the payment has settled.
+          The schema's rules also name RJCT (Rejected) as a status this message
+          can give, for the whole original message or for one payment; this
+          site has no sample of a rejection.
         message: pacs.002
         messageId: pacs.002.001.16
         sample: pacs.002-basic

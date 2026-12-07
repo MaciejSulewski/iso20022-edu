@@ -51,8 +51,8 @@ variants:
         to: creditorAgent
         title: The debtor agent asks to cancel it
         text: >-
-          The same bank now asks the creditor agent to cancel that payment. It
-          opens a case, CASE-2026-0001, and names the payment by copies of its
+          The same bank now asks the creditor agent to cancel that payment. In
+          this sample it opens a case, CASE-2026-0001, and names the payment by copies of its
           references. The sample gives the reason code DUPL; this site does
           not say what that code means. The request on its own cancels
           nothing: the creditor agent decides and replies.
@@ -71,9 +71,11 @@ variants:
         text: >-
           The creditor agent replies. Sender and receiver have swapped places
           compared with the request. The answer names the same case and the
-          same payment. In this sample the answer is an acceptance: the
-          payment gets the status ACCR and the case the code CNCL. The
-          camt.029 page says what this site can about each code.
+          same payment. In this sample the answer accepts the request for this
+          payment: TxCxlSts is ACCR, which the schema's own code list names as
+          an accepted cancellation. The case as a whole gets CNCL, a code from
+          an external list this site has not read; the camt.029 page says what
+          this site can about each code.
         message: camt.029
         messageId: camt.029.001.14
         sample: camt.029-basic
