@@ -32,6 +32,7 @@ Order: T-112 first, then one message per task with the `add-message` skill (each
 - [ ] T-121 Review the pain.001 content for accuracy #me #stage/2
 - [ ] T-123 Review the camt.053 and camt.054 content for accuracy #me #stage/2
 - [ ] T-125 Review the multi-message flows for accuracy #me #stage/2
+- [ ] T-130 A `/flows/` index page (and `/pl/flows/`) listing every flow with its title and summary, linked from the footer or the header. Done when: each of the five flow pages is reachable by clicking from the home page, `check:a11y` and `check:ui` cover the page #agent #stage/2
 
 ## Done
 - [x] T-124 Multi-message flows as flow YAML: reject (pacs.002), return (pacs.004), cancellation (camt.056 and camt.029), initiation to statement (pain.001 to camt.053/054). Done when: each flow page steps through every message, links its workspace sample, and check-content resolves every message and path #agent #stage/2 ✅ 2026-12-07 [PR #90](https://github.com/MaciejSulewski/iso20022-edu/pull/90) (a flow step can name its own message and sample, `check-content` resolves each step in its own schema; four flows `pacs.002-status`, `pacs.004-return`, `camt.056-cancellation`, `pain.001-to-camt.053`; the reject flow shows the ACCP sample because no rejection sample exists; not linked from a lesson or an index; AI-drafted, unreviewed until T-125)
