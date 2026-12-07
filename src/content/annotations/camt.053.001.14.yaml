@@ -7,7 +7,7 @@ byPath:
       en: "A statement describes one account over a period; the message wraps it. The schema lets one message carry the statements of more than one account, and the sample carries one."
   GrpHdr/MsgId:
     explanation:
-      en: "The reference the bank gives to this message. The schema says the bank has to keep it unique per account owner for an agreed period."
+      en: "The sending bank's own reference for this message. The schema asks the bank to keep it unique for each account owner over a period they have agreed."
     notes:
       en: "It names the message, not the statement. The statement has its own reference in Stmt/Id, and neither is a copy of the payment's message id in pacs.008-basic."
     examples:
@@ -23,7 +23,7 @@ byPath:
     explanation:
       en: "One statement: the account, its balances and the entries booked on it for the period. It is mandatory and can repeat, so a message can hold several statements."
     notes:
-      en: "This is what sets camt.053 apart from the camt.054 notification. The statement collects the entries of a whole period and must give balances; a notification reports individual debits or credits and, in the camt.054 schema, has no balance block."
+      en: "This is what sets camt.053 apart from the camt.054 notification. The statement collects the entries of a whole period and must give balances; a notification reports one or more debit or credit entries, pending or booked, and its schema text says it does not contain balance information."
   Stmt/Id:
     explanation:
       en: "The reference the bank gives to this statement so that it can be told apart from other statements."
@@ -37,12 +37,12 @@ byPath:
       en: "The sample covers the whole day of 2026-11-23, the settlement date of the payment in pacs.008-basic."
   Stmt/FrToDt/FrDtTm:
     explanation:
-      en: "The date and time at which the period starts."
+      en: "When the statement period begins. Here it is midnight at the start of 2026-11-23."
     examples:
       - "2026-11-23T00:00:00Z"
   Stmt/FrToDt/ToDtTm:
     explanation:
-      en: "The date and time at which the period ends."
+      en: "When the statement period ends. Here it is the last second of 2026-11-23."
     examples:
       - "2026-11-23T23:59:59Z"
   Stmt/Acct:
@@ -66,7 +66,7 @@ byPath:
       - USD
   Stmt/Acct/Ownr:
     explanation:
-      en: "The party that owns the account, the one the statement is sent to. It is optional."
+      en: "The party that owns the account in law. The statement usually goes to it, or to a party it has authorised. It is optional."
   Stmt/Acct/Ownr/Nm:
     explanation:
       en: "The name of the account owner. In the sample it is the creditor of pacs.008-basic."
@@ -74,9 +74,9 @@ byPath:
       - Example Creditor GmbH
   Stmt/Acct/Svcr:
     explanation:
-      en: "The bank that services the account: it keeps the account, books the entries, works out the balances and reports on them. It is the sender of this message."
+      en: "The bank that manages the account for its owner: it records and books the entries, calculates the balances and gives information about the account."
     notes:
-      en: "In the sample it is TESTDEFFXXX, the creditor agent of pacs.008-basic. It is optional in the account block."
+      en: "In the sample it is TESTDEFFXXX, the creditor agent of pacs.008-basic, and the servicing bank is also the sender. The element is optional in the account block."
   Stmt/Acct/Svcr/FinInstnId:
     explanation:
       en: "The identification of the servicing bank. The sample uses only its BIC."
@@ -87,9 +87,9 @@ byPath:
       - TESTDEFFXXX
   Stmt/Bal:
     explanation:
-      en: "A balance of the account at a point in time. The statement must give at least one and can give several. The sample gives two: the one at the start of the period and the one at its end."
+      en: "A balance of the account at a point in time. The statement must give at least one and can give several. The sample gives two, one of 5000.00 and one of 6000.00."
     notes:
-      en: "The balances are what make the statement useful for reconciliation. Here 5000.00 plus the credit of 1000.00 gives 6000.00, so the opening balance, the entry and the closing balance agree."
+      en: "The balances are what make the statement useful for reconciliation. Here the two balances differ by 1000.00, which is the amount of the one credit entry, so the balances and the entry agree."
   Stmt/Bal/Tp:
     explanation:
       en: "What kind of balance this is. It is mandatory."
@@ -98,9 +98,9 @@ byPath:
       en: "The balance type, either as a code from an external list or in a form the parties agree themselves."
   Stmt/Bal/Tp/CdOrPrtry/Cd:
     explanation:
-      en: "The balance type as a code. The schema gives no list of values: the code comes from an external code set that this site did not read, so it does not explain the codes from memory. The sample uses two of them, one in each balance, to mark the start-of-period and the end-of-period balance."
+      en: "The balance type as a code. The schema gives no list of values: the code comes from an external code set that this site did not read, so it does not explain the codes from memory. The sample uses a different code in each of its two balances."
     notes:
-      en: "The first balance of the sample has OPBD and the second CLBD. Check the meaning of a code in the external list on iso20022.org before relying on it."
+      en: "The first balance of the sample has OPBD and the second CLBD. This site gives them no role; look up what a code means in the external list on iso20022.org before relying on it."
     examples:
       - OPBD
       - CLBD
@@ -114,9 +114,9 @@ byPath:
       - Ccy="EUR", value 6000.00
   Stmt/Bal/CdtDbtInd:
     explanation:
-      en: "Says whether the balance is a credit or a debit balance. The schema counts a zero balance as a credit balance."
+      en: "Tells whether the account is in credit or in debit at this balance. The schema treats a balance of zero as a credit balance."
     notes:
-      en: "Both balances of the sample are credit balances, so the owner has money on the account at the start and at the end of the day."
+      en: "Both balances of the sample are credit balances, so the account is in credit at both."
   Stmt/Bal/Dt:
     explanation:
       en: "The date of the balance, given either as a date or as a date with a time."
@@ -140,17 +140,17 @@ byPath:
       - Ccy="EUR", value 1000.00
   Stmt/Ntry/CdtDbtInd:
     explanation:
-      en: "Says whether the entry is a credit or a debit to the account."
+      en: "Tells whether this entry added money to the account or took money from it."
     notes:
-      en: "The sample has CRDT: for the creditor the payment is an increase of its account. The same payment would be a DBIT on the debtor's account."
+      en: "The sample has CRDT: for the creditor the payment adds money to its account. The same payment would be reported as DBIT on the debtor's account."
   Stmt/Ntry/Sts:
     explanation:
-      en: "Tells whether the bank has already booked this movement or only reported it. It is mandatory."
+      en: "The status of the entry in the bank's books. It is mandatory."
   Stmt/Ntry/Sts/Cd:
     explanation:
-      en: "The entry status as a code. The schema gives no list of values: the code comes from an external code set that this site did not read, so it does not define the codes from memory. The sample has BOOK."
+      en: "The status of the entry in the bank's books, as a code from an external list that this site did not read. The schema gives no values, so this site gives the code no meaning. The sample has BOOK."
     notes:
-      en: "The schema says the statement contains booked entries only, and the sample's entry is one of those."
+      en: "Separately, the message definition in the schema says a camt.053 statement contains booked entries only."
     examples:
       - BOOK
   Stmt/Ntry/BookgDt:
@@ -165,7 +165,7 @@ byPath:
       - "2026-11-23"
   Stmt/Ntry/ValDt:
     explanation:
-      en: "The day from which the owner can use the money of a credit entry, or from which a debit stops being usable. It is optional."
+      en: "The date from which the money of a credit entry is at the owner's disposal, or from which the money of a debit no longer is. It is optional."
     notes:
       en: "The sample gives the same day as the booking date. The two dates can differ."
   Stmt/Ntry/ValDt/Dt:
@@ -177,7 +177,7 @@ byPath:
     explanation:
       en: "The bank transaction code: it classifies what kind of operation caused the entry. It is mandatory in an entry."
     notes:
-      en: "The code can be structured, with a domain, a family and a sub-family, or proprietary. The sample uses the structured form."
+      en: "The code can be structured, proprietary, or both. The sample uses the structured form."
   Stmt/Ntry/BkTxCd/Domn:
     explanation:
       en: "The structured form of the code: a domain, and inside it a family and a sub-family."
@@ -188,10 +188,10 @@ byPath:
       - PMNT
   Stmt/Ntry/BkTxCd/Domn/Fmly:
     explanation:
-      en: "The family and the sub-family of the code, within the domain."
+      en: "The next level of the structured code, with a family and a sub-family, both mandatory once this block is used."
   Stmt/Ntry/BkTxCd/Domn/Fmly/Cd:
     explanation:
-      en: "The family within the domain, from the same external code set. This site did not read it, so it does not say what the sample's value means."
+      en: "The family level of the code. Its values come from an external list that this site did not read, so no meaning is given for the sample's value."
     examples:
       - RCDT
   Stmt/Ntry/BkTxCd/Domn/Fmly/SubFmlyCd:
@@ -214,19 +214,19 @@ byPath:
       en: "The entry repeats references of the payment in pacs.008-basic, so that the account owner can match the credit on its account to the payment. The schema defines the end-to-end identification as passed on unchanged along the chain, and the instruction identification as a reference between the instructing and the instructed party."
   Stmt/Ntry/NtryDtls/TxDtls/Refs/InstrId:
     explanation:
-      en: "The instruction identification: a reference for the single instruction, agreed between the instructing and the instructed party."
+      en: "The instruction identification: a reference the instructing party gives the single instruction, for use with the instructed party."
     examples:
       - INSTR-0001
   Stmt/Ntry/NtryDtls/TxDtls/Refs/EndToEndId:
     explanation:
-      en: "The end-to-end identification, set by the party that started the payment and passed on unchanged along the whole chain. The schema says it can be used for reconciliation."
+      en: "A reference chosen by the party that initiated the payment and handed on without change all the way along. The schema notes it can be used for reconciliation."
     examples:
       - E2E-0001
   Stmt/Ntry/NtryDtls/TxDtls/Refs/UETR:
     explanation:
-      en: "The universally unique identifier of the payment, a reference for it from one end to the other."
+      en: "A universally unique identifier that follows the payment from one end to the other."
     notes:
-      en: "The sample copies the UETR of pacs.008-basic, so the credit can be tied to that payment even when the other references differ."
+      en: "The sample copies the UETR of pacs.008-basic, which links the credit to that payment."
     examples:
       - 8a562c67-ca16-48ba-b074-65581be6f011
 byType:
@@ -245,6 +245,6 @@ byType:
 codes:
   CreditDebitCode:
     CRDT:
-      en: The operation is an increase. For a balance it means a credit balance; for an entry it means a credit to the account.
+      en: "Credit: money added. On a balance it means the account is in credit; on an entry, money was paid in."
     DBIT:
-      en: The operation is a decrease. For a balance it means a debit balance; for an entry it means a debit to the account.
+      en: "Debit: money taken away. On a balance it means the account is in debit; on an entry, money was paid out."

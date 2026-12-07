@@ -3,6 +3,6 @@ date: "2026-12-07"
 title: A seventh message, camt.053 bank to customer statement
 summary: >-
   camt.053.001.14 joins the Messages page. It is the message a bank uses to report to its customer the entries booked on an account in a period, with the balances.
-  Its annotated sample is the statement for the day of the first pacs.008 sample and explains the two balances, why they add up to the booked entry, the entry fields and the references copied from the payment.
+  Its annotated sample is the statement for the day of the first pacs.008 sample and explains the two balances, why their difference equals the entry, the entry fields and the references copied from the payment.
 messages:
   - camt.053.001.14

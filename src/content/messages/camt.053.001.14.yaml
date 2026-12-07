@@ -5,7 +5,8 @@ purpose: >-
   The bank that services an account sends it to the account owner, or to a
   party the owner has named, to report the entries booked on that account in a
   period together with its balances. It is a statement of a period, in contrast
-  to a camt.054 notification, which reports individual debits or credits.
+  to a camt.054 notification, which reports one or more debit or credit
+  entries, pending or booked.
 sources:
   - title: ISO 20022 message definitions (camt.053.001.14)
     url: https://www.iso20022.org/iso-20022-message-definitions
