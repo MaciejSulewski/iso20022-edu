@@ -1,0 +1,11 @@
+id: 2026-12-07-flows
+date: "2026-12-07"
+title: Four flows that step through several messages
+summary: >-
+  Four new flow pages put the samples of several messages in order: a payment and its pacs.002 status report, a payment and its pacs.004 return, a camt.056 cancellation request with the camt.029 answer, and a pain.001 instruction through the pacs.008 to a camt.054 notification or a camt.053 statement.
+  Each step links its own message and sample.
+messages:
+  - pacs.002.001.16
+  - pacs.004.001.15
+  - camt.056.001.12
+  - pain.001.001.13

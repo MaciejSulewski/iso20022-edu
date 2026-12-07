@@ -25,13 +25,22 @@ const lessonBySlug = (slug: string) =>
   lessons.find((l) => l.slug === slug)?.entry;
 const lessonEntry = lessonBySlug(lesson);
 if (!lessonEntry) throw new Error(`Lesson missing for flow ${flow.id}`);
-// the lowest-order sample is served at /messages/<id>/, the others under their id
-const samples = (await getCollection("samples"))
-  .filter((s) => s.data.message === message)
-  .sort((x, y) => x.data.order - y.data.order);
-const sampleHref =
-  sample &&
-  `${pages}messages/${message}/${samples[0]?.id === sample ? "" : `${sample}/`}`;
+// the lowest-order sample of a message is served at /messages/<id>/, the others under their id
+const allSamples = (await getCollection("samples")).sort(
+  (x, y) => x.data.order - y.data.order,
+);
+const hrefOf = (sampleId: string) => {
+  const m = allSamples.find((s) => s.id === sampleId)?.data.message;
+  const first = allSamples.find((s) => s.data.message === m)?.id;
+  return `${pages}messages/${m}/${first === sampleId ? "" : `${sampleId}/`}`;
+};
+const sampleHref = sample && hrefOf(sample);
+const sampleHrefs = Object.fromEntries(
+  flow.data.variants
+    .flatMap((v) => v.steps)
+    .flatMap((st) => (typeof st.sample === "string" ? [st.sample] : []))
+    .map((id) => [id, hrefOf(id)]),
+);
 const settlement = (await getEntry("annotations", message))?.data.codes
   .SettlementMethod1Code;
 const codes = Object.fromEntries(
@@ -74,8 +83,10 @@ const labels = {
         variants={flow.data.variants}
         labels={labels}
         codes={codes}
-        elementBase={`${pages}messages/${message}/`}
+        messagesBase={`${pages}messages/`}
+        message={message}
         sampleHref={sampleHref}
+        sampleHrefs={sampleHrefs}
       />
     </div>
 

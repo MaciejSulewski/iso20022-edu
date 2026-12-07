@@ -237,7 +237,10 @@ export function checkContent({
       errors.push(
         `${f.name}: sample "${fl.sample}" is not a sample of ${fl.message}`,
       );
-    const flagged = fl.variants.flatMap((v) => v.steps).filter((s) => s.sample);
+    const allSteps = fl.variants.flatMap((v) => v.steps);
+    const flagged = allSteps.filter((s) => s.sample === true);
+    if (!allSteps.some((s) => (s.messageId ?? fl.message) === fl.message))
+      errors.push(`${f.name}: no step shows the lead message ${fl.message}`);
     if (fl.sample && flagged.length !== 1)
       errors.push(
         `${f.name}: sample "${fl.sample}" needs exactly one step with sample: true, found ${flagged.length}`,
@@ -266,10 +269,23 @@ export function checkContent({
               `${f.name}: step ${n + 1} "${end}" "${st[end]}" is not a participant`,
             );
         }
+        const stepId = st.messageId ?? fl.message;
+        const stepSchema = st.messageId ? schemaFor(f, st.messageId) : schema;
+        if (st.messageId && typeof st.sample !== "string")
+          errors.push(
+            `${f.name}: step ${n + 1} names ${st.messageId} and needs a sample id`,
+          );
+        if (
+          typeof st.sample === "string" &&
+          sampleMessage.get(st.sample) !== stepId
+        )
+          errors.push(
+            `${f.name}: step ${n + 1} sample "${st.sample}" is not a sample of ${stepId}`,
+          );
         for (const p of st.elements)
-          if (!resolvePath(schema, p))
+          if (stepSchema && !resolvePath(stepSchema, p))
             errors.push(
-              `${f.name}: element "${p}" does not resolve in ${schema.id}`,
+              `${f.name}: element "${p}" does not resolve in ${stepId}`,
             );
         if (st.settlement && !settlementCodes.includes(st.settlement))
           errors.push(

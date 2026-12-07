@@ -1,0 +1,66 @@
+id: pacs.002-status
+message: pacs.002.001.16
+title: A credit transfer and its status report
+summary: Follow a credit transfer from one bank to another and the pacs.002 status report that the receiving bank sends back.
+lesson: follow-the-flow
+sources:
+  - title: ISO 20022 message definitions (pacs.008.001.14)
+    url: https://www.iso20022.org/iso-20022-message-definitions
+    retrieved: "2026-11-21"
+  - title: ISO 20022 message definitions (pacs.002.001.16)
+    url: https://www.iso20022.org/iso-20022-message-definitions
+    retrieved: "2026-11-29"
+lastReviewed:
+  date: "2026-12-07"
+  by: unreviewed (AI-drafted, pending T-125)
+participants:
+  - id: debtorAgent
+    role: Debtor agent
+    who: TESTGB2LXXX
+  - id: creditorAgent
+    role: Creditor agent
+    who: TESTDEFFXXX
+variants:
+  - id: story
+    title: The flow
+    intro: >-
+      Two banks and two messages. This page puts two samples of this site in
+      order: the payment, then the answer about it. The second sample points
+      back to the first because the samples were written that way.
+    steps:
+      - from: debtorAgent
+        to: creditorAgent
+        title: The debtor agent sends the payment
+        text: >-
+          TESTGB2LXXX sends TESTDEFFXXX a pacs.008 for EUR 1000.00. Note its
+          MsgId, MSG-2026-0001, and the payment's end-to-end id and UETR: the
+          next step quotes them.
+        message: pacs.008
+        messageId: pacs.008.001.14
+        sample: pacs.008-basic
+        elements:
+          - GrpHdr/MsgId
+          - CdtTrfTxInf/PmtId/EndToEndId
+          - CdtTrfTxInf/PmtId/UETR
+          - CdtTrfTxInf/IntrBkSttlmAmt
+      - from: creditorAgent
+        to: debtorAgent
+        title: The creditor agent reports the status
+        text: >-
+          The creditor agent answers the debtor agent with a status report. The
+          report names the pacs.008 it answers by its MsgId and the one payment
+          by copies of its references. In this sample the status for the
+          original message as a whole and for the payment is ACCP. The schema's
+          rules count it as accepted; it does not say the payment has settled.
+          The schema's rules also name RJCT (Rejected) as a status this message
+          can give, for the whole original message or for one payment; this
+          site has no sample of a rejection.
+        message: pacs.002
+        messageId: pacs.002.001.16
+        sample: pacs.002-basic
+        elements:
+          - OrgnlGrpInfAndSts/OrgnlMsgId
+          - OrgnlGrpInfAndSts/GrpSts
+          - TxInfAndSts/OrgnlEndToEndId
+          - TxInfAndSts/OrgnlUETR
+          - TxInfAndSts/TxSts

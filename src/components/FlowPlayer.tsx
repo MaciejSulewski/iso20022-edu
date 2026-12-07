@@ -31,18 +31,24 @@ export default function FlowPlayer({
   variants,
   labels,
   codes,
-  elementBase,
+  messagesBase,
+  message,
   sampleHref,
+  sampleHrefs,
 }: {
   participants: Flow["participants"];
   variants: Flow["variants"];
   labels: FlowLabels;
   /** SettlementMethod1Code wording from the overlay, code to text. */
   codes: Record<string, string>;
-  /** Element links are `${elementBase}#<path>`. */
-  elementBase: string;
+  /** Element links are `${messagesBase}${step.messageId ?? message}/#<path>`. */
+  messagesBase: string;
+  /** The flow's lead message, the default of a step's `messageId`. */
+  message: string;
   /** Page of the flow's sample, linked from the step flagged `sample: true`. */
   sampleHref: string | undefined;
+  /** Sample page by sample id, for steps whose `sample` is an id. */
+  sampleHrefs: Record<string, string>;
 }) {
   // the first render is fixed (server and client agree); the hash is read after mount
   const [vi, setVi] = useState(0);
@@ -74,6 +80,10 @@ export default function FlowPlayer({
   }
 
   const col = (id: string) => participants.findIndex((p) => p.id === id);
+  const sampleLink =
+    typeof current.sample === "string"
+      ? sampleHrefs[current.sample]
+      : current.sample && sampleHref;
   const from = col(current.from);
   const to = col(current.to);
   const role = (i: number) =>
@@ -105,16 +115,21 @@ export default function FlowPlayer({
 
   return (
     <div>
-      <TabList
-        tabs={variants.map((v) => ({ id: `flow-${v.id}`, label: v.title }))}
-        label={labels.variants}
-        active={vi}
-        onChange={(i) => i !== vi && go(i, 0)}
-      />
+      {variants.length > 1 && (
+        <TabList
+          tabs={variants.map((v) => ({ id: `flow-${v.id}`, label: v.title }))}
+          label={labels.variants}
+          active={vi}
+          onChange={(i) => i !== vi && go(i, 0)}
+        />
+      )}
+      {/* one variant: no tab list, so a plain div (a tabpanel would point at a missing tab) */}
       <div
-        role="tabpanel"
-        id={`panel-flow-${variant.id}`}
-        aria-labelledby={`tab-flow-${variant.id}`}
+        {...(variants.length > 1 && {
+          role: "tabpanel",
+          id: `panel-flow-${variant.id}`,
+          "aria-labelledby": `tab-flow-${variant.id}`,
+        })}
         class="pt-4"
       >
         <p class="max-w-[65ch]">{variant.intro}</p>
@@ -305,7 +320,7 @@ export default function FlowPlayer({
                     {current.elements.map((path) => (
                       <li key={path}>
                         <a
-                          href={`${elementBase}#${path}`}
+                          href={`${messagesBase}${current.messageId ?? message}/#${path}`}
                           class="inline-block rounded border border-line bg-bg px-2 py-1 font-mono break-all"
                         >
                           {path}
@@ -317,9 +332,9 @@ export default function FlowPlayer({
               </div>
             )}
           </dl>
-          {current.sample && sampleHref && (
+          {sampleLink && (
             <p class="mt-4 text-sm">
-              <a href={sampleHref}>{labels.sample}</a>
+              <a href={sampleLink}>{labels.sample}</a>
             </p>
           )}
         </section>

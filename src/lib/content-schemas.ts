@@ -78,10 +78,12 @@ const FlowStep = z.strictObject({
   title: z.string().min(1),
   text: z.string().min(1),
   message: z.string().optional(),
+  /** Full id of the message this step shows; default is the flow's `message`. */
+  messageId: z.string().optional(),
   elements: z.array(z.string()).default([]),
   settlement: z.string().optional(),
-  /** This step is the flow's `sample` message. */
-  sample: z.literal(true).optional(),
+  /** `true`: the flow's `sample`. A string: the id of a sample of the step's message. */
+  sample: z.union([z.literal(true), z.string().min(1)]).optional(),
 });
 
 const SourceRefs = z.array(z.number().int().min(0)).min(1);
@@ -138,7 +140,7 @@ export const FlowSchema = z.strictObject({
   variants: z
     .array(
       z.strictObject({
-        id: z.enum(["serial", "cover"]),
+        id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
         title: z.string().min(1),
         intro: z.string().min(1),
         notice: z.string().optional(),

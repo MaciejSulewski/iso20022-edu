@@ -1,7 +1,8 @@
 // Runs axe on every built page, light and dark, at desktop and phone width, served under the site base path.
-import { readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { chromium } from "playwright";
+import { parse as parseYaml } from "yaml";
 import { DIST, serveDist } from "./serve-dist.ts";
 import { settled } from "./ui-wait.ts";
 
@@ -55,15 +56,20 @@ try {
           ],
         );
       // The flow page: scan the first step, then the last step of each variant (the inactive tab's aria-controls is scanned too).
-      if (page.startsWith("flows/"))
-        for (const [tabName, steps] of [
-          ["Serial", 4],
-          ["Cover", 5],
-        ] as const)
+      // Variants and step counts come from the flow YAML; a one-variant flow has no tab list.
+      const flowId = /^flows\/([^/]+)\//.exec(page)?.[1];
+      if (flowId) {
+        const { variants } = parseYaml(
+          readFileSync(`src/content/flows/${flowId}.yaml`, "utf8"),
+        ) as { variants: { title: string; steps: unknown[] }[] };
+        for (const [tabName, steps] of variants.map(
+          (v) => [v.title, v.steps.length] as const,
+        ))
           stages.push([
             `${tabName}, last step`,
             async () => {
-              await tab.getByRole("tab", { name: tabName }).click();
+              if (variants.length > 1)
+                await tab.getByRole("tab", { name: tabName }).click();
               for (let i = 1; i < steps; i++)
                 await tab.getByRole("button", { name: "Next step" }).click();
               await settled(
@@ -75,6 +81,7 @@ try {
               );
             },
           ]);
+      }
       for (const [stage, go] of stages) {
         await go?.();
         const { violations } = await new AxeBuilder({ page: tab }).analyze();

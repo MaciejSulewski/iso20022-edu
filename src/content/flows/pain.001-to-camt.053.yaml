@@ -1,0 +1,116 @@
+id: pain.001-to-camt.053
+message: pain.001.001.13
+title: From the customer's instruction to the account report
+summary: Follow one payment from the debtor's pain.001 through the interbank pacs.008 to the creditor's bank, which reports the credit with a camt.054 or a camt.053.
+lesson: follow-the-flow
+sources:
+  - title: ISO 20022 message definitions (pain.001.001.13)
+    url: https://www.iso20022.org/iso-20022-message-definitions
+    retrieved: "2026-12-06"
+  - title: ISO 20022 message definitions (pacs.008.001.14)
+    url: https://www.iso20022.org/iso-20022-message-definitions
+    retrieved: "2026-11-21"
+  - title: ISO 20022 message definitions (camt.054.001.14)
+    url: https://www.iso20022.org/iso-20022-message-definitions
+    retrieved: "2026-12-07"
+  - title: ISO 20022 message definitions (camt.053.001.14)
+    url: https://www.iso20022.org/iso-20022-message-definitions
+    retrieved: "2026-12-07"
+lastReviewed:
+  date: "2026-12-07"
+  by: unreviewed (AI-drafted, pending T-125)
+participants:
+  - id: debtor
+    role: Debtor
+    who: Example Debtor Ltd
+  - id: debtorAgent
+    role: Debtor agent
+    who: TESTGB2LXXX
+  - id: creditorAgent
+    role: Creditor agent
+    who: TESTDEFFXXX
+  - id: creditor
+    role: Creditor
+    who: Example Creditor GmbH
+variants:
+  - id: story
+    title: The flow
+    intro: >-
+      Four parties and four samples of this site, put in order: the customer's
+      instruction, the payment between the banks, and two ways for the
+      creditor's bank to report the credit. The samples share their
+      references because they were written that way.
+    steps:
+      - from: debtor
+        to: debtorAgent
+        title: The debtor tells its bank to pay
+        text: >-
+          On 2026-11-21 Example Debtor Ltd sends its bank TESTGB2LXXX a pain.001:
+          pay EUR 1000.00 from its account to Example Creditor GmbH at
+          TESTDEFFXXX. This message goes from a customer to a bank, not between
+          banks.
+        message: pain.001
+        sample: pain.001-basic
+        elements:
+          - GrpHdr/InitgPty/Nm
+          - PmtInf/DbtrAcct/Id/IBAN
+          - PmtInf/CdtTrfTxInf/PmtId/EndToEndId
+          - PmtInf/CdtTrfTxInf/Amt/InstdAmt
+          - PmtInf/CdtTrfTxInf/CdtrAgt/FinInstnId/BICFI
+      - from: debtorAgent
+        to: creditorAgent
+        title: The debtor agent pays the creditor agent
+        text: >-
+          In this story the debtor's bank then sends the creditor's bank a
+          pacs.008, to settle on 2026-11-23. It is a new message with its own
+          MsgId. The end-to-end id is the one the debtor set, as the party that
+          started the payment; the schema says it travels the whole chain
+          unchanged. In this story the instruction id and the UETR are the same
+          as in the pain.001 too, a choice of the samples. The schema calls
+          InstrId a reference between two neighbouring parties, so its reuse
+          here is only the samples' choice.
+        message: pacs.008
+        messageId: pacs.008.001.14
+        sample: pacs.008-basic
+        elements:
+          - GrpHdr/MsgId
+          - CdtTrfTxInf/PmtId/InstrId
+          - CdtTrfTxInf/PmtId/EndToEndId
+          - CdtTrfTxInf/PmtId/UETR
+          - CdtTrfTxInf/IntrBkSttlmAmt
+      - from: creditorAgent
+        to: creditor
+        title: The bank notifies the credit
+        text: >-
+          The creditor's bank credits the account of Example Creditor GmbH and
+          tells it so in a camt.054 at 14:05 UTC on 2026-11-23. The
+          notification reports the one entry and holds no balances. In this
+          sample the entry repeats the payment's references, so the creditor
+          can see which payment the money belongs to. The story shows two ways
+          the bank can report this credit; this site's sources do not say
+          whether a bank sends one of them or both.
+        message: camt.054
+        messageId: camt.054.001.14
+        sample: camt.054-basic
+        elements:
+          - Ntfctn/Acct/Id/IBAN
+          - Ntfctn/Ntry/Amt
+          - Ntfctn/Ntry/CdtDbtInd
+          - Ntfctn/Ntry/NtryDtls/TxDtls/Refs/EndToEndId
+      - from: creditorAgent
+        to: creditor
+        title: The bank reports the day's statement
+        text: >-
+          Or the creditor's bank can report the credit in the statement for
+          the day. Shortly after midnight it sends a camt.053 for
+          2026-11-23 with two balances, EUR 5000.00 and EUR 6000.00, and the one
+          entry for the credit, which makes up the difference. The entry carries the same references as in the
+          notification.
+        message: camt.053
+        messageId: camt.053.001.14
+        sample: camt.053-basic
+        elements:
+          - Stmt/FrToDt
+          - Stmt/Bal
+          - Stmt/Ntry/Amt
+          - Stmt/Ntry/NtryDtls/TxDtls/Refs/EndToEndId

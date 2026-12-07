@@ -1,0 +1,87 @@
+id: camt.056-cancellation
+message: camt.056.001.12
+title: Asking to cancel a credit transfer
+summary: Follow a credit transfer, the camt.056 request to cancel it and the camt.029 answer to that request.
+lesson: follow-the-flow
+sources:
+  - title: ISO 20022 message definitions (pacs.008.001.14)
+    url: https://www.iso20022.org/iso-20022-message-definitions
+    retrieved: "2026-11-21"
+  - title: ISO 20022 message definitions (camt.056.001.12)
+    url: https://www.iso20022.org/iso-20022-message-definitions
+    retrieved: "2026-12-06"
+  - title: ISO 20022 message definitions (camt.029.001.14)
+    url: https://www.iso20022.org/iso-20022-message-definitions
+    retrieved: "2026-12-06"
+lastReviewed:
+  date: "2026-12-07"
+  by: unreviewed (AI-drafted, pending T-125)
+participants:
+  - id: debtorAgent
+    role: Debtor agent
+    who: TESTGB2LXXX
+  - id: creditorAgent
+    role: Creditor agent
+    who: TESTDEFFXXX
+variants:
+  - id: story
+    title: The flow
+    intro: >-
+      Two banks and three messages: the payment, a request to cancel it and
+      the answer. This page puts three samples of this site in order. They
+      point back to the same payment because the samples were written that
+      way.
+    steps:
+      - from: debtorAgent
+        to: creditorAgent
+        title: The debtor agent sends the payment
+        text: >-
+          TESTGB2LXXX sends TESTDEFFXXX a pacs.008 for EUR 1000.00. Note its
+          MsgId, MSG-2026-0001, and the payment's end-to-end id and UETR: the
+          next two steps quote them.
+        message: pacs.008
+        messageId: pacs.008.001.14
+        sample: pacs.008-basic
+        elements:
+          - GrpHdr/MsgId
+          - CdtTrfTxInf/PmtId/EndToEndId
+          - CdtTrfTxInf/PmtId/UETR
+          - CdtTrfTxInf/IntrBkSttlmAmt
+      - from: debtorAgent
+        to: creditorAgent
+        title: The debtor agent asks to cancel it
+        text: >-
+          The same bank now asks the creditor agent to cancel that payment. In
+          this sample it opens a case, CASE-2026-0001, and names the payment by copies of its
+          references. The sample gives the reason code DUPL; this site does
+          not say what that code means. The request on its own cancels
+          nothing: the creditor agent decides and replies.
+        message: camt.056
+        messageId: camt.056.001.12
+        sample: camt.056-basic
+        elements:
+          - Assgnmt/Assgnr/Agt/FinInstnId/BICFI
+          - Case/Id
+          - Undrlyg/TxInf/OrgnlGrpInf/OrgnlMsgId
+          - Undrlyg/TxInf/OrgnlEndToEndId
+          - Undrlyg/TxInf/CxlRsnInf/Rsn/Cd
+      - from: creditorAgent
+        to: debtorAgent
+        title: The creditor agent answers the request
+        text: >-
+          The creditor agent replies. Sender and receiver have swapped places
+          compared with the request. The answer names the same case and the
+          same payment. In this sample the answer accepts the request for this
+          payment: TxCxlSts is ACCR, which the schema's own code list names as
+          an accepted cancellation. The case as a whole gets CNCL, a code from
+          an external list this site has not read; the camt.029 page says what
+          this site can about each code.
+        message: camt.029
+        messageId: camt.029.001.14
+        sample: camt.029-basic
+        elements:
+          - Assgnmt/Assgnr/Agt/FinInstnId/BICFI
+          - RslvdCase/Id
+          - Sts/Conf
+          - CxlDtls/TxInfAndSts/OrgnlEndToEndId
+          - CxlDtls/TxInfAndSts/TxCxlSts
