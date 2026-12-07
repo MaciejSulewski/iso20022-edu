@@ -1,0 +1,65 @@
+id: pacs.004-return
+message: pacs.004.001.15
+title: A credit transfer and its return
+summary: Follow a credit transfer from one bank to another and the pacs.004 that sends the money back.
+lesson: follow-the-flow
+sources:
+  - title: ISO 20022 message definitions (pacs.008.001.14)
+    url: https://www.iso20022.org/iso-20022-message-definitions
+    retrieved: "2026-11-21"
+  - title: ISO 20022 message definitions (pacs.004.001.15)
+    url: https://www.iso20022.org/iso-20022-message-definitions
+    retrieved: "2026-11-29"
+lastReviewed:
+  date: "2026-12-07"
+  by: unreviewed (AI-drafted, pending T-125)
+participants:
+  - id: debtorAgent
+    role: Debtor agent
+    who: TESTGB2LXXX
+  - id: creditorAgent
+    role: Creditor agent
+    who: TESTDEFFXXX
+variants:
+  - id: story
+    title: The flow
+    intro: >-
+      Two banks and two messages: the payment goes one way, the money comes
+      back the other. This page puts two samples of this site in order. The
+      return points back to the payment because the samples were written that
+      way.
+    steps:
+      - from: debtorAgent
+        to: creditorAgent
+        title: The debtor agent sends the payment
+        text: >-
+          TESTGB2LXXX sends TESTDEFFXXX a pacs.008 for EUR 1000.00, to settle
+          on 2026-11-23. Note its MsgId, MSG-2026-0001, and the payment's
+          end-to-end id and UETR: the next step quotes them.
+        message: pacs.008
+        messageId: pacs.008.001.14
+        sample: pacs.008-basic
+        elements:
+          - GrpHdr/MsgId
+          - CdtTrfTxInf/PmtId/EndToEndId
+          - CdtTrfTxInf/PmtId/UETR
+          - CdtTrfTxInf/IntrBkSttlmAmt
+      - from: creditorAgent
+        to: debtorAgent
+        title: The creditor agent sends the money back
+        text: >-
+          A day after the settlement date, the creditor agent sends the money
+          back to the debtor agent in a payment return. In this sample it
+          returns the full EUR 1000.00 and gives the reason code AC04; the
+          pacs.004 page says what this site knows about that code. The return
+          names the original payment by copies of its message id, end-to-end
+          id and UETR, so the debtor agent can match it to what it sent.
+        message: pacs.004
+        messageId: pacs.004.001.15
+        sample: pacs.004-basic
+        elements:
+          - TxInf/OrgnlGrpInf/OrgnlMsgId
+          - TxInf/OrgnlEndToEndId
+          - TxInf/OrgnlUETR
+          - TxInf/RtrdIntrBkSttlmAmt
+          - TxInf/RtrRsnInf/Rsn/Cd
