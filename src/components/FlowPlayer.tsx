@@ -123,10 +123,13 @@ export default function FlowPlayer({
           onChange={(i) => i !== vi && go(i, 0)}
         />
       )}
+      {/* one variant: no tab list, so a plain div (a tabpanel would point at a missing tab) */}
       <div
-        role="tabpanel"
-        id={`panel-flow-${variant.id}`}
-        aria-labelledby={`tab-flow-${variant.id}`}
+        {...(variants.length > 1 && {
+          role: "tabpanel",
+          id: `panel-flow-${variant.id}`,
+          "aria-labelledby": `tab-flow-${variant.id}`,
+        })}
         class="pt-4"
       >
         <p class="max-w-[65ch]">{variant.intro}</p>
