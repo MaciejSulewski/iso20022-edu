@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Fictional teaching sample: all BICs, IBANs, names and amounts are synthetic. -->
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:camt.054.001.14">
+  <BkToCstmrDbtCdtNtfctn>
+    <GrpHdr>
+      <MsgId>NTFMSG-2026-0001</MsgId>
+      <CreDtTm>2026-11-23T14:05:00Z</CreDtTm>
+    </GrpHdr>
+    <Ntfctn>
+      <Id>NTF-2026-0001</Id>
+      <CreDtTm>2026-11-23T14:05:00Z</CreDtTm>
+      <Acct>
+        <Id>
+          <IBAN>DE89370400440532013000</IBAN>
+        </Id>
+        <Ccy>EUR</Ccy>
+        <Ownr>
+          <Nm>Example Creditor GmbH</Nm>
+        </Ownr>
+        <Svcr>
+          <FinInstnId>
+            <BICFI>TESTDEFFXXX</BICFI>
+          </FinInstnId>
+        </Svcr>
+      </Acct>
+      <Ntry>
+        <Amt Ccy="EUR">1000.00</Amt>
+        <CdtDbtInd>CRDT</CdtDbtInd>
+        <Sts>
+          <Cd>BOOK</Cd>
+        </Sts>
+        <BookgDt>
+          <Dt>2026-11-23</Dt>
+        </BookgDt>
+        <ValDt>
+          <Dt>2026-11-23</Dt>
+        </ValDt>
+        <BkTxCd>
+          <Domn>
+            <Cd>PMNT</Cd>
+            <Fmly>
+              <Cd>RCDT</Cd>
+              <SubFmlyCd>ESCT</SubFmlyCd>
+            </Fmly>
+          </Domn>
+        </BkTxCd>
+        <NtryDtls>
+          <TxDtls>
+            <Refs>
+              <InstrId>INSTR-0001</InstrId>
+              <EndToEndId>E2E-0001</EndToEndId>
+              <UETR>8a562c67-ca16-48ba-b074-65581be6f011</UETR>
+            </Refs>
+          </TxDtls>
+        </NtryDtls>
+      </Ntry>
+    </Ntfctn>
+  </BkToCstmrDbtCdtNtfctn>
+</Document>

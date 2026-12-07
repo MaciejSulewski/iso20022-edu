@@ -1,0 +1,14 @@
+id: camt.054-basic
+message: camt.054.001.14
+file: camt.054-basic.xml
+order: 1
+title: Credit notification for the basic transfer
+scenario: >-
+  On 2026-11-23 the creditor agent TESTDEFFXXX has received the EUR 1000.00
+  credit transfer of pacs.008-basic and credited Example Creditor GmbH (account
+  DE89370400440532013000). This notification reports that one credit as an
+  entry, with no balances. The entry is the same as in the camt.053-basic
+  statement and copies the instruction id, end-to-end id and UETR of the
+  payment. Like the pacs.002, pacs.004, camt.056 and camt.029 samples, and the
+  camt.053 statement of the same account, this is one alternative follow-up to
+  pacs.008-basic, not a step in a single story. All parties are fictional.
