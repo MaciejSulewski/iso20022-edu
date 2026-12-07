@@ -58,7 +58,7 @@ byPath:
     explanation:
       en: "The party that owns the account. It is optional."
     notes:
-      en: "The message is sent to this party or to someone the owner has authorised, so the recipient is not necessarily the owner."
+      en: "The message may go to a party the owner has authorised, so the recipient need not be the owner."
   Ntfctn/Acct/Ownr/Nm:
     explanation:
       en: "The owner's name. In the sample it is the creditor of pacs.008-basic."
@@ -118,7 +118,7 @@ byPath:
     explanation:
       en: "The day, or moment, from which the money counts as usable for a credit, or stops counting for a debit. It is optional."
     notes:
-      en: "For a pending entry, a value date given here is only a forecast or a wish, not a fact. The sample gives the same day as the posting date."
+      en: "For a pending entry, a value date given here is expected or requested, not yet a fact. The sample gives the same day as the posting date."
   Ntfctn/Ntry/ValDt/Dt:
     explanation:
       en: "The value date written as a plain date."
@@ -165,7 +165,7 @@ byPath:
       en: "Their values are taken from pacs.008-basic. With them the creditor can see which payment a credit belongs to. How far each reference travels is set by its own definition below."
   Ntfctn/Ntry/NtryDtls/TxDtls/Refs/InstrId:
     explanation:
-      en: "A point-to-point reference between the instructing and the instructed party, assigned by the instructing party."
+      en: "A reference that the party sending an instruction gives it, so that the party receiving the instruction can name the same instruction in its replies."
     examples:
       - INSTR-0001
   Ntfctn/Ntry/NtryDtls/TxDtls/Refs/EndToEndId:
@@ -175,7 +175,7 @@ byPath:
       - E2E-0001
   Ntfctn/Ntry/NtryDtls/TxDtls/Refs/UETR:
     explanation:
-      en: "An identifier in the UUID version 4 format that the payment carries, so every party can refer to the same payment by one value."
+      en: "An identifier in the UUID version 4 format that the payment carries, so the parties involved can refer to the same payment by one value."
     notes:
       en: "The sample repeats the UETR of pacs.008-basic."
     examples:

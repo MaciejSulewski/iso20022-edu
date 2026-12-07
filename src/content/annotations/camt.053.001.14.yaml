@@ -66,7 +66,7 @@ byPath:
       - USD
   Stmt/Acct/Ownr:
     explanation:
-      en: "The party that owns the account in law. The statement usually goes to it, or to a party it has authorised. It is optional."
+      en: "The party that owns the account in law. The statement may go to it or to a party it has authorised. It is optional."
   Stmt/Acct/Ownr/Nm:
     explanation:
       en: "The name of the account owner. In the sample it is the creditor of pacs.008-basic."
@@ -157,7 +157,7 @@ byPath:
     explanation:
       en: "The day the bank posted the entry to the account. It is optional."
     notes:
-      en: "Whether this date is the actual or the expected booking date depends on the entry status; the schema gives the rule."
+      en: "This message holds booked entries only, so here it is the day the posting happened. A camt.054 notification can also report entries not yet booked, where the date is only expected."
   Stmt/Ntry/BookgDt/Dt:
     explanation:
       en: "The booking date as a date without a time."
