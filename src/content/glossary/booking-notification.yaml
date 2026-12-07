@@ -1,0 +1,12 @@
+id: booking-notification
+term: Debit credit notification
+plain: >-
+  A message in which the bank that services an account tells its owner, or a party the owner has authorised, about single debits or credits on that account. The camt.054 message definition says it can report pending as well as booked items and that it holds no balance information. The camt.054 sample reports one credit.
+message: camt.054.001.14
+elements:
+  - Ntfctn
+related:
+  - booking-status
+lastReviewed:
+  date: "2026-12-07"
+  by: unreviewed (AI-drafted, pending T-123)
