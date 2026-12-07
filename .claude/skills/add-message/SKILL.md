@@ -42,6 +42,8 @@ npm run import-xsd -- schemas/<id>.xsd src/data/schema src/data/erepository/<id>
 - `npm run check:content` must be clean. Once the message has an annotation file, every sample element needs an overlay entry (`byPath` or `byType`): a gap fails the check with `<id>: sample element "<path>" has no overlay entry`, and the `Coverage <id>:` line shows the count.
 - As soon as the sample is in, run `npm run build`, `npm run check:ui` and `npm run check:a11y` once: a new message changes palette results and page lists, and in T-112, T-116 and T-118 that broke browser checks after clean task reviews (reviewers do not run `dist/` checks). A script must not hard-code a path such as `GrpHdr/MsgId` that only some messages have.
 - Content reviews keep finding the same overclaims: an optional element described as "always" or "every", a rule attached to the block when the schema states it for the message (or the reverse), a near copy of a usage note, and a code defined from memory. Put them in the plan's constraints from the start.
-- Run `npm run verify` on the branch head.
+- YAML date examples in an overlay (`examples:`) must stay quoted strings (`"2026-11-21"`); unquoted they parse as dates and `build` fails the content schema. After any fix round, including a prettier run, run `npm run build` before calling it done.
+- Overlay wording: rewrite each ISO definition in your own words, do not trim it (two reviews in a row found near copies).
+- Run `npm run verify` on the branch head. Run it as a foreground command inside a background task and read its table; never a polling loop with `pgrep` (not installed here).
 - Reviews run as usual: `task-reviewer`, and `content-reviewer` for every text file.
 - Add a `#me` ledger task to review the new message's content for accuracy, and link it from the session note's "Important for the owner".
