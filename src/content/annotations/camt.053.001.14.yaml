@@ -74,9 +74,9 @@ byPath:
       - Example Creditor GmbH
   Stmt/Acct/Svcr:
     explanation:
-      en: "The bank that manages the account for its owner: it records and books the entries, calculates the balances and gives information about the account."
+      en: "The bank that holds the account for its owner; the statement's figures come from its records."
     notes:
-      en: "In the sample it is TESTDEFFXXX, the creditor agent of pacs.008-basic, and the servicing bank is also the sender. The element is optional in the account block."
+      en: "In the sample it is TESTDEFFXXX, the creditor agent of pacs.008-basic, and the servicing bank is also the sender, per the MsgId definition. The element is optional in the account block."
   Stmt/Acct/Svcr/FinInstnId:
     explanation:
       en: "The identification of the servicing bank. The sample uses only its BIC."
@@ -145,10 +145,10 @@ byPath:
       en: "The sample has CRDT: for the creditor the payment adds money to its account. The same payment would be reported as DBIT on the debtor's account."
   Stmt/Ntry/Sts:
     explanation:
-      en: "The status of the entry in the bank's books. It is mandatory."
+      en: "Where the entry stands with the servicing bank. Mandatory."
   Stmt/Ntry/Sts/Cd:
     explanation:
-      en: "The status of the entry in the bank's books, as a code from an external list that this site did not read. The schema gives no values, so this site gives the code no meaning. The sample has BOOK."
+      en: "Where the entry stands with the servicing bank, as a code from an external list that this site did not read. The schema gives no values, so this site gives the code no meaning. The sample has BOOK."
     notes:
       en: "Separately, the message definition in the schema says a camt.053 statement contains booked entries only."
     examples:
@@ -157,7 +157,7 @@ byPath:
     explanation:
       en: "The day the bank posted the entry to the account. It is optional."
     notes:
-      en: "The schema says that when the status is booked this is the actual booking date; for an entry that is not yet booked it would be the expected one."
+      en: "Whether this date is the actual or the expected booking date depends on the entry status; the schema gives the rule."
   Stmt/Ntry/BookgDt/Dt:
     explanation:
       en: "The booking date as a date without a time."
@@ -165,7 +165,7 @@ byPath:
       - "2026-11-23"
   Stmt/Ntry/ValDt:
     explanation:
-      en: "The date from which the money of a credit entry is at the owner's disposal, or from which the money of a debit no longer is. It is optional."
+      en: "The day the money counts as usable for a credit, or stops counting for a debit. It is optional."
     notes:
       en: "The sample gives the same day as the booking date. The two dates can differ."
   Stmt/Ntry/ValDt/Dt:
@@ -211,7 +211,7 @@ byPath:
     explanation:
       en: "The references that identify the underlying transaction."
     notes:
-      en: "The entry repeats references of the payment in pacs.008-basic, so that the account owner can match the credit on its account to the payment. The schema defines the end-to-end identification as passed on unchanged along the chain, and the instruction identification as a reference between the instructing and the instructed party."
+      en: "The entry repeats references of the payment in pacs.008-basic, so that the account owner can match the credit on its account to the payment."
   Stmt/Ntry/NtryDtls/TxDtls/Refs/InstrId:
     explanation:
       en: "The instruction identification: a reference the instructing party gives the single instruction, for use with the instructed party."
@@ -219,12 +219,12 @@ byPath:
       - INSTR-0001
   Stmt/Ntry/NtryDtls/TxDtls/Refs/EndToEndId:
     explanation:
-      en: "A reference chosen by the party that initiated the payment and handed on without change all the way along. The schema notes it can be used for reconciliation."
+      en: "The payer side's own label for the payment, which every bank in the chain keeps as it is. Because it never changes, it is a handy key for matching records and for reconciliation."
     examples:
       - E2E-0001
   Stmt/Ntry/NtryDtls/TxDtls/Refs/UETR:
     explanation:
-      en: "A universally unique identifier that follows the payment from one end to the other."
+      en: "An identifier in the UUID version 4 format that the payment carries, so the parties can refer to the same payment by one value."
     notes:
       en: "The sample copies the UETR of pacs.008-basic, which links the credit to that payment."
     examples:
