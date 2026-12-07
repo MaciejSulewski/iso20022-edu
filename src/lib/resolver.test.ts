@@ -167,3 +167,25 @@ test("pain.001 schema: own root type, paths resolve", () => {
   assert.equal(rootTypeName(s), "CustomerCreditTransferInitiationV13");
   assert.ok(resolvePath(s, "PmtInf/CdtTrfTxInf/PmtId/EndToEndId"));
 });
+
+test("camt.053 schema: own root type, paths resolve", () => {
+  const s: Schema = JSON.parse(
+    readFileSync(
+      new URL("../data/schema/camt.053.001.14.json", import.meta.url),
+      "utf8",
+    ),
+  );
+  assert.equal(rootTypeName(s), "BankToCustomerStatementV14");
+  assert.ok(resolvePath(s, "Stmt/Ntry/NtryDtls/TxDtls/Refs/EndToEndId"));
+});
+
+test("camt.054 schema: own root type, paths resolve", () => {
+  const s: Schema = JSON.parse(
+    readFileSync(
+      new URL("../data/schema/camt.054.001.14.json", import.meta.url),
+      "utf8",
+    ),
+  );
+  assert.equal(rootTypeName(s), "BankToCustomerDebitCreditNotificationV14");
+  assert.ok(resolvePath(s, "Ntfctn/Ntry/NtryDtls/TxDtls/Refs/UETR"));
+});

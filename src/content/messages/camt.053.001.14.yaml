@@ -1,0 +1,16 @@
+id: camt.053.001.14
+family: camt
+name: BankToCustomerStatement
+purpose: >-
+  A bank sends this report about one of its accounts to the account's owner,
+  or to someone the owner has authorised: the entries booked in a period, with
+  balance figures. It is a statement of a period, in contrast
+  to a camt.054 notification, which reports one or more debit or credit
+  entries, pending or booked.
+sources:
+  - title: ISO 20022 message definitions (camt.053.001.14)
+    url: https://www.iso20022.org/iso-20022-message-definitions
+    retrieved: "2026-12-07"
+lastReviewed:
+  date: "2026-12-07"
+  by: unreviewed (AI-drafted, pending T-123)

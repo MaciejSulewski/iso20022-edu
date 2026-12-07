@@ -1,0 +1,201 @@
+message: camt.054.001.14
+byPath:
+  GrpHdr:
+    explanation:
+      en: "What the whole message shares: a reference for the message and the moment it was made. The schema also allows a recipient, pagination and a few more fields; the sample uses none of them."
+  GrpHdr/MsgId:
+    explanation:
+      en: "The reference the sending bank gives to this message as a whole, so that the message can be told apart from the others it sends."
+    notes:
+      en: "It names the message. The notification inside has a reference of its own in Ntfctn/Id."
+    examples:
+      - NTFMSG-2026-0001
+      - NTFMSG-2026-0002
+  GrpHdr/CreDtTm:
+    explanation:
+      en: "When the bank made the message, as a date and a time. The sample makes it in the afternoon of the day of the credit."
+    examples:
+      - "2026-11-23T14:05:00Z"
+      - "2026-11-23T15:20:00Z"
+  Ntfctn:
+    explanation:
+      en: "One notification: the account and the debit or credit entries the bank reports for it. It is mandatory and can repeat."
+    notes:
+      en: "The block takes the place of Stmt in camt.053. The main difference in the schema is that there is no Bal element: the message definition says a notification holds no balance information and can report pending as well as booked items. A period (FrToDt) and summary totals (TxsSummry) are allowed but optional, and the sample uses neither. The message can carry notifications for more than one account; the sample carries one."
+  Ntfctn/Id:
+    explanation:
+      en: "The bank's own reference for this notification, separate from the message reference."
+    examples:
+      - NTF-2026-0001
+      - NTF-2026-0002
+  Ntfctn/CreDtTm:
+    explanation:
+      en: "When the notification itself was made, as a date and a time. It is optional."
+    notes:
+      en: "The sample gives the same moment as the message header. The two elements are separate, and a message may hold several notifications."
+    examples:
+      - "2026-11-23T14:05:00Z"
+  Ntfctn/Acct:
+    explanation:
+      en: "The account on which the reported entries were made. It is mandatory in a notification, although every part inside it is optional."
+    notes:
+      en: "It is the account of Example Creditor GmbH, the creditor of pacs.008-basic, as in the camt.053-basic sample."
+  Ntfctn/Acct/Id:
+    explanation:
+      en: "How the account is identified, either by an IBAN or by some other identifier. The sample gives an IBAN."
+  Ntfctn/Acct/Id/IBAN:
+    explanation:
+      en: "The account number in IBAN form. The sample's value is a synthetic test IBAN, the same one the creditor account has in pacs.008-basic."
+    examples:
+      - DE89370400440532013000
+  Ntfctn/Acct/Ccy:
+    explanation:
+      en: "The currency in which the account is kept, written as a currency code."
+    examples:
+      - EUR
+      - GBP
+  Ntfctn/Acct/Ownr:
+    explanation:
+      en: "The party that owns the account. It is optional."
+    notes:
+      en: "The message may go to a party the owner has authorised, so the recipient need not be the owner."
+  Ntfctn/Acct/Ownr/Nm:
+    explanation:
+      en: "The owner's name. In the sample it is the creditor of pacs.008-basic."
+    examples:
+      - Example Creditor GmbH
+  Ntfctn/Acct/Svcr:
+    explanation:
+      en: "The bank that holds the account. It is optional here."
+    notes:
+      en: "In the sample it is TESTDEFFXXX, the creditor agent of pacs.008-basic, and, per the MsgId definition, the sending bank."
+  Ntfctn/Acct/Svcr/FinInstnId:
+    explanation:
+      en: "The way the servicing bank is identified. The sample gives only its BIC."
+  Ntfctn/Acct/Svcr/FinInstnId/BICFI:
+    explanation:
+      en: "The servicing bank's BIC, an ISO 9362 code. The value in the sample is fictional."
+    examples:
+      - TESTDEFFXXX
+  Ntfctn/Ntry:
+    explanation:
+      en: "One reported movement on the account. It is optional and can repeat. The sample reports one, the credit of the payment in pacs.008-basic."
+    notes:
+      en: "The schema asks for at least one reference that identifies the entry and its underlying transaction or transactions. The sample gives three, inside the entry details. The entry is the same as in camt.053-basic; what differs is the wrapper around it."
+  Ntfctn/Ntry/Amt:
+    explanation:
+      en: "How much the entry moved, with the currency in the Ccy attribute."
+    notes:
+      en: "It matches the interbank amount of pacs.008-basic. Without balances the notification gives only this movement, not what the account holds afterwards."
+    examples:
+      - Ccy="EUR", value 1000.00
+  Ntfctn/Ntry/CdtDbtInd:
+    explanation:
+      en: "Says whether the entry brought money onto the account or took it off."
+    notes:
+      en: "CRDT here, because the creditor receives the money. In a notification about the debtor's account, the same payment would appear as a debit."
+  Ntfctn/Ntry/Sts:
+    explanation:
+      en: "Where the entry stands with the servicing bank. It is mandatory."
+    notes:
+      en: "The message definition says a notification can report pending as well as booked items. The schema lists no status values, so this site does not say which codes mark which."
+  Ntfctn/Ntry/Sts/Cd:
+    explanation:
+      en: "The same information as a code. The values come from an external list this site did not read, so the sample's code is not explained."
+    examples:
+      - BOOK
+  Ntfctn/Ntry/BookgDt:
+    explanation:
+      en: "The day the bank posts, or expects to post, the entry on the account. It is optional."
+    notes:
+      en: "For an entry that is not yet booked, this is when the bank expects to post it; once booked, when posting happened."
+  Ntfctn/Ntry/BookgDt/Dt:
+    explanation:
+      en: "The posting date written as a plain date."
+    examples:
+      - "2026-11-23"
+  Ntfctn/Ntry/ValDt:
+    explanation:
+      en: "The day, or moment, from which the money counts as usable for a credit, or stops counting for a debit. It is optional."
+    notes:
+      en: "For a pending entry, a value date given here is expected or requested, not yet a fact. The sample gives the same day as the posting date."
+  Ntfctn/Ntry/ValDt/Dt:
+    explanation:
+      en: "The value date written as a plain date."
+    examples:
+      - "2026-11-23"
+  Ntfctn/Ntry/BkTxCd:
+    explanation:
+      en: "A classification of the kind of operation behind the entry. It is mandatory in an entry."
+    notes:
+      en: "The classification can be given in the structured form, in a proprietary form of the bank, or in both. The sample uses the structured form."
+  Ntfctn/Ntry/BkTxCd/Domn:
+    explanation:
+      en: "The structured classification: a domain with a family and a sub-family beneath it."
+  Ntfctn/Ntry/BkTxCd/Domn/Cd:
+    explanation:
+      en: "The top level of the structured classification. Its values come from an external list that this site did not read, so it says nothing about the sample's value."
+    examples:
+      - PMNT
+  Ntfctn/Ntry/BkTxCd/Domn/Fmly:
+    explanation:
+      en: "The level below the domain. It must be present whenever Domn is, and it holds both a family code and a sub-family code."
+  Ntfctn/Ntry/BkTxCd/Domn/Fmly/Cd:
+    explanation:
+      en: "The family within the domain, from the same kind of external list. No meaning is given for the sample's value because the list was not read."
+    examples:
+      - RCDT
+  Ntfctn/Ntry/BkTxCd/Domn/Fmly/SubFmlyCd:
+    explanation:
+      en: "The most detailed level of the classification, from an external list this site did not read. The sample's value is not explained."
+    examples:
+      - ESCT
+  Ntfctn/Ntry/NtryDtls:
+    explanation:
+      en: "What lies behind the entry. It is optional and can repeat."
+  Ntfctn/Ntry/NtryDtls/TxDtls:
+    explanation:
+      en: "The underlying transactions that make up the entry. It is optional and can repeat."
+    notes:
+      en: "An entry that sums several transactions would list them here. The sample has a single transaction."
+  Ntfctn/Ntry/NtryDtls/TxDtls/Refs:
+    explanation:
+      en: "The references by which the transaction can be recognised."
+    notes:
+      en: "Their values are taken from pacs.008-basic. With them the creditor can see which payment a credit belongs to. How far each reference travels is set by its own definition below."
+  Ntfctn/Ntry/NtryDtls/TxDtls/Refs/InstrId:
+    explanation:
+      en: "A reference that the party sending an instruction gives it, so that the party receiving the instruction can name the same instruction in its replies."
+    examples:
+      - INSTR-0001
+  Ntfctn/Ntry/NtryDtls/TxDtls/Refs/EndToEndId:
+    explanation:
+      en: "The payer side's own label for the payment, passed along by the banks in between so it works as a key for matching records."
+    examples:
+      - E2E-0001
+  Ntfctn/Ntry/NtryDtls/TxDtls/Refs/UETR:
+    explanation:
+      en: "An identifier in the UUID version 4 format that the payment carries, so the parties involved can refer to the same payment by one value."
+    notes:
+      en: "The sample repeats the UETR of pacs.008-basic."
+    examples:
+      - 8a562c67-ca16-48ba-b074-65581be6f011
+byType:
+  FinancialInstitutionIdentification23:
+    explanation:
+      en: The way a bank is identified. It can hold a BIC, a clearing-system member id, an LEI or another identifier, and a name and address. The sample gives only a BIC.
+  BranchAndFinancialInstitutionIdentification8:
+    explanation:
+      en: A bank, with its branch if there is one. Here it is the servicing bank of the account.
+  PartyIdentification272:
+    explanation:
+      en: "A person or organisation: a name, address, identification, country of residence and contact details, each optional. Here it is the account owner, and the sample gives a name only."
+  ActiveOrHistoricCurrencyAndAmount:
+    explanation:
+      en: An amount of money. The number is the element's content and the currency comes in the Ccy attribute as an ISO 4217 code.
+codes:
+  CreditDebitCode:
+    CRDT:
+      en: "Credit: the entry adds money to the account (or will, if it is still pending)."
+    DBIT:
+      en: "Debit: the entry takes money from the account (or will, if it is still pending)."

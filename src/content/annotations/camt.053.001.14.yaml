@@ -1,0 +1,250 @@
+message: camt.053.001.14
+byPath:
+  GrpHdr:
+    explanation:
+      en: "The group header: what belongs to the message as a whole, here the message reference and the time the message was made. The schema also allows a recipient, message pagination, a reference to the query this message answers and a free text; the sample uses none of them."
+    notes:
+      en: "A statement describes one account over a period; the message wraps it. The schema lets one message carry the statements of more than one account, and the sample carries one."
+  GrpHdr/MsgId:
+    explanation:
+      en: "The sending bank's own reference for this message. The schema asks the bank to keep it unique for each account owner over a period they have agreed."
+    notes:
+      en: "It names the message, not the statement. The statement has its own reference in Stmt/Id, and neither is a copy of the payment's message id in pacs.008-basic."
+    examples:
+      - STMTMSG-2026-0001
+      - STMTMSG-2026-0042
+  GrpHdr/CreDtTm:
+    explanation:
+      en: "The moment the bank created the message, as a date and a time. The sample creates it just after midnight, after the day it reports has ended."
+    examples:
+      - "2026-11-24T00:30:00Z"
+      - "2026-11-25T00:30:00Z"
+  Stmt:
+    explanation:
+      en: "One statement: the account, its balances and the entries booked on it for the period. It is mandatory and can repeat, so a message can hold several statements."
+    notes:
+      en: "This is what sets camt.053 apart from the camt.054 notification. The statement collects the entries of a whole period and must give balances; a notification reports one or more debit or credit entries, pending or booked, and its schema text says it does not contain balance information."
+  Stmt/Id:
+    explanation:
+      en: "The reference the bank gives to this statement so that it can be told apart from other statements."
+    examples:
+      - STMT-2026-0001
+      - STMT-2026-0002
+  Stmt/FrToDt:
+    explanation:
+      en: "The period the statement covers, from a start to an end. It is optional. Both ends are a date and a time."
+    notes:
+      en: "The sample covers the whole day of 2026-11-23, the settlement date of the payment in pacs.008-basic."
+  Stmt/FrToDt/FrDtTm:
+    explanation:
+      en: "When the statement period begins. Here it is midnight at the start of 2026-11-23."
+    examples:
+      - "2026-11-23T00:00:00Z"
+  Stmt/FrToDt/ToDtTm:
+    explanation:
+      en: "When the statement period ends. Here it is the last second of 2026-11-23."
+    examples:
+      - "2026-11-23T23:59:59Z"
+  Stmt/Acct:
+    explanation:
+      en: "The account the statement is about, the one on which the entries are made. It is mandatory, although every part inside it is optional."
+    notes:
+      en: "In the sample it is the account of Example Creditor GmbH, the creditor of pacs.008-basic."
+  Stmt/Acct/Id:
+    explanation:
+      en: "How the account is identified: either an IBAN or another identifier that the bank has assigned. The sample uses an IBAN."
+  Stmt/Acct/Id/IBAN:
+    explanation:
+      en: "The International Bank Account Number of the account. The sample uses the same synthetic IBAN as the creditor account in pacs.008-basic."
+    examples:
+      - DE89370400440532013000
+  Stmt/Acct/Ccy:
+    explanation:
+      en: "The currency the account is held in, as a currency code."
+    examples:
+      - EUR
+      - USD
+  Stmt/Acct/Ownr:
+    explanation:
+      en: "The party that owns the account in law. The statement may go to it or to a party it has authorised. It is optional."
+  Stmt/Acct/Ownr/Nm:
+    explanation:
+      en: "The name of the account owner. In the sample it is the creditor of pacs.008-basic."
+    examples:
+      - Example Creditor GmbH
+  Stmt/Acct/Svcr:
+    explanation:
+      en: "The bank that holds the account for its owner; the statement's figures come from its records."
+    notes:
+      en: "In the sample it is TESTDEFFXXX, the creditor agent of pacs.008-basic, and the servicing bank is also the sender, per the MsgId definition. The element is optional in the account block."
+  Stmt/Acct/Svcr/FinInstnId:
+    explanation:
+      en: "The identification of the servicing bank. The sample uses only its BIC."
+  Stmt/Acct/Svcr/FinInstnId/BICFI:
+    explanation:
+      en: "The BIC (ISO 9362) of the servicing bank. The sample's BIC is fictional."
+    examples:
+      - TESTDEFFXXX
+  Stmt/Bal:
+    explanation:
+      en: "A balance of the account at a point in time. The statement must give at least one and can give several. The sample gives two, one of 5000.00 and one of 6000.00."
+    notes:
+      en: "The balances are what make the statement useful for reconciliation. Here the two balances differ by 1000.00, which is the amount of the one credit entry, so the balances and the entry agree."
+  Stmt/Bal/Tp:
+    explanation:
+      en: "What kind of balance this is. It is mandatory."
+  Stmt/Bal/Tp/CdOrPrtry:
+    explanation:
+      en: "The balance type, either as a code from an external list or in a form the parties agree themselves."
+  Stmt/Bal/Tp/CdOrPrtry/Cd:
+    explanation:
+      en: "The balance type as a code. The schema gives no list of values: the code comes from an external code set that this site did not read, so it does not explain the codes from memory. The sample uses a different code in each of its two balances."
+    notes:
+      en: "The first balance of the sample has OPBD and the second CLBD. This site gives them no role; look up what a code means in the external list on iso20022.org before relying on it."
+    examples:
+      - OPBD
+      - CLBD
+  Stmt/Bal/Amt:
+    explanation:
+      en: "The amount of the balance. The number is the element's value and the currency is in the Ccy attribute."
+    notes:
+      en: "The amount carries no sign. Whether it is a credit or a debit balance is in the next element."
+    examples:
+      - Ccy="EUR", value 5000.00
+      - Ccy="EUR", value 6000.00
+  Stmt/Bal/CdtDbtInd:
+    explanation:
+      en: "Tells whether the account is in credit or in debit at this balance. The schema treats a balance of zero as a credit balance."
+    notes:
+      en: "Both balances of the sample are credit balances, so the account is in credit at both."
+  Stmt/Bal/Dt:
+    explanation:
+      en: "The date of the balance, given either as a date or as a date with a time."
+  Stmt/Bal/Dt/Dt:
+    explanation:
+      en: "The balance date as a date without a time. The sample dates both balances 2026-11-23, the day of the statement."
+    examples:
+      - "2026-11-23"
+      - "2026-11-24"
+  Stmt/Ntry:
+    explanation:
+      en: "One entry on the account. It is optional and can repeat: a statement with no movement in the period can have none. The sample has one, the credit of the payment in pacs.008-basic."
+    notes:
+      en: "The schema says the camt.053 message contains booked entries only. An entry is one posting on the account, and it can hold the details of one or more underlying transactions."
+  Stmt/Ntry/Amt:
+    explanation:
+      en: "The amount of the entry, with its currency in the Ccy attribute."
+    notes:
+      en: "In the sample it equals the interbank amount of pacs.008-basic, 1000.00 EUR. It is also the difference between the two balances."
+    examples:
+      - Ccy="EUR", value 1000.00
+  Stmt/Ntry/CdtDbtInd:
+    explanation:
+      en: "Tells whether this entry added money to the account or took money from it."
+    notes:
+      en: "The sample has CRDT: for the creditor the payment adds money to its account. The same payment would be reported as DBIT on the debtor's account."
+  Stmt/Ntry/Sts:
+    explanation:
+      en: "Where the entry stands with the servicing bank. Mandatory."
+  Stmt/Ntry/Sts/Cd:
+    explanation:
+      en: "Where the entry stands with the servicing bank, as a code from an external list that this site did not read. The schema gives no values, so this site gives the code no meaning. The sample has BOOK."
+    notes:
+      en: "Separately, the message definition in the schema says a camt.053 statement contains booked entries only."
+    examples:
+      - BOOK
+  Stmt/Ntry/BookgDt:
+    explanation:
+      en: "The day the bank posted the entry to the account. It is optional."
+    notes:
+      en: "This message holds booked entries only, so here it is the day the posting happened. A camt.054 notification can also report entries not yet booked, where the date is only expected."
+  Stmt/Ntry/BookgDt/Dt:
+    explanation:
+      en: "The booking date as a date without a time."
+    examples:
+      - "2026-11-23"
+  Stmt/Ntry/ValDt:
+    explanation:
+      en: "The day the money counts as usable for a credit, or stops counting for a debit. It is optional."
+    notes:
+      en: "The sample gives the same day as the booking date. The two dates can differ."
+  Stmt/Ntry/ValDt/Dt:
+    explanation:
+      en: "The value date as a date without a time."
+    examples:
+      - "2026-11-23"
+  Stmt/Ntry/BkTxCd:
+    explanation:
+      en: "The bank transaction code: it classifies what kind of operation caused the entry. It is mandatory in an entry."
+    notes:
+      en: "The code can be structured, proprietary, or both. The sample uses the structured form."
+  Stmt/Ntry/BkTxCd/Domn:
+    explanation:
+      en: "The structured form of the code: a domain, and inside it a family and a sub-family."
+  Stmt/Ntry/BkTxCd/Domn/Cd:
+    explanation:
+      en: "The domain: the business area of the operation. The schema gives no list of values: it comes from an external code set that this site did not read, so no meaning is given here for the sample's value."
+    examples:
+      - PMNT
+  Stmt/Ntry/BkTxCd/Domn/Fmly:
+    explanation:
+      en: "The next level of the structured code, with a family and a sub-family, both mandatory once this block is used."
+  Stmt/Ntry/BkTxCd/Domn/Fmly/Cd:
+    explanation:
+      en: "The family level of the code. Its values come from an external list that this site did not read, so no meaning is given for the sample's value."
+    examples:
+      - RCDT
+  Stmt/Ntry/BkTxCd/Domn/Fmly/SubFmlyCd:
+    explanation:
+      en: "The sub-family within the family, from the same external code set. This site did not read it, so it does not say what the sample's value means."
+    examples:
+      - ESCT
+  Stmt/Ntry/NtryDtls:
+    explanation:
+      en: "The details behind the entry. It is optional and can repeat."
+  Stmt/Ntry/NtryDtls/TxDtls:
+    explanation:
+      en: "The details of the underlying transaction or transactions that the entry stands for. It is optional and can repeat."
+    notes:
+      en: "One entry can add up several transactions, for example a batch. The sample has one entry for one payment."
+  Stmt/Ntry/NtryDtls/TxDtls/Refs:
+    explanation:
+      en: "The references that identify the underlying transaction."
+    notes:
+      en: "The entry repeats references of the payment in pacs.008-basic, so that the account owner can match the credit on its account to the payment."
+  Stmt/Ntry/NtryDtls/TxDtls/Refs/InstrId:
+    explanation:
+      en: "The instruction identification: a reference the instructing party gives the single instruction, for use with the instructed party."
+    examples:
+      - INSTR-0001
+  Stmt/Ntry/NtryDtls/TxDtls/Refs/EndToEndId:
+    explanation:
+      en: "The payer side's own label for the payment, passed along by the banks in between, so it works as a key for matching records. The schema notes it can be used for reconciliation."
+    examples:
+      - E2E-0001
+  Stmt/Ntry/NtryDtls/TxDtls/Refs/UETR:
+    explanation:
+      en: "An identifier in the UUID version 4 format that the payment carries, so the parties can refer to the same payment by one value."
+    notes:
+      en: "The sample copies the UETR of pacs.008-basic, which links the credit to that payment."
+    examples:
+      - 8a562c67-ca16-48ba-b074-65581be6f011
+byType:
+  FinancialInstitutionIdentification23:
+    explanation:
+      en: The block that identifies a bank. It can hold a BIC, a clearing-system member identifier, a legal entity identifier (LEI) or another identifier, and also the bank's name and address. This sample uses only a BIC.
+  BranchAndFinancialInstitutionIdentification8:
+    explanation:
+      en: A bank, and optionally one of its branches. In this message it is the bank that services the account.
+  PartyIdentification272:
+    explanation:
+      en: "The block that identifies a person or an organisation. Every part of it is optional: a name, a postal address, an identification, a country of residence and contact details. In this message it identifies the account owner. This sample gives only a name."
+  ActiveOrHistoricCurrencyAndAmount:
+    explanation:
+      en: An amount with its currency. The number is the element's value and the currency is in the Ccy attribute, as a currency code under ISO 4217.
+codes:
+  CreditDebitCode:
+    CRDT:
+      en: "Credit: money added. On a balance it means the account is in credit; on an entry, money was paid in."
+    DBIT:
+      en: "Debit: money taken away. On a balance it means the account is in debit; on an entry, money was paid out."

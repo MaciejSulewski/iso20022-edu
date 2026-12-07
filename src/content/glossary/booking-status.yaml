@@ -1,0 +1,12 @@
+id: booking-status
+term: Booking status
+plain: >-
+  The status of an entry in the bank's books, as a code from an external list that this site did not read, so it gives no meaning to the codes; the camt.053 sample has the code BOOK. Every entry in a camt.053 statement has one, because the element is mandatory. Separately, the message definition says a camt.053 statement contains booked entries only.
+message: camt.053.001.14
+elements:
+  - Stmt/Ntry/Sts
+related:
+  - end-to-end-identification
+lastReviewed:
+  date: "2026-12-07"
+  by: unreviewed (AI-drafted, pending T-123)

@@ -1,0 +1,15 @@
+id: camt.053-basic
+message: camt.053.001.14
+file: camt.053-basic.xml
+order: 1
+title: Statement with the credit of the basic transfer
+scenario: >-
+  On 2026-11-23 the creditor agent TESTDEFFXXX has received the EUR 1000.00
+  credit transfer of pacs.008-basic and credited Example Creditor GmbH (account
+  DE89370400440532013000). This statement covers that account for the day
+  2026-11-23: two balances (EUR 5000.00 and EUR 6000.00, whose difference is the credit)
+  and the one entry for the credit. The entry copies the
+  instruction id, end-to-end id and UETR of the payment. Like the pacs.002,
+  pacs.004, camt.056 and camt.029 samples, and the camt.054 notification of the
+  same credit, this is one alternative follow-up to pacs.008-basic, not a step
+  in a single story. All parties are fictional.

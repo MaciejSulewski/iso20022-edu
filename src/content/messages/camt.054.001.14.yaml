@@ -1,0 +1,16 @@
+id: camt.054.001.14
+family: camt
+name: BankToCustomerDebitCreditNotification
+purpose: >-
+  The bank that services an account sends it to the account owner, or to a
+  party the owner has authorised, to tell it about one or more debit or
+  credit entries on that account. It can cover items that are
+  still pending as well as booked ones, and it carries no balances; the
+  camt.053 statement is the message that collects a period with its balances.
+sources:
+  - title: ISO 20022 message definitions (camt.054.001.14)
+    url: https://www.iso20022.org/iso-20022-message-definitions
+    retrieved: "2026-12-07"
+lastReviewed:
+  date: "2026-12-07"
+  by: unreviewed (AI-drafted, pending T-123)
