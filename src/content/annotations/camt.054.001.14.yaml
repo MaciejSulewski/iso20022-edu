@@ -3,8 +3,6 @@ byPath:
   GrpHdr:
     explanation:
       en: "What the whole message shares: a reference for the message and the moment it was made. The schema also allows a recipient, pagination and a few more fields; the sample uses none of them."
-    notes:
-      en: "The message can carry notifications for more than one account. The sample carries one."
   GrpHdr/MsgId:
     explanation:
       en: "The reference the sending bank gives to this message as a whole, so that the message can be told apart from the others it sends."
@@ -23,10 +21,10 @@ byPath:
     explanation:
       en: "One notification: the account and the debit or credit entries the bank reports for it. It is mandatory and can repeat."
     notes:
-      en: "This is the block that the camt.053 statement does not have. The message definition says a notification can cover pending as well as booked items and holds no balance information, so unlike a statement there is nothing here to add up. A notification reports movements; it does not collect a period."
+      en: "The block takes the place of Stmt in camt.053. The main difference in the schema is that there is no Bal element: the message definition says a notification holds no balance information and can report pending as well as booked items. A period (FrToDt) and summary totals (TxsSummry) are allowed but optional, and the sample uses neither. The message can carry notifications for more than one account; the sample carries one."
   Ntfctn/Id:
     explanation:
-      en: "The reference that the account servicer gives to this notification, meant to single it out."
+      en: "The bank's own reference for this notification, separate from the message reference."
     examples:
       - NTF-2026-0001
       - NTF-2026-0002
@@ -68,9 +66,9 @@ byPath:
       - Example Creditor GmbH
   Ntfctn/Acct/Svcr:
     explanation:
-      en: "The bank that looks after the account for its owner: it books entries on it, works out its balances and answers questions about it. It is optional here."
+      en: "The bank that holds the account. It is optional here."
     notes:
-      en: "In the sample it is TESTDEFFXXX, the creditor agent of pacs.008-basic, and it is also the sender of the notification."
+      en: "In the sample it is TESTDEFFXXX, the creditor agent of pacs.008-basic, and, per the MsgId definition, the sending bank."
   Ntfctn/Acct/Svcr/FinInstnId:
     explanation:
       en: "The way the servicing bank is identified. The sample gives only its BIC."
@@ -95,22 +93,22 @@ byPath:
     explanation:
       en: "Says whether the entry brought money onto the account or took it off."
     notes:
-      en: "CRDT here, because the creditor receives the money. Reported by the debtor's bank, the same payment would be a debit."
+      en: "CRDT here, because the creditor receives the money. In a notification about the debtor's account, the same payment would appear as a debit."
   Ntfctn/Ntry/Sts:
     explanation:
-      en: "The status of the entry in the bank's books. It is mandatory."
+      en: "Where the entry stands with the servicing bank. It is mandatory."
     notes:
-      en: "A notification may report pending and booked items, so this is the element that tells the two apart. Which status values exist is not in the schema."
+      en: "The message definition says a notification can report pending as well as booked items. The schema lists no status values, so this site does not say which codes mark which."
   Ntfctn/Ntry/Sts/Cd:
     explanation:
-      en: "The status of the entry in the bank's books, as a code from an external list. The schema lists no values and this site did not read the external list, so it gives the sample's code no meaning."
+      en: "The same information as a code. The values come from an external list this site did not read, so the sample's code is not explained."
     examples:
       - BOOK
   Ntfctn/Ntry/BookgDt:
     explanation:
       en: "The day the bank posts, or expects to post, the entry on the account. It is optional."
     notes:
-      en: "The schema says it is the expected date unless the status is booked, and then it is the actual one."
+      en: "For an entry that is not yet booked, this is when the bank expects to post it; once booked, when posting happened."
   Ntfctn/Ntry/BookgDt/Dt:
     explanation:
       en: "The posting date written as a plain date."
@@ -118,9 +116,9 @@ byPath:
       - "2026-11-23"
   Ntfctn/Ntry/ValDt:
     explanation:
-      en: "The date from which the money of a credit can be used by the owner, or from which the money of a debit can no longer be used. It is optional."
+      en: "The day, or moment, from which the money counts as usable for a credit, or stops counting for a debit. It is optional."
     notes:
-      en: "If the entry is pending and a value date is given, the schema reads it as an expected or requested date. The sample gives the same day as the posting date."
+      en: "For a pending entry, a value date given here is only a forecast or a wish, not a fact. The sample gives the same day as the posting date."
   Ntfctn/Ntry/ValDt/Dt:
     explanation:
       en: "The value date written as a plain date."
@@ -141,7 +139,7 @@ byPath:
       - PMNT
   Ntfctn/Ntry/BkTxCd/Domn/Fmly:
     explanation:
-      en: "The level below the domain. Once it is used, it needs both a family code and a sub-family code."
+      en: "The level below the domain. It must be present whenever Domn is, and it holds both a family code and a sub-family code."
   Ntfctn/Ntry/BkTxCd/Domn/Fmly/Cd:
     explanation:
       en: "The family within the domain, from the same kind of external list. No meaning is given for the sample's value because the list was not read."
@@ -167,17 +165,17 @@ byPath:
       en: "Their values are taken from pacs.008-basic. With them the creditor can see which payment a credit belongs to. How far each reference travels is set by its own definition below."
   Ntfctn/Ntry/NtryDtls/TxDtls/Refs/InstrId:
     explanation:
-      en: "A reference that one party gives to an instruction for the other party to see. It is assigned by one side, not agreed between the two."
+      en: "A point-to-point reference between the instructing and the instructed party, assigned by the instructing party."
     examples:
       - INSTR-0001
   Ntfctn/Ntry/NtryDtls/TxDtls/Refs/EndToEndId:
     explanation:
-      en: "A reference set by whoever started the payment, which the schema says is passed on unchanged through the whole chain and can serve for reconciliation."
+      en: "The payer side's own label for the payment, passed along by the banks in between so it works as a key for matching records."
     examples:
       - E2E-0001
   Ntfctn/Ntry/NtryDtls/TxDtls/Refs/UETR:
     explanation:
-      en: "A universally unique identifier that the schema ties to the payment across its whole journey."
+      en: "An identifier in the UUID version 4 format that the payment carries, so every party can refer to the same payment by one value."
     notes:
       en: "The sample repeats the UETR of pacs.008-basic."
     examples:
@@ -198,6 +196,6 @@ byType:
 codes:
   CreditDebitCode:
     CRDT:
-      en: "Credit: money coming in. On an entry it was paid into the account."
+      en: "Credit: the entry adds money to the account (or will, if it is still pending)."
     DBIT:
-      en: "Debit: money going out. On an entry it was paid out of the account."
+      en: "Debit: the entry takes money from the account (or will, if it is still pending)."

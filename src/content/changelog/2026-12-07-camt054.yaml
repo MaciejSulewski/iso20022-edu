@@ -2,7 +2,7 @@ id: 2026-12-07-camt054
 date: "2026-12-07"
 title: An eighth message, camt.054 bank to customer debit credit notification
 summary: >-
-  camt.054.001.14 joins the Messages page. It is the message a bank uses to tell an account owner about single debits or credits, pending or booked, and it holds no balances.
+  camt.054.001.14 joins the Messages page. It is the message a bank uses to tell an account owner about one or more debits or credits, pending or booked, and it holds no balances.
   Its annotated sample reports the credit of the first pacs.008 sample and shows how it differs from the camt.053 statement of the same account.
 messages:
   - camt.054.001.14

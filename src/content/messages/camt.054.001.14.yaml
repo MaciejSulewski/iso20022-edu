@@ -3,8 +3,8 @@ family: camt
 name: BankToCustomerDebitCreditNotification
 purpose: >-
   The bank that services an account sends it to the account owner, or to a
-  party the owner has authorised, to tell it about individual debits or
-  credits on that account as they are reported. It can cover items that are
+  party the owner has authorised, to tell it about one or more debit or
+  credit entries on that account. It can cover items that are
   still pending as well as booked ones, and it carries no balances; the
   camt.053 statement is the message that collects a period with its balances.
 sources:

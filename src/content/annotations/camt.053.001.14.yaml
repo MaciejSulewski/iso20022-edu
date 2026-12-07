@@ -219,7 +219,7 @@ byPath:
       - INSTR-0001
   Stmt/Ntry/NtryDtls/TxDtls/Refs/EndToEndId:
     explanation:
-      en: "The payer side's own label for the payment, which every bank in the chain keeps as it is. Because it never changes, it is a handy key for matching records and for reconciliation."
+      en: "The payer side's own label for the payment, passed along by the banks in between, so it works as a key for matching records. The schema notes it can be used for reconciliation."
     examples:
       - E2E-0001
   Stmt/Ntry/NtryDtls/TxDtls/Refs/UETR:
