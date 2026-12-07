@@ -470,6 +470,16 @@ try {
       f.participants.every((x) => seen.has(x.id)),
       `${id}: every participant is Sender or Receiver somewhere`,
     );
+    // deep link into a one-variant flow: its last step
+    const v = f.variants[0]!.id;
+    const n = steps.length;
+    const dl = await open(1280, `${url}flows/${id}/#${v}/${n}`);
+    await settle(
+      dl,
+      `${id}: #${v}/${n} opens step ${n}`,
+      read,
+      (x) => x.counter === `Step ${n} of ${n}`,
+    );
   }
 } finally {
   await browser.close();
