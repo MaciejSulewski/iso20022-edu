@@ -1,0 +1,13 @@
+id: initiating-party
+term: Initiating party
+plain: >-
+  The party that sends a customer credit transfer initiation message. It can be the debtor, or a party that sends the payments on behalf of the debtor, for example a company that sends them for another company. So it is not always the debtor: the debtor is the party that owes the money and whose account is debited, and the initiating party is the sender of the message.
+message: pain.001.001.13
+elements:
+  - GrpHdr/InitgPty
+related:
+  - debtor
+  - group-header
+lastReviewed:
+  date: "2026-12-06"
+  by: unreviewed (AI-drafted, pending T-121)

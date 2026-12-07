@@ -156,3 +156,14 @@ test("choice nested under a non-choice", () => {
     assert.equal(r?.mandatory, false, p);
   }
 });
+
+test("pain.001 schema: own root type, paths resolve", () => {
+  const s: Schema = JSON.parse(
+    readFileSync(
+      new URL("../data/schema/pain.001.001.13.json", import.meta.url),
+      "utf8",
+    ),
+  );
+  assert.equal(rootTypeName(s), "CustomerCreditTransferInitiationV13");
+  assert.ok(resolvePath(s, "PmtInf/CdtTrfTxInf/PmtId/EndToEndId"));
+});

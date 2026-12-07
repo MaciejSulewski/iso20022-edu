@@ -1,0 +1,12 @@
+id: pain.001-basic
+message: pain.001.001.13
+file: pain.001-basic.xml
+order: 1
+title: Customer instruction for the basic credit transfer
+scenario: >-
+  On 2026-11-21 the debtor, Example Debtor Ltd, instructs its bank TESTGB2LXXX
+  to pay EUR 1000.00 to Example Creditor GmbH at TESTDEFFXXX. The bank then
+  sends the interbank pacs.008-basic. So unlike the pacs.002, pacs.004,
+  camt.056 and camt.029 samples, this one is the prequel to pacs.008-basic, not a follow-up:
+  it goes from customer to bank, not from bank to bank. All parties are
+  fictional.

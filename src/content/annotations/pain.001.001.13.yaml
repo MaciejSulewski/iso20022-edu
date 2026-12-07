@@ -1,0 +1,213 @@
+message: pain.001.001.13
+byPath:
+  GrpHdr:
+    explanation:
+      en: "The group header: the first of the three levels. It holds what is shared by everything in the message, such as the message reference, the creation time, the number of transactions and the party that sends the message."
+    notes:
+      en: "The three levels, from top to bottom: the group header (the whole message), the payment instruction PmtInf (the debit side: who pays, from which account and when) and the credit transfer transaction CdtTrfTxInf (one payment to one creditor, with its amount and references)."
+  GrpHdr/MsgId:
+    explanation:
+      en: The reference that the sender gives to this message, so it can be told apart from other messages. In the sample it is PAIN-2026-0001.
+    notes:
+      en: It identifies this customer message only. The interbank pacs.008 that follows has its own message reference.
+    examples:
+      - PAIN-2026-0001
+      - PAIN-2026-0042
+  GrpHdr/CreDtTm:
+    explanation:
+      en: The moment the message was created, as a date and a time. In the sample it is the morning of 2026-11-21.
+    examples:
+      - "2026-11-21T08:00:00Z"
+      - "2026-11-24T14:30:00Z"
+  GrpHdr/NbOfTxs:
+    explanation:
+      en: How many individual payments the whole message contains. The schema requires it in the group header; the payment instruction can also give its own count, which is optional. The sample has one payment, so it is 1.
+    examples:
+      - "1"
+      - "25"
+  GrpHdr/InitgPty:
+    explanation:
+      en: "The initiating party: the one that sends this message. The schema says it can be the debtor itself or another party sending the payment for the debtor."
+    notes:
+      en: The initiating party is not always the debtor. The sample uses the debtor, Example Debtor Ltd, as the sender, so the two names match here; in another message they could differ, for example when a company sends payments for another company.
+  GrpHdr/InitgPty/Nm:
+    explanation:
+      en: The name of the initiating party. The sample name is fictional.
+    examples:
+      - Example Debtor Ltd
+  PmtInf:
+    explanation:
+      en: "The payment instruction: the second level. It holds what applies to the debit side of the payments it contains, for example the debtor, the debtor's account and bank and the requested execution date. The schema lets it repeat, so one message can carry several instructions."
+    notes:
+      en: The credit transfer transactions sit inside it. The sample has one instruction with one transaction.
+  PmtInf/PmtInfId:
+    explanation:
+      en: The reference that the sender gives to this payment instruction, unique within the message according to the schema. It is not the reference of the payment itself, which is in the transaction block.
+    examples:
+      - PMT-0001
+      - PMT-0042
+  PmtInf/PmtMtd:
+    explanation:
+      en: How the money is to be moved. The schema lists three codes, explained below. The sample uses TRF.
+    examples:
+      - TRF
+  PmtInf/ReqdExctnDt:
+    explanation:
+      en: The day on which the sender asks for the payment to be processed. The schema calls it a requested date, and a usage note ties it to the day the debtor's account is debited. It is either a date or a date with a time.
+    notes:
+      en: In the sample it is 2026-11-21, the day of the instruction. The interbank settlement date in the pacs.008-basic sample is later, 2026-11-23.
+  PmtInf/ReqdExctnDt/Dt:
+    explanation:
+      en: The requested execution date as a plain date, the first of the two choices. The other choice is a date with a time.
+    examples:
+      - "2026-11-21"
+      - "2026-11-24"
+  PmtInf/Dbtr:
+    explanation:
+      en: "The debtor: the party whose account is to be debited and that owes the money to the creditor."
+    notes:
+      en: Compare with the initiating party in the group header, which only says who sends the message.
+  PmtInf/Dbtr/Nm:
+    explanation:
+      en: The name of the debtor. The sample name is fictional.
+    examples:
+      - Example Debtor Ltd
+  PmtInf/DbtrAcct:
+    explanation:
+      en: "The debtor's account: the account that the bank debits for this payment."
+  PmtInf/DbtrAcct/Id:
+    explanation:
+      en: The identification of the account. It is a choice between an IBAN and another identifier that the account servicer assigned. The sample uses an IBAN.
+  PmtInf/DbtrAcct/Id/IBAN:
+    explanation:
+      en: The IBAN (international bank account number) of the debtor's account. The sample IBAN is a test number, not a real account.
+    examples:
+      - GB82WEST12345698765432
+  PmtInf/DbtrAgt:
+    explanation:
+      en: "The debtor agent: the bank that services the debtor's account. It is the bank the debtor asks to make the payment."
+    notes:
+      en: In the sample it is TESTGB2LXXX. The message goes from the customer to this bank; the schema's scope also allows a forwarding agent in between, which this sample does not use.
+  PmtInf/DbtrAgt/FinInstnId:
+    explanation:
+      en: The identification of the debtor's bank by its financial institution identification.
+  PmtInf/DbtrAgt/FinInstnId/BICFI:
+    explanation:
+      en: The BIC (ISO 9362) of the debtor's bank. The sample's BIC is fictional.
+    examples:
+      - TESTGB2LXXX
+  PmtInf/ChrgBr:
+    explanation:
+      en: Who pays the fees for processing the payment. It is given here once for the whole payment instruction. It is optional, and the schema also allows it on each transaction. The codes are explained below.
+    notes:
+      en: The sample uses SHAR, the same value as in the pacs.008-basic sample.
+    examples:
+      - SHAR
+  PmtInf/CdtTrfTxInf:
+    explanation:
+      en: "The credit transfer transaction information: the third level. It describes one payment, with its references, amount, the creditor and the creditor's bank. The schema lets it repeat, and at least one is needed in each payment instruction."
+  PmtInf/CdtTrfTxInf/PmtId:
+    explanation:
+      en: "The payment identification: the references the sender gives to this payment."
+    notes:
+      en: "The sample uses the same InstrId, EndToEndId and UETR as the pacs.008-basic sample. That is the choice of the story: the customer's references reappear in the interbank message."
+  PmtInf/CdtTrfTxInf/PmtId/InstrId:
+    explanation:
+      en: A reference for this instruction, set by the sending party. The schema describes it as a reference between the two parties that deal directly with each other, and says it can appear in several messages about the instruction.
+    examples:
+      - INSTR-0001
+      - INSTR-0042
+    notes:
+      en: The sample reuses INSTR-0001 in the pacs.008-basic sample. That is a choice of the story, not something the schema asks for.
+  PmtInf/CdtTrfTxInf/PmtId/EndToEndId:
+    explanation:
+      en: A reference for the whole payment, set by the initiating party. The schema says it is passed on unchanged through the entire chain and can help with reconciliation.
+    notes:
+      en: The sample's value E2E-0001 is the same one the pacs.008-basic sample carries; here that follows the schema's definition of the element.
+    examples:
+      - E2E-0001
+      - E2E-INV-0457
+  PmtInf/CdtTrfTxInf/PmtId/UETR:
+    explanation:
+      en: A universally unique identifier (UUID version 4) given to the payment as an end-to-end reference. It is optional here.
+    examples:
+      - 8a562c67-ca16-48ba-b074-65581be6f011
+      - 3f1d7c52-9b8e-4a6d-8c4f-2e7a15d0b9c3
+    notes:
+      en: "The sample reuses the UETR of the pacs.008-basic sample. That is a choice of the story: this element's definition says only that it is a unique end-to-end reference."
+  PmtInf/CdtTrfTxInf/Amt:
+    explanation:
+      en: The amount to move from the debtor to the creditor, in the currency the initiating party chose, before any charges are taken off. It is a choice between an instructed amount and an equivalent amount.
+  PmtInf/CdtTrfTxInf/Amt/InstdAmt:
+    explanation:
+      en: The amount exactly as the customer ordered it, with its currency in the Ccy attribute. A usage note in the schema says it has to be carried through the chain unchanged.
+    notes:
+      en: In the sample it is EUR 1000.00.
+    examples:
+      - Ccy="EUR", value 1000.00
+      - Ccy="USD", value 2450.50
+  PmtInf/CdtTrfTxInf/CdtrAgt:
+    explanation:
+      en: "The creditor agent: the bank that services the creditor's account. It is optional."
+    notes:
+      en: In the sample it is TESTDEFFXXX, the same bank as in the pacs.008-basic sample.
+  PmtInf/CdtTrfTxInf/CdtrAgt/FinInstnId:
+    explanation:
+      en: The identification of the creditor's bank by its financial institution identification.
+  PmtInf/CdtTrfTxInf/CdtrAgt/FinInstnId/BICFI:
+    explanation:
+      en: The BIC (ISO 9362) of the creditor's bank. The sample's BIC is fictional.
+    examples:
+      - TESTDEFFXXX
+  PmtInf/CdtTrfTxInf/Cdtr:
+    explanation:
+      en: "The creditor: the party the money is paid to. The schema makes this block optional."
+  PmtInf/CdtTrfTxInf/Cdtr/Nm:
+    explanation:
+      en: The name of the creditor. The sample name is fictional.
+    examples:
+      - Example Creditor GmbH
+  PmtInf/CdtTrfTxInf/CdtrAcct:
+    explanation:
+      en: "The creditor's account: the account to be credited. It is optional."
+  PmtInf/CdtTrfTxInf/CdtrAcct/Id:
+    explanation:
+      en: The identification of the account. It is a choice between an IBAN and another identifier that the account servicer assigned. The sample uses an IBAN.
+  PmtInf/CdtTrfTxInf/CdtrAcct/Id/IBAN:
+    explanation:
+      en: The IBAN of the creditor's account. The sample IBAN is a test number, not a real account.
+    examples:
+      - DE89370400440532013000
+byType:
+  FinancialInstitutionIdentification23:
+    explanation:
+      en: The block that identifies a bank. It can hold a BIC, a clearing-system member identifier, a legal entity identifier (LEI) or another identifier, and also the bank's name and address. This sample uses only a BIC.
+  BranchAndFinancialInstitutionIdentification8:
+    explanation:
+      en: A bank, and optionally one of its branches. Used here for the debtor's bank and the creditor's bank; the schema also uses it for a forwarding agent, intermediary agents and the bank of a charges account.
+  PartyIdentification272:
+    explanation:
+      en: "The block that identifies a person or an organisation. Every part of it is optional: a name, a postal address, an identification, a country of residence and contact details. The schema uses it for several parties, for example the initiating party, the debtor and the creditor. This sample gives only a name."
+  CashAccount40:
+    explanation:
+      en: "The block that identifies an account. Every part of it is optional: the identification, the type, the currency, a name and a proxy. This sample gives only an IBAN."
+  ActiveOrHistoricCurrencyAndAmount:
+    explanation:
+      en: An amount with its currency. The number is the element's value and the currency is in the Ccy attribute, as a currency code under ISO 4217.
+codes:
+  PaymentMethod3Code:
+    CHK:
+      en: The payment is made by cheque.
+    TRF:
+      en: The payment is a credit transfer in the account servicer's books. The sample uses this code.
+    TRA:
+      en: The payment is a transfer in the account servicer's books, and an advice should be sent back to the account owner.
+  ChargeBearerType1Code:
+    DEBT:
+      en: The debtor pays all the fees for this payment.
+    CRED:
+      en: The creditor pays all the fees for this payment.
+    SHAR:
+      en: The two sides split the fees. The debtor pays the fees on the sending side and the creditor pays the fees on the receiving side.
+    SLEV:
+      en: The fees follow the rules of the service level or scheme the payment uses.
