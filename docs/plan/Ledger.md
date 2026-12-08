@@ -32,6 +32,7 @@ Order: T-112 first, then one message per task with the `add-message` skill (each
 - [ ] T-121 Review the pain.001 content for accuracy #me #stage/2
 - [ ] T-123 Review the camt.053 and camt.054 content for accuracy #me #stage/2
 - [ ] T-125 Review the multi-message flows for accuracy #me #stage/2
+- [ ] T-131 Review the Polish strings of the flows index (`flows.title`, `flows.lead`, `footer.flows`) #me #stage/2
 - [ ] T-130 A `/flows/` index page (and `/pl/flows/`) listing every flow with its title and summary, linked from the footer or the header. Done when: each of the five flow pages is reachable by clicking from the home page, `check:a11y` and `check:ui` cover the page #agent #stage/2
 
 ## Done
