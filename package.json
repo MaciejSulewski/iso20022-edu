@@ -30,7 +30,7 @@
     "@astrojs/sitemap": "^3.7.6",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.13",
-    "preact": "^11.2.0",
+    "preact": "^11.3.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3"
   },
