@@ -30,7 +30,7 @@ Order: T-112 first, then one message per task with the `add-message` skill (each
 ### Stage 3: course for beginners
 Order: one PR per task, top to bottom ([[2026-12-26-course-design]]). T-133 merges right after T-132.
 - [ ] T-140 Polish lessons and quizzes for the whole course #agent #stage/3
-- [ ] T-150 Run the independent gates of `npm run verify` side by side (one build, then the `check:ui` scripts a few at a time, then `check:a11y`), same coverage. Done when: `verify` still runs every gate, prints each exit code, fails when one fails, and is clearly faster #agent #phase/9
+- [ ] T-150 Run the independent gates of `npm run verify` side by side (one build, then the `check:ui` scripts a few at a time, then `check:a11y`), same coverage. Done when: `verify` still runs every gate, prints each exit code, fails when one fails, and is clearly faster; `check:a11y` can scan named pages only, for use while building #agent #phase/9
 - [ ] T-141 Review modules 0 and 1 and the new Polish UI strings (after T-133) #me #stage/3
 - [ ] T-142 Review the pacs.009 content and the cover samples (after T-135) #me #stage/3
 - [ ] T-143 Review module 3, settlement (after T-136); the one that matters most #me #stage/3
