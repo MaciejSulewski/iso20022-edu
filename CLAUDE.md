@@ -39,7 +39,7 @@ Rules for Claude Code in this repository. Project description, design and status
 
 - Every new check is shown failing once against a deliberate break, then restored.
 - Browser checks wait with `settled()` from `scripts/ui-wait.ts` before reading position, focus, scroll or text after an action. Expected values come from the source data (YAML, schema JSON), never from the page under test. Timeouts fail loudly.
-- `UI_DELAY_MS` and `UI_CPU_RATE` slow the browser checks on purpose; a WSL Ubuntu clone at `~/repo` reproduces Linux CI.
+- `UI_DELAY_MS` and `UI_CPU_RATE` slow the browser checks on purpose; a WSL Ubuntu clone at `~/repo` reproduces Linux CI (first `export PATH=$HOME/node/bin:/usr/bin:/bin`, or `npm` is the Windows one). Linux fonts are wider: a layout that just fits on Windows can fail there.
 
 ## Git and Windows
 
