@@ -50,7 +50,7 @@ const [skipBefore, skipAfter] = t("home.skip", locale).split("{title}");
         aria-labelledby={`title-${m.id}`}
       >
         <h2 id={`title-${m.id}`} class="text-2xl font-semibold">
-          {`${m.number + 1}. ${text(m.id, "title")}`}
+          {`${m.number}. ${text(m.id, "title")}`}
         </h2>
         <p class="mt-2 text-muted">{text(m.id, "question")}</p>
         <ol class="mt-4 list-decimal space-y-2 pl-6">

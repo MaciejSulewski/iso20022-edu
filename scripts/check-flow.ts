@@ -345,7 +345,7 @@ try {
   const lesson = await open(1280, `${url}lessons/follow-the-flow/`);
   await settle(
     lesson,
-    "lesson 4 links the flow page and no longer says Coming soon",
+    "lesson follow-the-flow links the flow page and no longer says Coming soon",
     () => ({
       links: [...document.querySelectorAll(".lesson a")].map(
         (a) => (a as HTMLAnchorElement).pathname,

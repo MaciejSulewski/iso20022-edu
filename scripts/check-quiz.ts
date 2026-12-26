@@ -318,6 +318,20 @@ try {
       (hrefs) => hrefs.includes(want),
       MODULE,
     );
+    const q = await open(1280, PAGE);
+    await settle(
+      q,
+      `(g) quiz page: links #module-${MODULE} on the home page`,
+      (hash) =>
+        [...document.querySelectorAll("article a")]
+          .map(
+            (a) =>
+              (a as HTMLAnchorElement).pathname + (a as HTMLAnchorElement).hash,
+          )
+          .filter((h) => h.endsWith(hash)),
+      (hrefs) => hrefs.length === 1 && hrefs[0] === `${BASE}#module-${MODULE}`,
+      `#module-${MODULE}`,
+    );
   }
 } finally {
   await browser.close();

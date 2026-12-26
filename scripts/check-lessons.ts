@@ -66,7 +66,7 @@ try {
   const home = await page(1280, url);
   const want = course.map((m) => ({
     id: `module-${m.id}`,
-    title: `${m.number + 1}. ${ui[`course.${m.id}.title`]}`,
+    title: `${m.number}. ${ui[`course.${m.id}.title`]}`,
     links: [
       ...m.lessons.map((l) => lessonPath(l.slug)),
       ...(m.quiz ? [`${BASE}quiz/${m.quiz}/`] : []),
@@ -185,6 +185,14 @@ try {
     const link = w.locator(
       at.kind === "lesson" ? "a[data-done]" : "a[rel=next]",
     );
+    const done = at.kind === "lesson" ? at.slug : undefined;
+    if (done)
+      await settle(
+        w,
+        `step ${i + 1}: the forward link's data-done is ${done}`,
+        () => document.querySelector<HTMLElement>("a[data-done]")?.dataset.done,
+        (d) => d === done,
+      );
     await link.click();
     await w.waitForURL(new URL(pathOf(next), url).href).catch(() => {});
     await settle(

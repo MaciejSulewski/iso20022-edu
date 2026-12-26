@@ -14,7 +14,7 @@ questions:
       - "It is the message a bank sends to the next bank to carry a customer's credit transfer onward."
       - "It is a message used only inside one bank, never between banks."
     answer: 1
-    explanation: "Pacs.008 is a message banks send to each other, so a payment can be passed along. The customer's own instruction is a different message family, pain."
+    explanation: "Banks send pacs.008 to each other, so a payment can be passed along. The customer's own instruction is a different message family, pain."
     lesson: what-is-pacs008
   - id: agents
     prompt: "In a payment from Ana to Ben, which bank is the debtor agent and which is the creditor agent?"
