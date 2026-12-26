@@ -5,6 +5,9 @@ summary: Follow a payment from a debtor in the UK to a creditor in Germany throu
 lesson: follow-the-flow
 sample: pacs.008-intermediary
 sources:
+  - title: ISO 20022 eRepository, edition 2026-09-04 (message definitions of pacs.008.001.14 and pacs.009)
+    url: https://www.iso20022.org/iso-20022-message-definitions
+    retrieved: "2026-12-26"
   - title: ISO 20022 Handbook (Bank of England)
     url: https://www.bankofengland.co.uk/payments/rtgs-renewal-programme/iso-20022-handbook
     retrieved: "2026-11-22"
@@ -15,8 +18,8 @@ sources:
     url: https://docs.oracle.com/en/industries/financial-services/banking-payments/14.7.0.0.0/crbug/cover-matching.html
     retrieved: "2026-11-22"
 lastReviewed:
-  date: "2026-11-22"
-  by: unreviewed (AI-drafted, pending T-093)
+  date: "2026-12-26"
+  by: Claude (AI review, delegated by the owner, T-093)
 participants:
   - id: debtor
     role: Debtor
@@ -42,9 +45,9 @@ variants:
         to: debtorAgent
         title: The customer asks their bank to pay
         text: >-
-          The debtor tells their bank to pay the creditor. This instruction is
-          outside this site, so we do not show it. The next step is where the
-          pacs.008 starts.
+          The debtor tells their bank to pay the creditor. The customer's
+          message for that is pain.001; this site shows one in a separate flow.
+          The next step is where the pacs.008 starts.
       - from: debtorAgent
         to: intermediary
         title: The debtor agent sends the first pacs.008
@@ -83,14 +86,14 @@ variants:
   - id: cover
     title: Cover
     intro: The customer payment message goes toward the creditor agent, and a second message moves the funds through the banks in between.
-    notice: This outline rests on public sources weaker than the schema. See lesson 4 for what we read and what we did not.
+    notice: This outline follows the ISO definition of pacs.008. The matching in the last step rests on a bank software manual. This site has no cover sample.
     steps:
       - from: debtor
         to: debtorAgent
         title: The customer asks their bank to pay
         text: >-
-          The debtor tells their bank to pay the creditor. This instruction is
-          outside this site, so we do not show it.
+          The debtor tells their bank to pay the creditor. The customer's
+          message for that is pain.001; this site shows one in a separate flow.
       - from: debtorAgent
         to: creditorAgent
         title: The customer payment message goes toward the creditor agent
@@ -108,9 +111,9 @@ variants:
         title: A second message tells the banks in between to move the funds
         text: >-
           The debtor agent also sends a cover payment, which tells the banks in
-          between to move the funds. For CHAPS, the Bank of England's handbook
-          lists the cover message against a pacs.009 usage. We did not read a source that sets it out in ISO 20022
-          terms.
+          between to move the funds. The ISO definition of pacs.008 names the
+          message for this: a financial institution credit transfer (pacs.009),
+          sent to a reimbursement agent. Here the intermediary plays that role.
         message: cover payment
       - from: intermediary
         to: creditorAgent
@@ -122,5 +125,5 @@ variants:
         to: creditor
         title: The creditor agent matches the two messages and credits
         text: >-
-          The creditor agent matches the two messages by amount, currency and
-          date. Then it credits the creditor.
+          The creditor agent matches the two messages, for example by reference,
+          amount, currency and date. Then it credits the creditor.

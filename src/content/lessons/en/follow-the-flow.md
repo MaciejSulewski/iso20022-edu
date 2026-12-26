@@ -11,6 +11,9 @@ relatedElements:
   - GrpHdr/SttlmInf/SttlmMtd
   - CdtTrfTxInf/IntrmyAgt1
 sources:
+  - title: ISO 20022 eRepository, edition 2026-09-04 (message definitions of pacs.008.001.14 and pacs.009)
+    url: https://www.iso20022.org/iso-20022-message-definitions
+    retrieved: "2026-12-26"
   - title: ISO 20022 Handbook (Bank of England)
     url: https://www.bankofengland.co.uk/payments/rtgs-renewal-programme/iso-20022-handbook
     retrieved: "2026-11-22"
@@ -21,8 +24,8 @@ sources:
     url: https://docs.oracle.com/en/industries/financial-services/banking-payments/14.7.0.0.0/crbug/cover-matching.html
     retrieved: "2026-11-22"
 lastReviewed:
-  date: "2026-11-22"
-  by: unreviewed (AI-drafted, pending T-093)
+  date: "2026-12-26"
+  by: Claude (AI review, delegated by the owner, T-093)
 ---
 
 ## The cast
@@ -54,9 +57,11 @@ The group header can also name reimbursement agents (`InstgRmbrsmntAgt` and othe
 
 ## Serial and cover
 
-Public sources describe two ways to send money across correspondent banks. Both descriptions below come from sources weaker than the schema, so treat them as an outline.
+The ISO definition of pacs.008 names two ways to use the message when a payment needs more than two banks, or when the two banks do not settle over an account they hold with each other.
 
-In the **serial** method the customer payment is handed from bank to bank in turn. In the **cover** method the customer payment message goes toward the creditor agent, while a second message tells the banks in between to move the funds. An encyclopedia article on the older Swift form of this describes it that way. A bank software manual shows the receiving bank matching the two messages by amount, currency and date, and for CHAPS, the Bank of England's handbook lists the cover message against a `pacs.009` usage. We did not read a source that sets out the cover method in ISO 20022 terms, so this lesson goes no further.
+In the **serial** method the pacs.008 goes from each bank to the next one in the chain, and the money follows the same route.
+
+In the **cover** method the pacs.008 carries only the payment details, and its settlement method is `COVE`. The sending bank moves the money separately: it sends a second message, a financial institution credit transfer (`pacs.009`), to a **reimbursement agent**, a bank that passes the funds on to the receiving side. The older Swift form of that second message is the MT 202 COV, and for CHAPS the Bank of England's handbook lists it against a `pacs.009` usage. A bank software manual shows the receiving bank matching the two messages by reference, amount, currency and date.
 
 ## See it step by step
 

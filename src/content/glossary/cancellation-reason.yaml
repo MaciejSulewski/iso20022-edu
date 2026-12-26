@@ -1,7 +1,7 @@
 id: cancellation-reason
 term: Cancellation reason
 plain: >-
-  Why a bank asks another bank to cancel a payment it sent. It can be given for each payment in a cancellation request, either as a short code from an external code list kept outside the schema or as a text the banks have agreed between themselves, and it can come with free text and can name the party that issues the request. The request finds the payment by repeating its original references, such as the end-to-end reference and the UETR. It is only a request: the bank that receives it decides and answers in a separate message.
+  Why a bank asks another bank to cancel a payment it sent. It can be given for each payment in a cancellation request, either as a short code from an external code list kept outside the schema, for example DUPL for a duplicate payment, or as a text the banks have agreed between themselves, and it can come with free text and can name the party that issues the request. The request finds the payment by repeating its original references, such as the end-to-end reference and the UETR. It is only a request: the bank that receives it decides and answers in a separate message.
 message: camt.056.001.12
 elements:
   - Undrlyg/TxInf/CxlRsnInf
@@ -10,5 +10,5 @@ related:
   - end-to-end-identification
   - uetr
 lastReviewed:
-  date: "2026-12-06"
-  by: unreviewed (AI-drafted, pending T-119)
+  date: "2026-12-26"
+  by: Claude (AI review, delegated by the owner, T-119)

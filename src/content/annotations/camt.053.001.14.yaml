@@ -87,7 +87,7 @@ byPath:
       - TESTDEFFXXX
   Stmt/Bal:
     explanation:
-      en: "A balance of the account at a point in time. The statement must give at least one and can give several. The sample gives two, one of 5000.00 and one of 6000.00."
+      en: "A balance of the account at a point in time. The statement must give at least one and can give several. The sample gives two, an opening balance of 5000.00 and a closing balance of 6000.00."
     notes:
       en: "The balances are what make the statement useful for reconciliation. Here the two balances differ by 1000.00, which is the amount of the one credit entry, so the balances and the entry agree."
   Stmt/Bal/Tp:
@@ -98,9 +98,9 @@ byPath:
       en: "The balance type, either as a code from an external list or in a form the parties agree themselves."
   Stmt/Bal/Tp/CdOrPrtry/Cd:
     explanation:
-      en: "The balance type as a code. The schema gives no list of values: the code comes from an external code set that this site did not read, so it does not explain the codes from memory. The sample uses a different code in each of its two balances."
+      en: "The balance type as a code from an external list kept outside the schema. The sample uses a different code in each of its two balances."
     notes:
-      en: "The first balance of the sample has OPBD and the second CLBD. This site gives them no role; look up what a code means in the external list on iso20022.org before relying on it."
+      en: "OPBD (OpeningBooked) is the booked balance at the start of the period, and it equals the closing booked balance of the previous report. CLBD (ClosingBooked) is the balance at the end: the opening balance plus everything booked in the period."
     examples:
       - OPBD
       - CLBD
@@ -125,7 +125,6 @@ byPath:
       en: "The balance date as a date without a time. The sample dates both balances 2026-11-23, the day of the statement."
     examples:
       - "2026-11-23"
-      - "2026-11-24"
   Stmt/Ntry:
     explanation:
       en: "One entry on the account. It is optional and can repeat: a statement with no movement in the period can have none. The sample has one, the credit of the payment in pacs.008-basic."
@@ -148,9 +147,9 @@ byPath:
       en: "Where the entry stands with the servicing bank. Mandatory."
   Stmt/Ntry/Sts/Cd:
     explanation:
-      en: "Where the entry stands with the servicing bank, as a code from an external list that this site did not read. The schema gives no values, so this site gives the code no meaning. The sample has BOOK."
+      en: "Where the entry stands with the servicing bank, as a code from an external list kept outside the schema. The sample has BOOK: the bank has booked the entry on the account."
     notes:
-      en: "Separately, the message definition in the schema says a camt.053 statement contains booked entries only."
+      en: "The message definition says a camt.053 statement contains booked entries only. The external list adds that booked does not always mean final: that also depends on the payment system and on what the bank and its customer have agreed."
     examples:
       - BOOK
   Stmt/Ntry/BookgDt:
@@ -183,7 +182,7 @@ byPath:
       en: "The structured form of the code: a domain, and inside it a family and a sub-family."
   Stmt/Ntry/BkTxCd/Domn/Cd:
     explanation:
-      en: "The domain: the business area of the operation. The schema gives no list of values: it comes from an external code set that this site did not read, so no meaning is given here for the sample's value."
+      en: "The domain: the business area of the operation, as a code from an external list. The sample has PMNT, payments."
     examples:
       - PMNT
   Stmt/Ntry/BkTxCd/Domn/Fmly:
@@ -191,13 +190,14 @@ byPath:
       en: "The next level of the structured code, with a family and a sub-family, both mandatory once this block is used."
   Stmt/Ntry/BkTxCd/Domn/Fmly/Cd:
     explanation:
-      en: "The family level of the code. Its values come from an external list that this site did not read, so no meaning is given for the sample's value."
+      en: "The family level of the code, from an external list. The sample has RCDT, received credit transfers."
     examples:
       - RCDT
   Stmt/Ntry/BkTxCd/Domn/Fmly/SubFmlyCd:
     explanation:
-      en: "The sub-family within the family, from the same external code set. This site did not read it, so it does not say what the sample's value means."
+      en: "The sub-family within the family, from an external list. The sample has XBCT, a cross-border credit transfer, here from a UK bank to a German one. It is not a SEPA payment: its charges are SHAR, and SEPA allows only SLEV. A SEPA credit transfer would have ESCT."
     examples:
+      - XBCT
       - ESCT
   Stmt/Ntry/NtryDtls:
     explanation:

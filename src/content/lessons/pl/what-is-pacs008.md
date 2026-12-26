@@ -24,8 +24,8 @@ sources:
     url: https://www.bankofengland.co.uk/payments/rtgs-renewal-programme/iso-20022-handbook
     retrieved: "2026-11-22"
 lastReviewed:
-  date: "2026-11-22"
-  by: unreviewed (AI-drafted, pending T-128)
+  date: "2026-12-26"
+  by: Claude (AI review, delegated by the owner, T-128)
 ---
 
 ## W skrócie
@@ -71,4 +71,4 @@ MT 103 to komunikat Swift MT dla płatności klienta. Citi nazywa pacs.008 odpow
 
 - Który bank jest bankiem zleceniodawcy, gdy wysyłasz przelew znajomemu, który ma rachunek w innym banku?
 - Który komunikat wysyła klient, a który bank?
-- Dlaczego pacs.008 może przejść przez więcej niż dwa banki?
+- Dlaczego jedna płatność może przejść przez więcej niż dwa banki?

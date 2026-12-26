@@ -4,8 +4,8 @@ title: "pacs.008 quiz"
 summary: "Eight multiple-choice questions on lessons 1 to 5, scored when you press one button, with the reason behind every answer."
 lesson: check-yourself
 lastReviewed:
-  date: "2026-11-23"
-  by: "unreviewed (AI-drafted, pending T-093)"
+  date: "2026-12-26"
+  by: Claude (AI review, delegated by the owner, T-093)
 questions:
   - id: purpose
     prompt: "What is pacs.008 for?"

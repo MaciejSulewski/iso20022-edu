@@ -28,7 +28,7 @@ npm run import-xsd -- schemas/<id>.xsd src/data/schema src/data/erepository/<id>
 
 ## 2. Content
 
-- **Message metadata:** `src/content/messages/<id>.yaml`. Copy the pacs.008 file's shape: name, purpose, `mtEquivalent`, sources, and `lastReviewed` set to unreviewed.
+- **Message metadata:** `src/content/messages/<id>.yaml`. Copy the pacs.008 file's shape: name, purpose, `mtEquivalent`, sources, and `lastReviewed` set to unreviewed. The draft notices (`lesson.draft`, `flow.draft`, `glossary.draft` and others in `src/i18n/`) say an AI reviewer checked the text, on every page: do not merge new text before the `content-reviewer` has checked it, and never word a notice or `lastReviewed` as a human review unless a person did one.
 - **Synthetic sample:** `src/content/samples/<sample>.xml` plus its YAML (fictional BICs, test IBANs), valid under `xmllint --schema schemas/<id>.xsd`. `npm run check:xml` picks `schemas/<id>.xsd` from the sample YAML's `message`; no map entry is needed.
 - **Overlay:** `src/content/annotations/<id>.yaml`. Cover every element of the sample: `byPath` first, then `byType` for shared types, then `codes`. Use your own wording; the official definition is shown by the site, never typed.
 - **Glossary terms:** new terms for elements only this message has, in `src/content/glossary/`. `scripts/check-glossary.ts` and the UI strings `glossary.official.note` and `glossary.draft` still assume pacs.008.001.14; generalise them in the first task that adds a term for another message.

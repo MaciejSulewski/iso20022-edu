@@ -24,19 +24,19 @@ byPath:
       - "1"
   GrpHdr/SttlmInf:
     explanation:
-      en: The block that says how the two banks settle the returned money between themselves, that is, how the funds actually move back, as opposed to the message that asks for it.
+      en: The block that says how the two banks settle the returned money between themselves, that is, how the funds actually move back.
   GrpHdr/SttlmInf/SttlmMtd:
     explanation:
       en: "The way the two banks settle the return. The codes are the same as in a credit transfer: the instructed bank settles, the instructing bank settles, a separate cover payment moves the funds, or a clearing system does."
     notes:
-      en: "The sample uses INDA, so the bank that receives this return (the instructed agent, here TESTGB2LXXX) does the settling. A schema rule forbids COVE when the payments being returned are direct debits; this sample returns a credit transfer."
+      en: "The sample uses INGA, so the bank that sends this return (the instructing agent, here TESTDEFFXXX) does the settling. The pacs.008-basic sample uses INDA, which names the same bank: TESTDEFFXXX received that message and sends this one. The bank that settles over its books stays the same, so the code turns round. A schema rule forbids COVE when the payments being returned are direct debits; this sample returns a credit transfer."
     examples:
-      - INDA
+      - INGA
   TxInf:
     explanation:
       en: "One block per returned payment. It points back to the original payment by copies of its references, says how much money goes back and can give the reason. The message can repeat this block for many payments."
     notes:
-      en: The block is left out only when the whole original message is returned at once (GrpRtr is true); the schema's rules then forbid it. When the flag is false, at least one block must be present.
+      en: The group return flag (GrpRtr) decides whether it appears. When the flag is true, the whole original message is returned at once and the schema's rules forbid this block. When it is false, at least one block must be present.
   TxInf/RtrId:
     explanation:
       en: "A new reference the bank sending the return gives to this one returned payment, for use between it and the bank that receives the return. It is not a copy of any reference of the original payment. It is optional."
@@ -135,7 +135,7 @@ byPath:
     explanation:
       en: The return reason as a code from an external list that is kept outside this message's schema. The schema only requires one to four characters, so which codes are valid depends on that list.
     notes:
-      en: "The sample uses AC04. AC04 comes from the ISO external return reason code list; the SEPA credit transfer guidelines (EPC) map their 'Account closed' reason to it."
+      en: "The sample uses AC04. In the ISO external return reason list, AC04 (ClosedAccountNumber) means that the account has been closed. The SEPA credit transfer guidelines (EPC) use it the same way."
     examples:
       - AC04
 byType:

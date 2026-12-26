@@ -115,7 +115,7 @@ const read = () => {
       .map((b, k) => (b.getAttribute("aria-current") === "step" ? k : -1))
       .filter((k) => k >= 0),
     notice: [...document.querySelectorAll("p")]
-      .filter((x) => x.textContent?.startsWith("This outline rests on"))
+      .filter((x) => x.textContent?.startsWith("This outline follows"))
       .map((x) => x.checkVisibility()),
   };
 };

@@ -11,8 +11,8 @@ sources:
     url: https://www.iso20022.org/iso-20022-message-definitions
     retrieved: "2026-11-29"
 lastReviewed:
-  date: "2026-12-07"
-  by: unreviewed (AI-drafted, pending T-125)
+  date: "2026-12-26"
+  by: Claude (AI review, delegated by the owner, T-125)
 participants:
   - id: debtorAgent
     role: Debtor agent
@@ -50,8 +50,9 @@ variants:
           The creditor agent answers the debtor agent with a status report. The
           report names the pacs.008 it answers by its MsgId and the one payment
           by copies of its references. In this sample the status for the
-          original message as a whole and for the payment is ACCP. The schema's
-          rules count it as accepted; it does not say the payment has settled.
+          original message as a whole and for the payment is ACCP. It means the
+          technical checks and the check of the customer profile were
+          successful; it does not say the payment has settled.
           The schema's rules also name RJCT (Rejected) as a status this message
           can give, for the whole original message or for one payment; this
           site has no sample of a rejection.

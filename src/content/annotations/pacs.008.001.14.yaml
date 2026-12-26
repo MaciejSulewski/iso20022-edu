@@ -2,7 +2,7 @@ message: pacs.008.001.14
 byPath:
   GrpHdr:
     explanation:
-      en: "The header block at the top of the message. It holds information that applies to the whole message rather than to one payment: who sent it, when, how many payments it carries and how the banks will settle them. It can also name the sending and receiving banks; this sample does not."
+      en: "The header block at the top of the message. It holds information that applies to the whole message rather than to one payment: its reference, when it was made, how many payments it carries and how the banks will settle them. It can also name the sending and receiving banks; this sample does not."
   GrpHdr/MsgId:
     explanation:
       en: "The reference the sending bank gives to this message, so that the receiving bank can quote it when asking about or answering this message. It is a reference between two neighbouring parties: each bank that passes the payment on gives its own message a new reference. It identifies the message, not the payment inside it."
@@ -19,7 +19,7 @@ byPath:
       - "2026-11-23T10:15:00Z"
   GrpHdr/NbOfTxs:
     explanation:
-      en: How many individual payments the message contains. The receiving bank can compare it with the payment blocks it actually received. This sample carries one.
+      en: How many individual payments the message contains. It must equal the number of payment blocks, so the receiving bank can check that none is missing. This sample carries one.
     examples:
       - "1"
   GrpHdr/SttlmInf:
@@ -29,7 +29,7 @@ byPath:
     explanation:
       en: "The way the two banks settle the payments in this message. Each code names who settles or through what: the instructed bank, the instructing bank, a cover payment (a separate bank-to-bank payment that moves the funds alongside this message) or a clearing system."
     notes:
-      en: With INDA, the bank that receives the instruction (the instructed agent) does the settling. Both samples use it. The other codes are INGA (the sending bank settles), COVE and CLRG.
+      en: With INDA, the bank that receives the instruction (the instructed agent) does the settling, typically over an account it keeps for the sending bank. Both samples use it. The other codes are INGA (the sending bank settles), COVE and CLRG.
     examples:
       - INDA
   CdtTrfTxInf:
@@ -66,7 +66,7 @@ byPath:
       - Ccy="USD", value 2450.50
   CdtTrfTxInf/IntrBkSttlmDt:
     explanation:
-      en: "The day the two banks settle: the money leaves the paying bank's balance and reaches the receiving bank's. It is optional."
+      en: "The day the two banks settle: the money leaves the paying bank's balance and reaches the receiving bank's. The schema marks it optional because the date can sit in the group header instead; a rule requires it in exactly one of the two places."
     notes:
       en: It is not the creation date-time. The message is created at one moment (CreDtTm) and settlement can fall on the same day or a later one. In the first sample, creation is on 2026-11-21 and settlement on 2026-11-23.
     examples:
