@@ -288,6 +288,7 @@ try {
   )![1]!;
   const f = await open(1280, `${FLOW}#cover/2`);
   await f.locator("[data-flow-detail] dl a", { hasText: STTLM }).click();
+  await f.waitForURL(`${url}messages/pacs.008.001.14/pacs.008-cover/#${STTLM}`);
   await settle(
     f,
     `cover step 2: the ${STTLM} link lands on a page where it holds ${held}`,
