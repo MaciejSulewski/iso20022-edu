@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import Course, { type CourseView } from "../../components/Course";
 import Base from "../../layouts/Base.astro";
 import { buildCourse } from "../../lib/course";
 import { resolveLessons } from "../../lib/lessons";
@@ -17,60 +18,46 @@ const course = buildCourse(
 );
 const text = (id: string, part: "title" | "question") =>
   t(`course.${id}.${part}` as UiKey, locale);
-const first = course[0]!.lessons[0]!;
 // readers who know bank payments skip the first module, once it exists
 const skipTo = course[0]!.id === "money" ? course[1] : undefined;
 const [skipBefore, skipAfter] = t("home.skip", locale).split("{title}");
+const view: CourseView = course.map((m) => ({
+  id: m.id,
+  number: m.number,
+  title: text(m.id, "title"),
+  question: text(m.id, "question"),
+  lessons: m.lessons.map((l) => ({
+    slug: l.slug,
+    title: l.entry.data.title,
+    href: `${pages}lessons/${l.slug}/`,
+    lang: l.fallback && locale !== "en" ? "en" : undefined,
+  })),
+  quizHref: m.quiz ? `${pages}quiz/${m.quiz}/` : undefined,
+}));
+const labels = {
+  start: t("course.start", locale),
+  continue: t("course.continue", locale),
+  progress: t("course.progress", locale),
+  count: t("course.count", locale),
+  finished: t("course.finished", locale),
+  storage: t("course.storage", locale),
+  mark: t("course.mark", locale),
+  quiz: t("course.quiz", locale),
+};
 ---
 
 <Base locale={locale}>
   <div class="mx-auto max-w-2xl px-4">
     <h1 class="text-3xl font-bold">{t("home.title", locale)}</h1>
     <p class="mt-4 text-lg">{t("home.lead", locale)}</p>
-    <p class="mt-6">
-      <a
-        href={`${pages}lessons/${first.slug}/`}
-        class="inline-block rounded border border-accent px-4 py-2 font-semibold"
-        data-course-start
-      >
-        {t("course.start", locale)}
-      </a>
-    </p>
-    {skipTo && (
-      <p class="mt-3 text-muted">
-        {skipBefore}
-        <a href={`#module-${skipTo.id}`}>{text(skipTo.id, "title")}</a>
-        {skipAfter}
-      </p>
-    )}
-    {course.map((m) => (
-      <section
-        id={`module-${m.id}`}
-        class="mt-10 border-t border-line pt-6"
-        aria-labelledby={`title-${m.id}`}
-      >
-        <h2 id={`title-${m.id}`} class="text-2xl font-semibold">
-          {`${m.number}. ${text(m.id, "title")}`}
-        </h2>
-        <p class="mt-2 text-muted">{text(m.id, "question")}</p>
-        <ol class="mt-4 list-decimal space-y-2 pl-6">
-          {m.lessons.map((l) => (
-            <li>
-              <a
-                href={`${pages}lessons/${l.slug}/`}
-                lang={l.fallback && locale !== "en" ? "en" : undefined}
-              >
-                {l.entry.data.title}
-              </a>
-            </li>
-          ))}
-        </ol>
-        {m.quiz && (
-          <p class="mt-3">
-            <a href={`${pages}quiz/${m.quiz}/`}>{t("course.quiz", locale)}</a>
-          </p>
-        )}
-      </section>
-    ))}
+    <Course client:load modules={view} labels={labels}>
+      {skipTo && (
+        <p class="mt-3 text-muted">
+          {skipBefore}
+          <a href={`#module-${skipTo.id}`}>{text(skipTo.id, "title")}</a>
+          {skipAfter}
+        </p>
+      )}
+    </Course>
   </div>
 </Base>

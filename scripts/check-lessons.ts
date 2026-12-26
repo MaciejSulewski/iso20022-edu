@@ -263,6 +263,230 @@ try {
     () =>
       check(false, `Enter on the lesson hit opens the lesson (at ${q.url()})`),
   );
+
+  // 5. progress: the start link, the status line and the ticks follow what this browser has stored
+  const N = LESSONS.length;
+  const SECOND = LESSONS[1]!;
+  const str = (key: string) => ui[key] ?? `missing ${key}`;
+  const statusOf = (done: number) =>
+    str("course.progress")
+      .replace("{done}", String(done))
+      .replace("{total}", String(N));
+  const startAtFirst = {
+    text: str("course.start"),
+    path: lessonPath(FIRST.slug),
+  };
+  // `ready`: the checkboxes are enabled only once the island has read the storage
+  const state = () => {
+    const a = document.querySelector<HTMLAnchorElement>("a[data-course-start]");
+    const boxes = [
+      ...document.querySelectorAll<HTMLInputElement>(
+        "main input[type=checkbox]",
+      ),
+    ];
+    return {
+      ready: boxes.length > 0 && boxes.every((b) => !b.disabled),
+      status: document.querySelector("main [role=status]")?.textContent,
+      start: a ? { text: a.textContent?.trim(), path: a.pathname } : null,
+      finished:
+        document.querySelector("[data-course-finished]")?.textContent ?? null,
+      ticked: boxes
+        .filter((b) => b.checked)
+        .map((b) => b.closest("li")!.querySelector("a")!.pathname),
+    };
+  };
+  type State = ReturnType<typeof state>;
+  const homeIs = (p: typeof home, what: string, want: Partial<State>) =>
+    settle(
+      p,
+      what,
+      state,
+      (s) =>
+        s.ready &&
+        Object.entries(want).every(
+          ([k, v]) => JSON.stringify(s[k as keyof State]) === JSON.stringify(v),
+        ),
+    );
+  const fresh = async (init?: () => void, javaScriptEnabled = true) => {
+    const ctx = await browser.newContext({ javaScriptEnabled });
+    if (init) await ctx.addInitScript(init);
+    const p = await ctx.newPage();
+    const errors: string[] = [];
+    p.on("pageerror", (e) => errors.push(String(e)));
+    p.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+    return { ctx, p, errors };
+  };
+  const go = (p: typeof home, to: string) =>
+    p.goto(to, { waitUntil: "networkidle" });
+  const stored = () => localStorage.getItem("progress.course");
+  const arrives = async (p: typeof home, slug: string, what: string) => {
+    await p.waitForURL(`${url}lessons/${slug}/`).catch(() => {});
+    await settle(
+      p,
+      what,
+      () => location.pathname,
+      (path) => path === lessonPath(slug),
+    );
+  };
+
+  {
+    const { ctx, p } = await fresh();
+    await go(p, url);
+    await homeIs(p, `no progress: start link and "${statusOf(0)}"`, {
+      start: startAtFirst,
+      status: statusOf(0),
+      ticked: [],
+    });
+    await go(p, LESSON);
+    await p.locator("a[data-done]").click();
+    await arrives(p, SECOND.slug, "the forward link opens lesson 2");
+    await go(p, url);
+    await homeIs(
+      p,
+      "after lesson 1: one done, ticked, and the start link continues with lesson 2",
+      {
+        start: {
+          text: str("course.continue").replace(
+            "{title}",
+            SECOND.entry.data.title,
+          ),
+          path: lessonPath(SECOND.slug),
+        },
+        status: statusOf(1),
+        ticked: [lessonPath(FIRST.slug)],
+      },
+    );
+    await go(p, `${url}pl/`);
+    await homeIs(p, "/pl/ shows lesson 1 ticked too", {
+      ticked: [`${BASE}pl/lessons/${FIRST.slug}/`],
+    });
+    // the checkbox works both ways, from the keyboard
+    await go(p, url);
+    await homeIs(p, "back on the English home page", { status: statusOf(1) });
+    const box = p.getByRole("checkbox", {
+      name: str("course.mark").replace("{title}", TITLE),
+    });
+    await box.press("Space");
+    await homeIs(p, "Space unticks lesson 1", {
+      status: statusOf(0),
+      start: startAtFirst,
+      ticked: [],
+    });
+    await p.reload({ waitUntil: "networkidle" });
+    await homeIs(p, "the untick survives a reload", {
+      status: statusOf(0),
+      ticked: [],
+    });
+    await box.press("Space");
+    await homeIs(p, "Space ticks it again", { status: statusOf(1) });
+    await p.reload({ waitUntil: "networkidle" });
+    await homeIs(p, "the tick survives a reload", {
+      ticked: [lessonPath(FIRST.slug)],
+    });
+    await ctx.close();
+  }
+
+  {
+    const { ctx, p } = await fresh();
+    await go(p, LESSON);
+    const [tab] = await Promise.all([
+      ctx.waitForEvent("page", { timeout: 5000 }).catch(() => undefined),
+      p.locator("a[data-done]").click({ modifiers: ["ControlOrMeta"] }),
+    ]);
+    if (tab)
+      await arrives(tab, SECOND.slug, "Ctrl+click opens lesson 2 in a new tab");
+    else check(false, "Ctrl+click opens lesson 2 in a new tab: no tab opened");
+    await settle(
+      p,
+      "Ctrl+click keeps the current page",
+      () => location.pathname,
+      (path) => path === lessonPath(FIRST.slug),
+    );
+    await settle(
+      p,
+      "Ctrl+click stores the lesson",
+      stored,
+      (v) => v === JSON.stringify([FIRST.slug]),
+    );
+    await ctx.close();
+  }
+
+  {
+    const { ctx, p, errors } = await fresh(() => {
+      const blocked = () => {
+        throw new Error("blocked");
+      };
+      Storage.prototype.setItem = blocked;
+      Storage.prototype.getItem = blocked;
+    });
+    await go(p, LESSON);
+    await p.locator("a[data-done]").click();
+    await arrives(p, SECOND.slug, "blocked storage: forward still opens");
+    await go(p, url);
+    await homeIs(p, "blocked storage: the home page shows no progress", {
+      status: statusOf(0),
+      start: startAtFirst,
+    });
+    check(
+      errors.length === 0,
+      `blocked storage: no errors (${errors.join("; ")})`,
+    );
+    await ctx.close();
+  }
+
+  {
+    const { ctx, p, errors } = await fresh();
+    await go(p, url);
+    const seed = async (value: string) => {
+      await p.evaluate(
+        (v) => localStorage.setItem("progress.course", v),
+        value,
+      );
+      await p.reload({ waitUntil: "networkidle" });
+    };
+    await seed(JSON.stringify(["gone", FIRST.slug]));
+    await homeIs(p, "an unknown slug in storage is not counted", {
+      status: statusOf(1),
+    });
+    await seed("{oops");
+    await homeIs(p, "broken JSON in storage reads as no progress", {
+      status: statusOf(0),
+      start: startAtFirst,
+    });
+    check(errors.length === 0, `bad storage: no errors (${errors.join("; ")})`);
+    await seed(JSON.stringify(LESSONS.map((l) => l.slug)));
+    await homeIs(p, "all lessons done: the finished line, no start link", {
+      status: statusOf(N),
+      finished: str("course.finished"),
+      start: null,
+    });
+    await ctx.close();
+  }
+
+  for (const to of [url, `${url}pl/`]) {
+    const p = await page(375, to);
+    await settle(
+      p,
+      `${new URL(to).pathname} at 375 px: no horizontal scroll`,
+      () => ({ w: document.documentElement.scrollWidth, i: innerWidth }),
+      (s) => s.w <= s.i,
+    );
+    await p.context().close();
+  }
+
+  {
+    const { ctx, p } = await fresh(undefined, false);
+    await go(p, url);
+    const links = await p
+      .locator("section[id^=module-] li a")
+      .evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).pathname));
+    check(
+      links.join() === LESSONS.map((l) => lessonPath(l.slug)).join() &&
+        (await p.locator("a[data-course-start]").isVisible()),
+      "without JavaScript: every lesson link and the start link",
+    );
+    await ctx.close();
+  }
 } finally {
   await browser.close();
   server.close();

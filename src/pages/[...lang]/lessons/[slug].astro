@@ -158,3 +158,11 @@ const [doneBefore, doneAfter] = t("lesson.done.lesson", locale).split(
     </p>
   </article>
 </Base>
+
+<script>
+  import { markDone } from "../../../lib/progress";
+
+  // no preventDefault: the link navigates (or opens a tab) as usual
+  const forward = document.querySelector<HTMLElement>("a[data-done]");
+  forward?.addEventListener("click", () => markDone(forward.dataset.done!));
+</script>
