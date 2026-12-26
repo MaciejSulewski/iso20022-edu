@@ -189,16 +189,26 @@ export const FlowSchema = z.strictObject({
     .min(1),
 });
 
-export const GlossarySchema = z.strictObject({
-  id: z.string().min(1),
-  term: z.string().min(1),
-  plain: z.string().min(1),
-  message: z.string(),
-  elements: z.array(z.string()).min(1),
-  related: z.array(z.string()).default([]),
-  lesson: z.string().optional(),
-  lastReviewed: Reviewed,
-});
+// A term is either an element of a message, or a word outside any message that names its sources.
+export const GlossarySchema = z
+  .strictObject({
+    id: z.string().min(1),
+    term: z.string().min(1),
+    plain: z.string().min(1),
+    message: z.string().optional(),
+    elements: z.array(z.string()).default([]),
+    sources: Sources.optional(),
+    related: z.array(z.string()).default([]),
+    lesson: z.string().optional(),
+    lastReviewed: Reviewed,
+  })
+  .refine(
+    (t) =>
+      t.message
+        ? t.elements.length > 0 && !t.sources
+        : t.elements.length === 0 && !!t.sources,
+    { message: "a term needs a message with elements, or sources" },
+  );
 
 export const QuizSchema = z
   .strictObject({

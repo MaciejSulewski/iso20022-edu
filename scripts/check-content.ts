@@ -396,7 +396,7 @@ export function checkContent({
   const byElement = new Map<string, string>();
   for (const { f, t } of terms) {
     idMatches(f, t.id);
-    const schema = schemaFor(f, t.message);
+    const schema = t.message ? schemaFor(f, t.message) : undefined;
     if (t.lesson && !lessonIds.has(t.lesson))
       errors.push(`${f.name}: lesson "${t.lesson}" is not a lesson id`);
     const key = t.term.toLowerCase();

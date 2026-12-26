@@ -16,7 +16,7 @@ export async function getStaticPaths() {
 }
 
 const { term } = Astro.props;
-const { plain, message, elements, related, lesson } = term.data;
+const { plain, message, elements, sources, related, lesson } = term.data;
 const locale = localeFromParam(Astro.params.lang);
 const pages = pageBase(locale);
 // English-only content on a Polish page
@@ -26,9 +26,10 @@ const schemas = import.meta.glob("../../../data/schema/*.json", {
   eager: true,
 }) as unknown as Record<string, Schema>;
 const schema = schemas[`../../../data/schema/${message}.json`];
-if (!schema) throw new Error(`Schema JSON missing for ${message}`);
+if (message && !schema) throw new Error(`Schema JSON missing for ${message}`);
+// elements is empty without a message (GlossarySchema)
 const defs = elements.map((path) => {
-  const r = resolvePath(schema, path);
+  const r = resolvePath(schema!, path);
   if (!r?.definition)
     throw new Error(`No definition for ${path} in term ${term.id}`);
   return { path, isoName: r.isoName, definition: r.definition };
@@ -65,30 +66,53 @@ if (lesson && !lessonEntry)
       {plain}
     </p>
 
-    <section class="mt-10" aria-labelledby="official">
-      <h2 id="official" class="text-xl font-semibold">
-        {t("glossary.official", locale)}
-      </h2>
-      <p class="mt-2 max-w-[65ch] text-sm text-muted">
-        {t("glossary.official.note", locale).replace("{message}", message)}
-      </p>
-      <dl class="mt-4 space-y-4" lang={en}>
-        {defs.map((d) => (
-          <div class="border-l-2 border-muted pl-3">
-            <dt class="font-semibold break-words">{d.isoName}</dt>
-            <dd class="mt-1 text-sm">
-              <a
-                class="font-mono break-all"
-                href={`${pages}messages/${message}/#${d.path}`}
-              >
-                {d.path}
-              </a>
-            </dd>
-            <dd class="mt-1 text-sm">{d.definition}</dd>
-          </div>
-        ))}
-      </dl>
-    </section>
+    {message ? (
+      <section class="mt-10" aria-labelledby="official">
+        <h2 id="official" class="text-xl font-semibold">
+          {t("glossary.official", locale)}
+        </h2>
+        <p class="mt-2 max-w-[65ch] text-sm text-muted">
+          {t("glossary.official.note", locale).replace("{message}", message)}
+        </p>
+        <dl class="mt-4 space-y-4" lang={en}>
+          {defs.map((d) => (
+            <div class="border-l-2 border-muted pl-3">
+              <dt class="font-semibold break-words">{d.isoName}</dt>
+              <dd class="mt-1 text-sm">
+                <a
+                  class="font-mono break-all"
+                  href={`${pages}messages/${message}/#${d.path}`}
+                >
+                  {d.path}
+                </a>
+              </dd>
+              <dd class="mt-1 text-sm">{d.definition}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    ) : (
+      <section class="mt-10" aria-labelledby="sources">
+        <h2 id="sources" class="text-xl font-semibold">
+          {t("glossary.sources", locale)}
+        </h2>
+        <p class="mt-2 max-w-[65ch] text-sm text-muted">
+          {t("glossary.sources.note", locale)}
+        </p>
+        <ul class="mt-3 list-disc space-y-2 pl-6 text-sm">
+          {sources!.map((s) => (
+            <li>
+              <a href={s.url} class="break-words" lang={en}>
+                {s.title}
+              </a>{" "}
+              <span class="text-muted">
+                ({t("lesson.retrieved", locale).replace("{date}", s.retrieved)})
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
 
     {relatedTerms.length > 0 && (
       <section class="mt-10" aria-labelledby="related">

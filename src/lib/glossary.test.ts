@@ -54,3 +54,11 @@ test("a path in two terms keeps the first in sorted order", () => {
   const m = termsByPath([debtor, other], "pacs.008.001.14");
   assert.deepEqual(m["CdtTrfTxInf/Dbtr"], { id: "a-first", term: "Alpha" });
 });
+
+test("a term without a message claims no element", () => {
+  const free: Term = { id: "s", term: "Settlement", elements: [] };
+  assert.deepEqual(
+    termsByPath([free, uetr], "pacs.008.001.14"),
+    termsByPath([uetr], "pacs.008.001.14"),
+  );
+});

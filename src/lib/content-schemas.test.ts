@@ -217,6 +217,44 @@ test("glossary term needs at least one element", () => {
   assert.ok(!GlossarySchema.safeParse({ ...term(), elements: [] }).success);
 });
 
+const source = {
+  title: "A report",
+  url: "https://example.org/r",
+  retrieved: "2026-12-26",
+};
+const sourced = () => ({
+  ...term(),
+  message: undefined,
+  elements: undefined,
+  sources: [source],
+});
+
+test("glossary term without a message passes with sources", () => {
+  const r = GlossarySchema.safeParse(sourced());
+  assert.ok(r.success);
+  assert.deepEqual(r.data.elements, []);
+});
+
+test("glossary term needs a message with elements, or sources, not both", () => {
+  const { message, elements } = term();
+  for (const bad of [
+    { ...term(), elements: undefined },
+    { ...term(), message: undefined },
+    { ...sourced(), sources: undefined },
+    { ...term(), sources: [source] },
+    { ...sourced(), message },
+    { ...sourced(), elements },
+  ]) {
+    const r = GlossarySchema.safeParse(bad);
+    assert.ok(!r.success, JSON.stringify(bad));
+    assert.match(
+      r.error.message,
+      /a term needs a message with elements, or sources/,
+    );
+  }
+  assert.ok(!GlossarySchema.safeParse({ ...sourced(), sources: [] }).success);
+});
+
 const quiz = () => ({
   id: "pacs.008",
   message: "pacs.008.001.14",

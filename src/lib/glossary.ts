@@ -2,7 +2,7 @@
 export type Term = {
   id: string;
   term: string;
-  message: string;
+  message?: string | undefined;
   elements: string[];
 };
 
