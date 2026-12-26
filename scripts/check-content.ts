@@ -18,6 +18,11 @@ import { resolvePath } from "../src/lib/resolver.ts";
 import { elementPaths, parseXml } from "../src/lib/xml-tree.ts";
 
 type File = { name: string; data: unknown };
+/** text is the whole lesson file, front matter and body. */
+type Lesson = File & { text?: string };
+
+// Modules 0 and 1 name no message until the lesson message-families (why 2).
+const MESSAGE_ID = /\b(pain|pacs|camt)\.\d{3}|\bMT ?\d{3}\b/i;
 export type Input = {
   schemas: Schema[];
   messages: File[];
@@ -25,9 +30,9 @@ export type Input = {
   /** xml is undefined when the sample's file is missing. */
   samples: (File & { xml?: string | undefined })[];
   /** name is the file name, data the front matter. */
-  lessons?: File[];
+  lessons?: Lesson[];
   /** Polish lessons; each must have an English twin in `lessons`. */
-  plLessons?: File[];
+  plLessons?: Lesson[];
   flows?: File[];
   mappings?: File[];
   glossary?: File[];
@@ -171,12 +176,19 @@ export function checkContent({
     flow: new Set(flows.map((f) => (f.data as { id?: string }).id)),
     mapping: new Set(mappings.map((f) => (f.data as { id?: string }).id)),
   };
+  const noIds = (name: string, text: string) => {
+    if (MESSAGE_ID.test(text))
+      errors.push(`${name}: names a message before message-families`);
+  };
+  const early = (module: ModuleId, order: number) =>
+    module === "money" || (module === "why" && order === 1);
   // module -> order -> file name
   const places = new Map<ModuleId, Map<number, string>>();
   const moduleOrders = new Map<ModuleId, number[]>();
   for (const f of lessons) {
     const l = parsed(f, LessonSchema);
     if (!l) continue;
+    if (early(l.module, l.order)) noIds(f.name, f.text ?? "");
     const taken =
       places.get(l.module) ?? places.set(l.module, new Map()).get(l.module)!;
     const used = taken.get(l.order);
@@ -224,6 +236,7 @@ export function checkContent({
     }
     const pl = parsed({ ...f, name: `pl/${f.name}` }, LessonSchema);
     const en = LessonSchema.safeParse(twin.data).data;
+    if (pl && early(pl.module, pl.order)) noIds(`pl/${f.name}`, f.text ?? "");
     if (!pl || !en) continue;
     for (const k of [
       "module",
@@ -425,6 +438,19 @@ export function checkContent({
     const q = parsed(f, QuizSchema);
     if (!q) continue;
     idMatches(f, q.id);
+    if (q.module === "money")
+      noIds(
+        f.name,
+        [
+          q.title,
+          q.summary,
+          ...q.questions.flatMap((x) => [
+            x.prompt,
+            ...x.options,
+            x.explanation,
+          ]),
+        ].join("\n"),
+      );
     const schema = q.message ? schemaFor(f, q.message) : undefined;
     const other = quizByModule.get(q.module);
     if (other)
@@ -457,11 +483,7 @@ export function checkContent({
               `${f.name}: ${where}: element "${p}" does not resolve in ${schema.id}`,
             );
     });
-    // shortcut: the position check needs 3 or more questions to mean anything
-    if (
-      q.questions.length >= 3 &&
-      new Set(q.questions.map((qn) => qn.answer)).size === 1
-    )
+    if (new Set(q.questions.map((qn) => qn.answer)).size === 1)
       errors.push(
         `${f.name}: every right answer is option ${q.questions[0]!.answer + 1}`,
       );
@@ -562,13 +584,12 @@ if (import.meta.main) {
     return readdirSync(lessonDir)
       .filter((n) => n.endsWith(".md"))
       .flatMap((name) => {
-        const m = /^---\r?\n([\s\S]*?)\r?\n---/.exec(
-          readFileSync(new URL(name, lessonDir), "utf8"),
-        );
+        const text = readFileSync(new URL(name, lessonDir), "utf8");
+        const m = /^---\r?\n([\s\S]*?)\r?\n---/.exec(text);
 
         try {
           if (!m) throw new Error("no front matter between --- lines");
-          return [{ name, data: parseYaml(m[1]!) }];
+          return [{ name, data: parseYaml(m[1]!), text }];
         } catch (e) {
           loadErrors.push(`${d}/${name}: parse error: ${(e as Error).message}`);
           return [];

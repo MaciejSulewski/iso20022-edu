@@ -211,15 +211,21 @@ const quiz = () => ({
   summary: "S",
   module: "reading",
   lastReviewed: { date: "2026-11-23", by: "me" },
-  questions: [
-    {
-      id: "q1",
-      prompt: "P",
-      options: ["a", "b", "c"],
-      answer: 1,
-      explanation: "E",
-    },
-  ],
+  questions: [1, 2, 3, 4].map((n) => ({
+    id: `q${n}`,
+    prompt: "P",
+    options: ["a", "b", "c"],
+    answer: 1,
+    explanation: "E",
+  })),
+});
+
+test("a quiz has 4 to 8 questions", () => {
+  const q = quiz();
+  const sized = (n: number) =>
+    QuizSchema.safeParse({ ...q, questions: Array(n).fill(q.questions[0]) })
+      .success;
+  assert.deepEqual([3, 4, 8, 9].map(sized), [false, true, true, false]);
 });
 
 test("good quiz passes and elements default to empty", () => {

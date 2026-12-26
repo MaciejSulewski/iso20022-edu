@@ -94,6 +94,19 @@ try {
     (p) => p === lessonPath(FIRST.slug),
   );
 
+  const skip = ui["home.skip"]!.replace("{title}", ui["course.why.title"]!);
+  await settle(
+    home,
+    `home page: "${skip}"`,
+    () =>
+      document
+        .querySelector("main a[href='#module-why']")
+        ?.closest("p")
+        ?.textContent?.replace(/\s+/g, " ")
+        .trim(),
+    (s) => s === skip,
+  );
+
   for (const l of LESSONS) {
     const { slug } = l;
     const { title, tool, message, relatedElements } = l.entry.data;
