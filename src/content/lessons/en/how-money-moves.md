@@ -10,12 +10,15 @@ sources:
   - title: Money creation in the modern economy, Quarterly Bulletin 2014 Q1 (Bank of England)
     url: https://www.bankofengland.co.uk/-/media/boe/files/quarterly-bulletin/2014/money-creation-in-the-modern-economy.pdf
     retrieved: "2026-12-26"
-  - title: ISO 20022 eRepository, edition 2026-09-04 (element definition of intermediary agent)
+  - title: ISO 20022 learning guide, module 4 (BNY, February 2021)
+    url: https://www.bny.com/content/dam/bnymellon/documents/pdf/iso-20022/learning-guide-module4.pdf
+    retrieved: "2026-11-23"
+  - title: ISO 20022 eRepository, edition 2026-09-04 (intermediary agent and settlement method definitions)
     url: https://www.iso20022.org/iso-20022-message-definitions
     retrieved: "2026-12-26"
 lastReviewed:
   date: "2026-12-26"
-  by: Claude (AI review, delegated by the owner, T-133)
+  by: Claude (AI review, T-133; owner review open, T-141)
 ---
 
 ## What is a balance?
@@ -44,15 +47,21 @@ In our story the accounts are at different banks: the payer's at TESTGB2LXXX, th
 1. The payee's bank has to hear about the payment: who it is for and how much. This is done by sending it information.
 2. Money has to get from the payer's bank to the payee's bank.
 
-One common way to do the second is for both banks to hold accounts at a third place that they both use, often the **central bank**, which is the country's or currency area's bank for banks. There the payer's bank's balance goes down by EUR 1000.00 and the payee's bank's balance goes up by the same amount. The customers' balances change too: the payer's bank takes EUR 1000.00 off Example Debtor Ltd's balance, and the payee's bank adds it to Example Creditor GmbH's.
+In our story the two banks can do the second directly: the payer's bank, TESTGB2LXXX, has an account at the payee's bank, TESTDEFFXXX. The payee's bank lowers the balance of that account by EUR 1000.00 and raises Example Creditor GmbH's balance by the same amount. The payer's bank, for its part, takes EUR 1000.00 off Example Debtor Ltd's balance.
 
-The idea is the same as inside one bank, repeated at a higher level: banks have accounts too, and paying between them changes records.
+The other common way, for two banks in general, is for both to hold accounts at a third place that they both use, often the **central bank**, the public institution where a country's banks hold accounts of their own. There the payer's bank's balance goes down and the payee's bank's balance goes up by the same amount, and each bank updates its own customer's balance.
+
+The idea is the same as inside one bank: banks have accounts too, and paying between them changes records.
+
+This shows our payment moving on its own. In practice many payments are often added together, and the banks move the combined amount.
 
 ## A bank in between
 
-Banks cannot all deal directly with each other. When two banks have no direct way to pass money to one another, another bank can stand between them. For example, both of them have an account at that third bank, which lowers one balance and raises the other. There can also be a chain of several banks, each passing the payment to the next.
+Sometimes the payer's bank does not pass the payment straight to the payee's bank. It passes it to another bank, which passes it on. There can be several such banks in a row. At each step the same two things happen: information is sent on, and money moves between the two banks of that step.
 
-ISO 20022 calls a bank in this position an **intermediary agent**. Its definition is: "Agent between the debtor's agent and the creditor's agent."
+ISO 20022 calls a bank on this route an **intermediary agent**. Its definition is: "Agent between the debtor's agent and the creditor's agent."
+
+A place where two banks only hold accounts, such as the central bank above, is not an intermediary agent just because of that.
 
 ## Why this matters
 

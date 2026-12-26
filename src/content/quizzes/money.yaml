@@ -4,16 +4,16 @@ summary: "Six multiple-choice questions on who takes part in a payment and how m
 module: money
 lastReviewed:
   date: "2026-12-26"
-  by: Claude (AI review, delegated by the owner, T-133)
+  by: Claude (AI review, T-133; owner review open, T-141)
 questions:
   - id: debtor
-    prompt: "Example Debtor Ltd pays EUR 1000.00 to Example Creditor GmbH. Who is the debtor?"
+    prompt: "Ana pays Ben EUR 50.00 by bank transfer. Who is the debtor?"
     options:
-      - "Example Creditor GmbH, because it receives the money."
-      - "Example Debtor Ltd, because it owes the money and is paying it."
-      - "The payer's bank, because it sends the money."
+      - "Ben, because he receives the money."
+      - "Ana, because she owes the money and is paying it."
+      - "Ana's bank, because it sends the money."
     answer: 1
-    explanation: "The debtor is the party that owes the amount, so here the payer. The creditor is the party the money is due to. A bank is an agent, not the debtor."
+    explanation: "The debtor is the party that owes the amount, so here the payer. The creditor is the party the money is due to. The payer's bank handles the payment for the debtor, so here it is an agent."
     lesson: who-is-who
   - id: creditor-agent
     prompt: "What is the creditor agent?"
@@ -22,7 +22,7 @@ questions:
       - "The bank that looks after an account for the debtor."
       - "A person who collects debts for the creditor."
     answer: 0
-    explanation: "ISO calls a bank an agent and names it by whom it serves. The creditor agent services an account for the creditor, the debtor agent for the debtor."
+    explanation: "The creditor agent looks after an account for the creditor, the debtor agent for the debtor."
     lesson: who-is-who
   - id: balance
     prompt: "What is the balance in your bank account?"
@@ -34,7 +34,7 @@ questions:
     explanation: "A balance is an entry in the bank's records. It shows what the bank owes you, not notes set aside for you."
     lesson: how-money-moves
   - id: same-bank
-    prompt: "Payer and payee bank with the same bank. What happens to make the payment?"
+    prompt: "The payer and the payee have accounts at the same bank. What happens to make the payment?"
     options:
       - "The bank changes two records in its own books: one balance goes down, the other up."
       - "The bank sends the notes to the central bank first."
@@ -49,7 +49,7 @@ questions:
       - "The payee's bank has to learn about the payment, and money has to get from one bank to the other."
       - "The payer's bank writes the new balance directly into the payee's bank's books."
     answer: 1
-    explanation: "One bank cannot write in another's books. The payee's bank needs the information, and the money has to move, for example through accounts both banks hold at a central bank."
+    explanation: "One bank cannot write in another's books. The payee's bank needs the information, and the money has to move, for example when the payer's bank has an account at the payee's bank, or through accounts both hold at a central bank."
     lesson: how-money-moves
   - id: intermediary
     prompt: "What is an intermediary agent?"
@@ -58,5 +58,5 @@ questions:
       - "A customer who passes a payment on to someone else."
       - "A bank between the debtor agent and the creditor agent."
     answer: 2
-    explanation: "When the two banks cannot deal with each other directly, a bank in between can carry the payment on. ISO calls it an intermediary agent."
+    explanation: "A payment can pass through other banks on its way from the debtor agent to the creditor agent. ISO calls each of them an intermediary agent."
     lesson: how-money-moves
