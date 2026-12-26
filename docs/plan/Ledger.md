@@ -150,3 +150,4 @@ Order: one PR per task, top to bottom ([[2026-12-26-course-design]]). T-133 merg
 - [[ADR-020 Delegated merging and session loop]]
 - [[ADR-021 Changelog as YAML content]]
 - [[ADR-022 Polish locale]]
+- [[ADR-023 Course in modules]]

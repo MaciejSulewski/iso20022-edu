@@ -11,3 +11,5 @@ date: 2026-11-22
 **Cost:** Lesson text is AI-drafted from public sources and unreviewed until the owner's accuracy review (T-093); every lesson shows a draft notice and carries `lastReviewed.by` = "unreviewed". A second language later adds a folder next to `en/`.
 
 See [[2026-11-22-lessons-design]].
+
+Changed by [[ADR-023 Course in modules]].

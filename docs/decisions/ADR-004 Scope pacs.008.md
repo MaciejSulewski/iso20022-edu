@@ -9,3 +9,5 @@ date: 2026-11-21
 **Why:** Prove the whole pipeline on one message before scaling.
 
 See [[Project Plan]].
+
+Changed by [[ADR-023 Course in modules]].
