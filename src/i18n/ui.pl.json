@@ -219,7 +219,7 @@
   "glossary.official": "Oficjalna definicja",
   "glossary.official.note": "Poniższy tekst to definicja ISO odczytana ze schematu {message}. Opis powyżej to nasze własne sformułowanie.",
   "glossary.sources": "Źródła",
-  "glossary.sources.note": "To pojęcie nie jest zdefiniowane w żadnym komunikacie ISO 20022 na tej stronie. Nasz opis opiera się na tych publicznych źródłach.",
+  "glossary.sources.note": "To pojęcie nie jest zdefiniowane w żadnym komunikacie ISO 20022 omawianym w serwisie. Nasz opis opiera się na tych publicznych źródłach.",
   "glossary.related": "Powiązane hasła",
   "glossary.lesson": "Lekcja: {title}",
   "xml.panel.glossary": "Słowniczek",

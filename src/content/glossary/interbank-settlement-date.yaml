@@ -6,6 +6,7 @@ message: pacs.008.001.14
 elements:
   - CdtTrfTxInf/IntrBkSttlmDt
 related:
+  - settlement
   - interbank-settlement-amount
   - settlement-method
 lastReviewed:

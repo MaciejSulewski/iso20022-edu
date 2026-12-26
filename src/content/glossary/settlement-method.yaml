@@ -6,6 +6,7 @@ message: pacs.008.001.14
 elements:
   - GrpHdr/SttlmInf/SttlmMtd
 related:
+  - settlement
   - interbank-settlement-amount
   - interbank-settlement-date
 lesson: follow-the-flow

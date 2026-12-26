@@ -219,7 +219,7 @@
   "glossary.official": "Official definition",
   "glossary.official.note": "The text below is the ISO definition, read from the {message} schema. The wording above is ours.",
   "glossary.sources": "Sources",
-  "glossary.sources.note": "This word is not defined by an ISO 20022 message on this site. Our wording rests on these public sources.",
+  "glossary.sources.note": "This term is not defined by an ISO 20022 message on this site. Our wording rests on these public sources.",
   "glossary.related": "Related terms",
   "glossary.lesson": "Read the lesson: {title}",
   "xml.panel.glossary": "Glossary",
