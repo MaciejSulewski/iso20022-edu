@@ -4,8 +4,7 @@ name: FIToFIPaymentStatusReport
 purpose: >-
   Sent by an agent back to the party that passed it an instruction, to say
   whether that instruction was accepted, rejected or is still pending. It can
-  answer a credit transfer, a direct debit or another instruction between banks,
-  such as a cancellation request.
+  answer a credit transfer, a direct debit or another instruction between banks.
 sources:
   - title: ISO 20022 message definitions (pacs.002.001.16)
     url: https://www.iso20022.org/iso-20022-message-definitions

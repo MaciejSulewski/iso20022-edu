@@ -65,9 +65,9 @@ variants:
           pacs.008, to settle on 2026-11-23. It is a new message with its own
           MsgId. The end-to-end id is the one the debtor set, as the party that
           started the payment; the schema says it travels the whole chain
-          unchanged. In this story the instruction id and the UETR are the same
-          as in the pain.001 too, a choice of the samples. The schema calls
-          InstrId a reference between the instructing and the instructed party,
+          unchanged. The UETR is an end-to-end reference as well, so it
+          stays the same. The instruction id is also repeated here, but that is
+          a choice of the samples. The schema calls InstrId a reference between the instructing and the instructed party,
           so a bank can also set its own.
         message: pacs.008
         messageId: pacs.008.001.14

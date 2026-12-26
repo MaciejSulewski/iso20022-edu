@@ -44,7 +44,7 @@ The idea behind that is simple. A computer can check or route a postcode that si
 
 **An address.** `CdtTrfTxInf/Dbtr/PstlAdr` holds the debtor's postal address. It offers separate elements for the street name (`StrtNm`), building number (`BldgNb`), post code (`PstCd`), town (`TwnNm`) and country (`Ctry`). It also has `AdrLine`, which can repeat up to seven times and carries free-format text. A message can put everything into free text, split it into elements, or mix the two. CHAPS, for example, plans to stop accepting fully unstructured addresses. The date was November 2026, but in August 2026 the Bank of England deferred that release and now expects November 2027. That is a rule of one UK scheme, not a general ISO 20022 rule, and as you see the dates move, so check the current rules of any scheme you work with.
 
-**What the payment is for.** `CdtTrfTxInf/RmtInf` is the remittance information, the details a payee uses to match a payment to an invoice. `Ustrd` holds it as free text. `Strd` holds it as structured elements, for example the creditor's reference in `Strd/CdtrRefInf/Ref`. The Bank of England had planned to make structured remittance data mandatory in CHAPS. In July 2026 it said it would not do so in November 2026 and gave no new date, so free text is still allowed there.
+**What the payment is for.** `CdtTrfTxInf/RmtInf` is the remittance information, the details a payee uses to match a payment to an invoice. `Ustrd` holds it as free text. `Strd` holds it as structured elements, for example the creditor's reference in `Strd/CdtrRefInf/Ref`. The Bank of England had planned to make structured remittance data mandatory in CHAPS. In July 2026 it said it would not do so in November 2026 and gave no new date, so structured data is not required there for now.
 
 Both examples follow one pattern: where you once wrote a line of text, you now have named places for each piece, and the free-text option stays for what does not fit.
 
@@ -56,4 +56,4 @@ A pacs.008 still says who pays whom, how much, through which banks. Lesson 1 and
 
 - Which element holds a free-format address line, and how many can a message have?
 - Why might a bank prefer structured remittance information?
-- In the mapping table, which source supports pairing MT 103 field 70 with `CdtTrfTxInf/RmtInf/Ustrd`, and why does the table call itself partial?
+- In the mapping table, which sources support pairing MT 103 field 70 with `CdtTrfTxInf/RmtInf/Ustrd`, and why does the table call itself partial?

@@ -110,7 +110,7 @@ byPath:
     explanation:
       en: "The payment identification: the references the sender gives to this payment."
     notes:
-      en: "The sample uses the same InstrId, EndToEndId and UETR as the pacs.008-basic sample. Only the EndToEndId has to be passed on unchanged; repeating the other two is a choice of the story."
+      en: "The sample uses the same InstrId, EndToEndId and UETR as the pacs.008-basic sample. The schema says the EndToEndId is passed on unchanged, and it calls the UETR an end-to-end reference too. The InstrId is only between two neighbouring parties, so repeating it is a choice of the story."
   PmtInf/CdtTrfTxInf/PmtId/InstrId:
     explanation:
       en: A reference for this instruction, set by the sending party. The schema describes it as a reference between the two parties that deal directly with each other, and says it can appear in several messages about the instruction.
@@ -134,7 +134,7 @@ byPath:
       - 8a562c67-ca16-48ba-b074-65581be6f011
       - 3f1d7c52-9b8e-4a6d-8c4f-2e7a15d0b9c3
     notes:
-      en: "The sample reuses the UETR of the pacs.008-basic sample. That is a choice of the story: this element's definition says only that it is a unique end-to-end reference."
+      en: "The sample reuses the UETR of the pacs.008-basic sample. That fits the element's definition, which calls it a unique end-to-end reference: one payment, one UETR."
   PmtInf/CdtTrfTxInf/Amt:
     explanation:
       en: The amount to move from the debtor to the creditor, in the currency the initiating party chose, before any charges are taken off. It is a choice between an instructed amount and an equivalent amount.

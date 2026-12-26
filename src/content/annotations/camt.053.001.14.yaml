@@ -195,7 +195,7 @@ byPath:
       - RCDT
   Stmt/Ntry/BkTxCd/Domn/Fmly/SubFmlyCd:
     explanation:
-      en: "The sub-family within the family, from an external list. The sample has XBCT, a cross-border credit transfer: the payer's bank is in the UK and the creditor's in Germany. A SEPA credit transfer would have ESCT."
+      en: "The sub-family within the family, from an external list. The sample has XBCT, a cross-border credit transfer, here from a UK bank to a German one. It is not a SEPA payment: its charges are SHAR, and SEPA allows only SLEV. A SEPA credit transfer would have ESCT."
     examples:
       - XBCT
       - ESCT

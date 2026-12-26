@@ -176,7 +176,7 @@
   "mapping.draft": "AI-drafted from three public sources and checked by an AI reviewer, not by a human expert. Do not rely on it for real payments.",
   "mapping.about": "This table is partial. It rests on three public sources: an explainer by BNY written for the CBPR+ rollout, a table by Ripple for its own payment object and a reference guide by Citi. None is an official mapping. The BNY paper calls pacs.008 the equivalent of MT 103, MT 103+, MT 103 Remit, MT 102 and MT 102+, so its pairings are for that family, not for MT 103 alone. A field missing here is one this table does not cover; that does not mean pacs.008 has no place for it. The BNY paper describes earlier versions of pacs.008 (pacs.008.001.0X); element names here are those of pacs.008.001.14, and every one exists in the schema.",
   "mapping.rows": "MT 103 fields and the pacs.008 elements the sources pair with them",
-  "mapping.additions": "Elements with no MT field named in the sources",
+  "mapping.additions": "Elements the BNY paper calls new or gives no MT field for",
   "mapping.field": "MT 103 field",
   "mapping.elements": "pacs.008 elements",
   "mapping.note": "Note",

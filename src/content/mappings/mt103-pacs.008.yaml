@@ -10,7 +10,7 @@ sources:
   - title: MT103 mapping (Ripple documentation)
     url: https://docs.ripple.com/products/payments-odl/api-docs/ripplenet/resources/srpo/mt103-mapping
     retrieved: "2026-11-23"
-  - title: "ISO 20022: Citi Mini Series & Reference Guide Part 2, pages 9 and 10 (Citi, 2021)"
+  - title: "ISO 20022: Citi Mini Series & Reference Guide Part 2, pages 8 to 26 (Citi, 2021)"
     url: https://www.citibank.com/tts/sa/flippingbook/2021/ISO-20022-Citi-Mini-Series-and-Reference-Guide-Part-2/12/
     retrieved: "2026-12-26"
 lastReviewed:
@@ -20,15 +20,15 @@ rows:
   - field: "20"
     fieldName: Sender's Reference
     paths: [CdtTrfTxInf/PmtId/InstrId]
-    note: Both sources pair this field with the instruction identification.
-    sources: [0, 1]
+    note: All three sources pair this field with the instruction identification.
+    sources: [0, 1, 2]
   - field: "121 (block 3)"
     paths: [CdtTrfTxInf/PmtId/UETR]
     note: The BNY paper says the UETR travels in field 121 of block 3 in MT messages.
     sources: [0]
   - field: 13C
     paths: [CdtTrfTxInf/SttlmTmReq]
-    note: The requested settlement times. The Citi guide gives no MT field for the separate element that reports settlement times that have already happened (SttlmTmIndctn).
+    note: The requested settlement times. For settlement times that have already happened (SttlmTmIndctn), the Citi guide gives no MT field in its pacs.008 table, but its pacs.009 table pairs 13C with both elements.
     sources: [2]
   - field: 32a
     paths:
@@ -86,8 +86,8 @@ rows:
   - field: "70"
     fieldName: Remittance Information
     paths: [CdtTrfTxInf/RmtInf/Ustrd]
-    note: Only Ripple's table gives this pairing.
-    sources: [1]
+    note: Ripple's table pairs field 70 with the free-text form. The Citi guide pairs it with remittance information as a whole.
+    sources: [1, 2]
   - field: 71a
     fieldName: Details of Charges
     paths: [CdtTrfTxInf/ChrgBr]
@@ -117,8 +117,8 @@ additions:
     note: The ultimate debtor, the ultimate creditor and the initiating party. The BNY paper says three of the five parties are new and names the two ultimate parties as new. It gives no MT field for the initiating party, the party that starts the payment.
     sources: [0]
   - paths: [CdtTrfTxInf/IntrmyAgt2, CdtTrfTxInf/IntrmyAgt3]
-    note: Second and third intermediary agents. The BNY paper says MT messages have no dedicated field for them.
-    sources: [0]
+    note: Second and third intermediary agents. The BNY paper says MT messages have no dedicated field for them. The Citi guide pairs them with field 72, code /INT/.
+    sources: [0, 2]
   - paths: [CdtTrfTxInf/InstgAgt, CdtTrfTxInf/InstdAgt]
     note: The instructing and the instructed agent. The BNY paper calls this a new concept, so that sender and receiver also sit in the payload and not only in the header.
     sources: [0]
@@ -138,11 +138,11 @@ additions:
     note: The settlement method, with a code that says how the payment is settled. The BNY paper calls it a new feature.
     sources: [0]
   - paths: [CdtTrfTxInf/InstrForNxtAgt]
-    note: An instruction from the sender to the next agent in the chain. The BNY paper calls it new.
-    sources: [0]
+    note: An instruction from the sender to the next agent in the chain. The BNY paper calls it new; the Citi guide pairs it with code words in field 72.
+    sources: [0, 2]
   - paths: [CdtTrfTxInf/RmtInf/Strd]
     note: Structured remittance information. The BNY paper says it is new compared with the MT messages and that its use has to be agreed between the parties.
     sources: [0]
   - paths: [CdtTrfTxInf/RltdRmtInf]
-    note: Related remittance information, which lets remittance data travel outside the payment instruction. The BNY paper calls it brand new.
-    sources: [0]
+    note: Related remittance information, which lets remittance data travel outside the payment instruction. The BNY paper calls it brand new; the Citi guide pairs it with field 72.
+    sources: [0, 2]
