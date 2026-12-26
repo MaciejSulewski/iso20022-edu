@@ -1,0 +1,11 @@
+id: pacs.009-basic
+message: pacs.009.001.13
+file: pacs.009-basic.xml
+order: 1
+title: A bank pays another bank
+scenario: >-
+  A UK bank (TESTGB2LXXX) repays a loan it had from a German bank (TESTDEFFXXX).
+  The payer and the payee are both banks and no customer is involved, so the
+  debtor and the creditor in this message are banks. The settlement method is
+  INDA (the instructed bank settles): the German bank debits the account the UK
+  bank holds with it. All parties are fictional.

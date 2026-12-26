@@ -29,9 +29,23 @@ byPath:
     explanation:
       en: "The way the two banks settle the payments in this message. Each code names who settles or through what: the instructed bank, the instructing bank, a cover payment (a separate bank-to-bank payment that moves the funds alongside this message) or a clearing system."
     notes:
-      en: With INDA, the bank that receives the instruction (the instructed agent) does the settling, typically over an account it keeps for the sending bank. Both samples use it. The other codes are INGA (the sending bank settles), COVE and CLRG.
+      en: With INDA, the bank that receives the instruction (the instructed agent) does the settling, typically over an account it keeps for the sending bank. The basic and intermediary samples use it. The cover sample uses COVE (the funds move in a separate cover payment). The other codes are INGA (the sending bank settles) and CLRG.
     examples:
       - INDA
+      - COVE
+  GrpHdr/SttlmInf/InstgRmbrsmntAgt:
+    explanation:
+      en: The bank through which the sender of this message will pay back its receiver. It is optional. In the cover sample both banks have an account with it, and it is where the cover payment moves the money.
+    notes:
+      en: When the two banks use the same reimbursement agent, the schema's usage note asks for this element only, not also the one for the instructed side.
+  GrpHdr/SttlmInf/InstgRmbrsmntAgt/FinInstnId:
+    explanation:
+      en: The block that identifies the reimbursement bank. It has the same shape as for the other banks in the payment. The cover sample uses only a BIC.
+  GrpHdr/SttlmInf/InstgRmbrsmntAgt/FinInstnId/BICFI:
+    explanation:
+      en: The BIC (ISO 9362) of the reimbursement bank. The sample's BIC is fictional.
+    examples:
+      - TESTUS33XXX
   CdtTrfTxInf:
     explanation:
       en: "One block per individual credit transfer: a payment that moves money from a debtor (the payer) to a creditor (the payee). It carries everything specific to that payment: references, amount, date, the parties, their accounts and their banks. The message can repeat this block for many payments."
@@ -91,7 +105,7 @@ byPath:
       en: The block that identifies the instructed bank. It has the same shape as for the other banks in the payment. This sample uses only a BIC.
   CdtTrfTxInf/InstdAgt/FinInstnId/BICFI:
     explanation:
-      en: The BIC (ISO 9362) of the bank that receives this message. In this sample it is the intermediary agent, so the same BIC also appears in the intermediary agent block. The sample's BIC is fictional.
+      en: The BIC (ISO 9362) of the bank that receives this message. In the intermediary sample it is the intermediary agent, so the same BIC also appears in the intermediary agent block. In the cover sample it is the creditor's agent. The sample's BIC is fictional.
     examples:
       - TESTUS33XXX
   CdtTrfTxInf/IntrmyAgt1/FinInstnId:
@@ -169,6 +183,11 @@ byPath:
   CdtTrfTxInf/RmtInf:
     explanation:
       en: "The remittance information: details meant for the creditor, so that it can match the incoming money to what the payment is for, such as an invoice. It comes in two forms. Ustrd is free text and Strd is split into fields a computer can read. It is optional."
+  CdtTrfTxInf/RmtInf/Ustrd:
+    explanation:
+      en: Remittance details as free text, up to 140 characters in each occurrence, for example an invoice number. The element is optional and can repeat.
+    examples:
+      - INV-2026-0458
   CdtTrfTxInf/RmtInf/Strd:
     explanation:
       en: One structured remittance block. Instead of free text it gives separate fields for the documents the payment refers to, a creditor reference, the invoicer and invoicee, tax and other data, so the creditor's system can reconcile the payment automatically. The element can repeat. This sample uses the referred document and the creditor reference.

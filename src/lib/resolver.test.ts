@@ -39,6 +39,17 @@ test("pacs.004 schema: own root type, paths resolve", () => {
   );
 });
 
+test("pacs.009 schema: own root type, paths resolve", () => {
+  const s: Schema = JSON.parse(
+    readFileSync(
+      new URL("../data/schema/pacs.009.001.13.json", import.meta.url),
+      "utf8",
+    ),
+  );
+  assert.equal(rootTypeName(s), "FinancialInstitutionCreditTransferV13");
+  assert.ok(resolvePath(s, "CdtTrfTxInf/UndrlygCstmrCdtTrf/PmtId/UETR"));
+});
+
 test("camt.056 schema: own root type, paths resolve", () => {
   const s: Schema = JSON.parse(
     readFileSync(
