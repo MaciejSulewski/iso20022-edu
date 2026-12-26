@@ -24,6 +24,26 @@ Rules:
 ### Stage 2: more messages
 Order: T-112 first, then one message per task with the `add-message` skill (each with a `#me` review task), then the multi-message flows. pacs.002.001.16 and pacs.004.001.15 XSDs are already in `schemas/`.
 
+### Stage 3: course for beginners
+Order: one PR per task, top to bottom ([[2026-12-26-course-design]]). T-133 merges right after T-132.
+- [ ] T-132 Course skeleton: modules instead of the six steps, home page as the course, header navigation, lesson progress, checks, ADR-023. Done when: the five kept lessons sit in their modules, "Done, next lesson" saves progress and `verify` passes #agent #stage/3
+- [ ] T-133 Modules 0 and 1 (how money moves, why ISO 20022): four lessons and a quiz for each module. Done when: a reader starting at the home page meets no message id before `message-families` #agent #stage/3
+- [ ] T-134 Messages page: payment map, groups by role, plain titles; message pages show the purpose and link their lessons and flows. Done when: every message with a page is on the map and the map fits 375 px #agent #stage/3
+- [ ] T-135 Add pacs.009.001.13 with the `add-message` skill, the samples `pacs.009-basic`, `pacs.008-cover` and `pacs.009-cover`, and link the cover flow to them #agent #stage/3
+- [ ] T-136 Module 3 (how banks settle): nostro, vostro and loro, `INDA`/`INGA`/`CLRG`/`COVE`, pacs.009, cover payments; quiz and glossary terms. Needs T-135 and a public source for the account terms #agent #stage/3
+- [ ] T-137 Module 2 (a payment that works): pain.001 and account reporting lessons, the two kept lessons revised, quiz #agent #stage/3
+- [ ] T-138 Module 4 (when something goes wrong): pacs.002, pacs.004, camt.056 with camt.029, quiz #agent #stage/3
+- [ ] T-139 Modules 5 and 6: revise the kept lessons for a reader who arrives through the course #agent #stage/3
+- [ ] T-140 Polish lessons and quizzes for the whole course #agent #stage/3
+- [ ] T-141 Review modules 0 and 1 and the new Polish UI strings (after T-133) #me #stage/3
+- [ ] T-142 Review the pacs.009 content and the cover samples (after T-135) #me #stage/3
+- [ ] T-143 Review module 3, settlement (after T-136); the one that matters most #me #stage/3
+- [ ] T-144 Review module 2 (after T-137) #me #stage/3
+- [ ] T-145 Review module 4 (after T-138) #me #stage/3
+- [ ] T-146 Review modules 5 and 6 (after T-139) #me #stage/3
+- [ ] T-147 Review the Polish lessons and quizzes (after T-140) #me #stage/3
+- [ ] T-148 Review the plain message titles and the payment map (after T-134) #me #stage/3
+
 ## Done
 - [x] T-128 Review the Polish UI strings and the Polish lesson what-is-pacs008 (AI review by Claude, delegated by the owner; not a human expert review) #me #stage/2 ✅ 2026-12-26 [PR #98](https://github.com/MaciejSulewski/iso20022-edu/pull/98)
 - [x] T-081 Review the mapping (AI review by Claude, delegated by the owner; not a human expert review) #me #phase/7 ✅ 2026-12-26 [PR #98](https://github.com/MaciejSulewski/iso20022-edu/pull/98)

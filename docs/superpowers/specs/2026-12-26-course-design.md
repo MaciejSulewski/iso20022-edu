@@ -1,6 +1,6 @@
 # Course for beginners: design
 
-Status: waiting for the owner's approval. Design calls made without the owner are marked **[call]**. Process: [[ADR-011 Process per task]].
+Status: approved by the owner on 2026-12-26. Design calls made without the owner are marked **[call]**. Process: [[ADR-011 Process per task]].
 
 ## Why
 
@@ -168,7 +168,7 @@ The cover variant of `pacs.008-agent-chain` then links the two cover samples and
 
 ## Order of work
 
-One PR per task. Ids are taken when the ledger is updated, after approval.
+One PR per task. Ids: T-132 to T-140 in the [[Ledger]], in this order.
 
 1. **Course skeleton:** content model, home page, header, lesson navigation, progress, checks. The five kept lessons move into their modules. A new ADR records the course and supersedes the parts of ADR-004 and ADR-016 it changes.
 2. **Modules 0 and 1**, with quizzes. Merged right after task 1, because until then the course starts with pacs.008.
