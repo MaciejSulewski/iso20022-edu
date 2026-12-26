@@ -1,7 +1,7 @@
 id: mt103-pacs.008
 message: pacs.008.001.14
 title: MT 103 fields and pacs.008 elements
-summary: Which pacs.008 elements correspond to which MT 103 fields, as far as two public sources say. A partial table, not an official mapping.
+summary: Which pacs.008 elements correspond to which MT 103 fields, as far as three public sources say. A partial table, not an official mapping.
 lesson: from-mt103
 sources:
   - title: A deep dive on pacs.008 (BNY, February 2021)
@@ -10,9 +10,12 @@ sources:
   - title: MT103 mapping (Ripple documentation)
     url: https://docs.ripple.com/products/payments-odl/api-docs/ripplenet/resources/srpo/mt103-mapping
     retrieved: "2026-11-23"
+  - title: "ISO 20022: Citi Mini Series & Reference Guide Part 2, pages 9 and 10 (Citi, 2021)"
+    url: https://www.citibank.com/tts/sa/flippingbook/2021/ISO-20022-Citi-Mini-Series-and-Reference-Guide-Part-2/12/
+    retrieved: "2026-12-26"
 lastReviewed:
-  date: "2026-11-23"
-  by: unreviewed (AI-drafted, pending T-081)
+  date: "2026-12-26"
+  by: Claude (AI review, delegated by the owner, T-081)
 rows:
   - field: "20"
     fieldName: Sender's Reference
@@ -23,6 +26,10 @@ rows:
     paths: [CdtTrfTxInf/PmtId/UETR]
     note: The BNY paper says the UETR travels in field 121 of block 3 in MT messages.
     sources: [0]
+  - field: 13C
+    paths: [CdtTrfTxInf/SttlmTmReq]
+    note: The requested settlement times. The Citi guide gives no MT field for the separate element that reports settlement times that have already happened (SttlmTmIndctn).
+    sources: [2]
   - field: 32a
     paths:
       [
@@ -30,8 +37,16 @@ rows:
         CdtTrfTxInf/IntrBkSttlmDt,
         GrpHdr/IntrBkSttlmDt,
       ]
-    note: One MT field holds currency, amount and date; pacs.008 has separate elements for the amount and for the date. The source does not say which of the two date elements to use, and this schema version has the date in both places.
+    note: One MT field holds currency, amount and date; pacs.008 has separate elements for the amount and for the date. The date sits either in the transaction or in the group header; a schema rule allows only one of the two.
     sources: [0]
+  - field: 33B
+    paths: [CdtTrfTxInf/InstdAmt]
+    note: The amount the customer ordered, before charges. The Citi guide says it is needed when it differs from the interbank settlement amount in currency or value.
+    sources: [2]
+  - field: "36"
+    paths: [CdtTrfTxInf/XchgRate]
+    note: The exchange rate. The Citi guide says it must be present when the instructed and the settlement currency differ.
+    sources: [2]
   - field: 50a
     paths: [CdtTrfTxInf/Dbtr]
     note: Ripple's table, which targets its own payment object and not a pacs.008, takes the debtor name and address from 50K or 50F.
@@ -82,21 +97,27 @@ rows:
       - { mt: BEN, iso: CRED }
       - { mt: OUR, iso: DEBT }
       - { mt: SHA, iso: SHAR }
-    sources: [0, 1]
+    sources: [0, 1, 2]
+  - field: 71F and 71G
+    fieldName: Sender's Charges and Receiver's Charges
+    paths: [CdtTrfTxInf/ChrgsInf]
+    note: One pacs.008 block, which can repeat, gives each charge as an amount and an agent. Only the Citi guide names the two MT fields; the BNY paper presents the block as new.
+    sources: [0, 2]
+  - field: 72 (code /INS/)
+    paths:
+      [
+        CdtTrfTxInf/PrvsInstgAgt1,
+        CdtTrfTxInf/PrvsInstgAgt2,
+        CdtTrfTxInf/PrvsInstgAgt3,
+      ]
+    note: Banks that handled the payment before the current sender. The BNY paper says pacs.008 has dedicated fields for agents that MT messages could only name in field 72.
+    sources: [0, 2]
 additions:
   - paths: [CdtTrfTxInf/UltmtDbtr, CdtTrfTxInf/UltmtCdtr, CdtTrfTxInf/InitgPty]
     note: The ultimate debtor, the ultimate creditor and the initiating party. The BNY paper says three of the five parties are new and names the two ultimate parties as new. It gives no MT field for the initiating party, the party that starts the payment.
     sources: [0]
   - paths: [CdtTrfTxInf/IntrmyAgt2, CdtTrfTxInf/IntrmyAgt3]
     note: Second and third intermediary agents. The BNY paper says MT messages have no dedicated field for them.
-    sources: [0]
-  - paths:
-      [
-        CdtTrfTxInf/PrvsInstgAgt1,
-        CdtTrfTxInf/PrvsInstgAgt2,
-        CdtTrfTxInf/PrvsInstgAgt3,
-      ]
-    note: Previous instructing agents 1 to 3, which the BNY paper says have dedicated fields in pacs.008.
     sources: [0]
   - paths: [CdtTrfTxInf/InstgAgt, CdtTrfTxInf/InstdAgt]
     note: The instructing and the instructed agent. The BNY paper calls this a new concept, so that sender and receiver also sit in the payload and not only in the header.
@@ -115,9 +136,6 @@ additions:
     sources: [0]
   - paths: [GrpHdr/SttlmInf/SttlmMtd]
     note: The settlement method, with a code that says how the payment is settled. The BNY paper calls it a new feature.
-    sources: [0]
-  - paths: [CdtTrfTxInf/ChrgsInf]
-    note: Charge information, the amount of charges taken and the agent that took them. The BNY paper calls it new.
     sources: [0]
   - paths: [CdtTrfTxInf/InstrForNxtAgt]
     note: An instruction from the sender to the next agent in the chain. The BNY paper calls it new.

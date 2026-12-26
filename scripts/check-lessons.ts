@@ -146,7 +146,7 @@ try {
       () => ({
         h1: [...document.querySelectorAll("h1")].map((h) => h.textContent),
         draft: document.body.textContent!.includes(
-          "AI-drafted from public sources, not yet reviewed by a person.",
+          "AI-drafted from public sources and checked by an AI reviewer, not by a human expert.",
         ),
         sources: document.querySelectorAll("#sources ~ ul a[href^='https://']")
           .length,

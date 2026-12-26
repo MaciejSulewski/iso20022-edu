@@ -1,0 +1,11 @@
+id: 2026-12-26-content-review
+date: "2026-12-26"
+title: All content checked, codes explained and errors fixed
+summary: >-
+  An AI reviewer checked every lesson, flow, glossary term, quiz question, sample and explanation against the ISO definitions and public sources; no human expert has reviewed them.
+  The pages now say what the codes in the samples mean, the CHAPS dates in lesson 5 are up to date and the MT 103 table has six more fields.
+  Two samples had a wrong code: the settlement method of the pacs.004 return and the transaction code in the camt.053 and camt.054 entries.
+messages:
+  - pacs.004.001.15
+  - camt.053.001.14
+  - camt.054.001.14

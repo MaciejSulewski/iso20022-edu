@@ -24,8 +24,8 @@ sources:
     url: https://www.bankofengland.co.uk/payments/rtgs-renewal-programme/iso-20022-handbook
     retrieved: "2026-11-22"
 lastReviewed:
-  date: "2026-11-22"
-  by: unreviewed (AI-drafted, pending T-093)
+  date: "2026-12-26"
+  by: Claude (AI review, delegated by the owner, T-093)
 ---
 
 ## The short version
@@ -71,4 +71,4 @@ MT 103 is a Swift MT message for a customer payment. Citi calls pacs.008 the equ
 
 - Who is the debtor agent in a payment from you to a friend at another bank?
 - Which message does a customer send, and which does a bank send?
-- Why can a pacs.008 pass through more than two banks?
+- Why can one payment pass through more than two banks?

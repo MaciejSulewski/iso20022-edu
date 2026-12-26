@@ -15,8 +15,8 @@ sources:
     url: https://www.w3.org/TR/xmlschema-0/
     retrieved: "2026-11-22"
 lastReviewed:
-  date: "2026-11-22"
-  by: unreviewed (AI-drafted, pending T-093)
+  date: "2026-12-26"
+  by: Claude (AI review, delegated by the owner, T-093)
 ---
 
 ## Sample or schema

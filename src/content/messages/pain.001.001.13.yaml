@@ -13,5 +13,5 @@ sources:
     url: https://www.iso20022.org/iso-20022-message-definitions
     retrieved: "2026-12-06"
 lastReviewed:
-  date: "2026-12-06"
-  by: unreviewed (AI-drafted, pending T-121)
+  date: "2026-12-26"
+  by: Claude (AI review, delegated by the owner, T-121)

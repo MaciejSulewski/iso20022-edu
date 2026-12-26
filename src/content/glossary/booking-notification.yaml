@@ -8,5 +8,5 @@ elements:
 related:
   - booking-status
 lastReviewed:
-  date: "2026-12-07"
-  by: unreviewed (AI-drafted, pending T-123)
+  date: "2026-12-26"
+  by: Claude (AI review, delegated by the owner, T-123)

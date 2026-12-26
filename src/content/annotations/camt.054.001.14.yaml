@@ -98,10 +98,10 @@ byPath:
     explanation:
       en: "Where the entry stands with the servicing bank. It is mandatory."
     notes:
-      en: "The message definition says a notification can report pending as well as booked items. The schema lists no status values, so this site does not say which codes mark which."
+      en: "The message definition says a notification can report pending as well as booked items. In the external status list these are the codes PDNG and BOOK."
   Ntfctn/Ntry/Sts/Cd:
     explanation:
-      en: "The same information as a code. The values come from an external list this site did not read, so the sample's code is not explained."
+      en: "The same information as a code from an external list kept outside the schema. The sample has BOOK: the bank has booked the entry on the account."
     examples:
       - BOOK
   Ntfctn/Ntry/BookgDt:
@@ -134,7 +134,7 @@ byPath:
       en: "The structured classification: a domain with a family and a sub-family beneath it."
   Ntfctn/Ntry/BkTxCd/Domn/Cd:
     explanation:
-      en: "The top level of the structured classification. Its values come from an external list that this site did not read, so it says nothing about the sample's value."
+      en: "The top level of the structured classification, as a code from an external list. The sample has PMNT, payments."
     examples:
       - PMNT
   Ntfctn/Ntry/BkTxCd/Domn/Fmly:
@@ -142,14 +142,14 @@ byPath:
       en: "The level below the domain. It must be present whenever Domn is, and it holds both a family code and a sub-family code."
   Ntfctn/Ntry/BkTxCd/Domn/Fmly/Cd:
     explanation:
-      en: "The family within the domain, from the same kind of external list. No meaning is given for the sample's value because the list was not read."
+      en: "The family within the domain, from an external list. The sample has RCDT, received credit transfers."
     examples:
       - RCDT
   Ntfctn/Ntry/BkTxCd/Domn/Fmly/SubFmlyCd:
     explanation:
-      en: "The most detailed level of the classification, from an external list this site did not read. The sample's value is not explained."
+      en: "The most detailed level of the classification, from an external list. The sample has XBCT, a cross-border credit transfer."
     examples:
-      - ESCT
+      - XBCT
   Ntfctn/Ntry/NtryDtls:
     explanation:
       en: "What lies behind the entry. It is optional and can repeat."

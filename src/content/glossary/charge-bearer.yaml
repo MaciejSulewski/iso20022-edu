@@ -1,7 +1,7 @@
 id: charge-bearer
 term: Charge bearer
 plain: >-
-  Tells who covers the fees charged along the way: the payer, the payee, or both. The message must say which, using a short code.
+  Tells who covers the fees charged along the way: the payer, the payee, both, or whoever the rules of the payment scheme name. The message must say which, using a short code.
 message: pacs.008.001.14
 elements:
   - CdtTrfTxInf/ChrgBr
@@ -10,5 +10,5 @@ related:
   - creditor
 lesson: read-the-xml
 lastReviewed:
-  date: "2026-11-23"
-  by: unreviewed (AI-drafted, pending T-093)
+  date: "2026-12-26"
+  by: Claude (AI review, delegated by the owner, T-093)

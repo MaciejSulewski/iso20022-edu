@@ -21,8 +21,8 @@ sources:
     url: https://developer.mozilla.org/en-US/docs/Web/XML/Guides/XML_introduction
     retrieved: "2026-11-22"
 lastReviewed:
-  date: "2026-11-22"
-  by: unreviewed (AI-drafted, pending T-093)
+  date: "2026-12-26"
+  by: Claude (AI review, delegated by the owner, T-093)
 ---
 
 ## XML in two minutes

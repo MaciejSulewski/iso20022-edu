@@ -55,7 +55,7 @@ byPath:
     explanation:
       en: The day on which the sender asks for the payment to be processed. The schema calls it a requested date, and a usage note ties it to the day the debtor's account is debited. It is either a date or a date with a time.
     notes:
-      en: In the sample it is 2026-11-21, the day of the instruction. The interbank settlement date in the pacs.008-basic sample is later, 2026-11-23.
+      en: In the sample it is 2026-11-21, the day of the instruction, which is a Saturday. The banks settle the pacs.008-basic payment on the next Monday, 2026-11-23. The two dates mean different things, so they need not match.
   PmtInf/ReqdExctnDt/Dt:
     explanation:
       en: The requested execution date as a plain date, the first of the two choices. The other choice is a date with a time.
@@ -110,7 +110,7 @@ byPath:
     explanation:
       en: "The payment identification: the references the sender gives to this payment."
     notes:
-      en: "The sample uses the same InstrId, EndToEndId and UETR as the pacs.008-basic sample. That is the choice of the story: the customer's references reappear in the interbank message."
+      en: "The sample uses the same InstrId, EndToEndId and UETR as the pacs.008-basic sample. Only the EndToEndId has to be passed on unchanged; repeating the other two is a choice of the story."
   PmtInf/CdtTrfTxInf/PmtId/InstrId:
     explanation:
       en: A reference for this instruction, set by the sending party. The schema describes it as a reference between the two parties that deal directly with each other, and says it can appear in several messages about the instruction.

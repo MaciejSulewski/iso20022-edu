@@ -13,7 +13,7 @@ const yaml = parseYaml(
   readFileSync("src/content/mappings/mt103-pacs.008.yaml", "utf8"),
 ) as { rows: { field: string; paths: string[] }[]; additions: unknown[] };
 const DRAFT =
-  "AI-drafted from two public sources, not yet reviewed by a person (T-081). Do not rely on it for real payments.";
+  "AI-drafted from three public sources and checked by an AI reviewer, not by a human expert. Do not rely on it for real payments.";
 const FIRST = yaml.rows.find((r) => r.field === "20")!.paths[0]!;
 
 const browser = await chromium.launch();

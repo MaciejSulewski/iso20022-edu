@@ -17,7 +17,7 @@ byPath:
       - "2026-11-23T10:15:00Z"
   OrgnlGrpInfAndSts:
     explanation:
-      en: The block that points back to the original message as a whole and can give one status for everything in it. It quotes the original message's reference and its message type, so the receiving bank knows which of its own messages is being answered. It is optional and can repeat. When it is left out, each transaction block must name its original message itself.
+      en: The block that points back to the original message as a whole and can give one status for everything in it. It quotes the original message's reference and its message type, so the receiving bank knows which of its own messages is being answered. It is optional and can repeat. When it is left out, or when it appears more than once, each transaction block must name its original message itself.
   OrgnlGrpInfAndSts/OrgnlMsgId:
     explanation:
       en: "A copy of the message reference (GrpHdr/MsgId) of the original message this report answers. In the sample it is MSG-2026-0001, the MsgId of the first pacs.008 sample, which is how the two samples are linked."
@@ -33,7 +33,7 @@ byPath:
     explanation:
       en: One status code for the whole original message. It is optional; the status of each payment can also be given on its own in the transaction block.
     notes:
-      en: "The codes are not listed in the schema. They come from an external code set that ISO 20022 publishes separately, and a field holds up to four characters. The schema's own rules name some of them: ACCP (AcceptedCustomerProfile), ACTC, ACSP, ACSC and ACWC count as accepted, PDNG as pending, RJCT as rejected and RCVD as received. The rules also keep the two levels consistent: with an accepted or pending group status no payment may be RJCT, and with RJCT for the group every payment status that is given must be RJCT as well, and with RCVD for the group, no payment status may be given at all. The sample uses ACCP."
+      en: "The codes are not listed in the schema. They come from an external code set that ISO 20022 publishes separately, and a field holds up to four characters. The schema's own rules name some of them: ACCP (AcceptedCustomerProfile), ACTC, ACSP, ACSC and ACWC count as accepted, PDNG as pending, RJCT as rejected and RCVD as received. The rules also keep the two levels consistent. With an accepted or pending group status, no payment may be RJCT. With RJCT for the group, every payment status that is given must be RJCT too. With RCVD for the group, no payment status may be given at all. The sample uses ACCP: the message passed the technical checks and the check of the customer profile."
     examples:
       - ACCP
       - RJCT
@@ -62,7 +62,7 @@ byPath:
     explanation:
       en: The status code for this one payment, for example whether it was accepted or rejected. It is optional.
     notes:
-      en: "The codes come from a separate external code set for transaction status, which is not in the schema. The schema's rules only use RJCT (Rejected) at this level: it must not appear when the group status is an acceptance or PDNG, and it is the only code allowed when the group status is RJCT. The sample uses ACCP, the same code as its group status. By its name (AcceptedCustomerProfile) the payment passed a profile check. That is not the same as settled; the rules list ACSC (AcceptedSettlementCompleted) as a separate code."
+      en: "The codes come from a separate external code set for transaction status, which is not in the schema. The schema's rules only use RJCT (Rejected) at this level: it must not appear when the group status is an acceptance or PDNG, and it is the only code allowed when the group status is RJCT. The sample uses ACCP, the same code as its group status. In the external list ACCP means that the technical checks and the check of the customer profile were successful. That is not the same as settled: the list has separate codes for settlement in process (ACSP) and settlement completed (ACSC)."
     examples:
       - ACCP
       - RJCT

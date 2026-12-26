@@ -14,8 +14,8 @@ sources:
     url: https://www.iso20022.org/iso-20022-message-definitions
     retrieved: "2026-12-06"
 lastReviewed:
-  date: "2026-12-07"
-  by: unreviewed (AI-drafted, pending T-125)
+  date: "2026-12-26"
+  by: Claude (AI review, delegated by the owner, T-125)
 participants:
   - id: debtorAgent
     role: Debtor agent
@@ -53,9 +53,9 @@ variants:
         text: >-
           The same bank now asks the creditor agent to cancel that payment. In
           this sample it opens a case, CASE-2026-0001, and names the payment by copies of its
-          references. The sample gives the reason code DUPL; this site does
-          not say what that code means. The request on its own cancels
-          nothing: the creditor agent decides and replies.
+          references. The sample gives the reason code DUPL: the payment is a
+          duplicate of another one. This is a request; the creditor agent has to
+          answer it.
         message: camt.056
         messageId: camt.056.001.12
         sample: camt.056-basic
@@ -73,9 +73,10 @@ variants:
           compared with the request. The answer names the same case and the
           same payment. In this sample the answer accepts the request for this
           payment: TxCxlSts is ACCR, which the schema's own code list names as
-          an accepted cancellation. The case as a whole gets CNCL, a code from
-          an external list this site has not read; the camt.029 page says what
-          this site can about each code.
+          an accepted cancellation. The case as a whole gets CNCL, which means
+          the requested cancellation was successful. The funds go back
+          separately, for example with a pacs.004; this flow does not show that
+          step.
         message: camt.029
         messageId: camt.029.001.14
         sample: camt.029-basic

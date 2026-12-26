@@ -137,7 +137,7 @@ byPath:
     explanation:
       en: "The reason as a code from an external list that is kept outside this message's schema. The schema lists no values for it, so which codes are valid depends on that list."
     notes:
-      en: "The sample uses DUPL. It is a code from an external list that this site did not read, so this page does not say what it means. The element's job is to tell the receiving bank why the sender asks for the cancellation. Asking is not cancelling: the receiving bank decides and answers in a separate message (camt.029)."
+      en: "The sample uses DUPL (DuplicatePayment): in the external list it means that the payment is a duplicate of another one. Asking is not cancelling: the receiving bank decides and answers in a separate message (camt.029)."
     examples:
       - DUPL
 byType:

@@ -76,7 +76,7 @@ byPath:
     explanation:
       en: "A four-character code for where the investigation stands, taken from an ISO external code list kept outside this message's schema. The schema lists no values for it."
     notes:
-      en: "The sample uses CNCL. It is a code from an external list that this site did not read, so this page does not say what it means. The element's job is to tell the receiving bank the outcome or state of the case. The schema also has a rule that names two other codes, PECR and RJCR: with either one, the cancellation details must be present. The sample uses neither."
+      en: "The sample uses CNCL (CancelledAsPerRequest): in the external list it means that the requested cancellation was successful. Two other codes are PECR, partly carried out, and RJCR, rejected. A schema rule says that with either of those the cancellation details must be present."
     examples:
       - CNCL
   CxlDtls:
@@ -129,7 +129,7 @@ byPath:
     explanation:
       en: "The status of the cancellation request for this payment, as one of three codes from the schema: RJCR (request rejected), ACCR (cancellation accepted) or PDCR (request pending)."
     notes:
-      en: "It differs from Sts/Conf: Sts/Conf is about the case, TxCxlSts is about one payment. The sample gives ACCR, so the answer says the cancellation of this payment is accepted. It is optional."
+      en: "It differs from Sts/Conf: Sts/Conf is about the case, TxCxlSts is about one payment. The sample gives ACCR, so the answer says the cancellation of this payment is accepted. That fits CNCL at case level. The message does not move money: the message definition of camt.056 says that after a successful cancellation the funds must be returned, and that happens outside this message. It is optional."
     examples:
       - ACCR
       - PDCR
