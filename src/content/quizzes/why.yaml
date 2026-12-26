@@ -1,0 +1,62 @@
+id: why
+title: "Why ISO 20022: quiz"
+summary: "Six multiple-choice questions on the shared standard, its message families and how to read a message name, scored when you press one button."
+module: why
+lastReviewed:
+  date: "2026-12-26"
+  by: Claude (AI review, T-133; owner review open, T-141)
+questions:
+  - id: what-is-it
+    prompt: "Which description fits ISO 20022?"
+    options:
+      - "A network that carries money from one bank to another."
+      - "A standard with shared building blocks from which financial messages are defined."
+      - "One single message that every bank sends for every purpose."
+    answer: 1
+    explanation: "ISO 20022 is a standard, not a network and not one message. Messages are defined from its shared building blocks."
+    lesson: why-iso-20022
+  - id: named-places
+    prompt: "What does a program gain when the town in an address has its own named place?"
+    options:
+      - "It can pick out the town without guessing where it starts and ends."
+      - "It no longer needs to know what any other piece of the message means."
+      - "It can change the balance in the other bank's books."
+    answer: 0
+    explanation: "Named places let software find each piece directly. In a run of characters it has to work out where one piece stops and the next starts."
+    lesson: why-iso-20022
+  - id: overlap-end
+    prompt: "What happened on 22 November 2025 on Swift's network?"
+    options:
+      - "ISO 20022 was introduced for the first time."
+      - "Every payment system in the world switched to one format."
+      - "The period of carrying both MT and MX payment instructions between countries ended."
+    answer: 2
+    explanation: "The date concerns one network and payment instructions sent between countries. Other messages and systems follow their own timetables."
+    lesson: why-iso-20022
+  - id: initiation-family
+    prompt: "Example Debtor Ltd sends its bank a request to pay, as an ISO 20022 message. Which family is it from?"
+    options:
+      - "camt"
+      - "pacs"
+      - "pain"
+    answer: 2
+    explanation: "pain is Payments Initiation: a customer starting a payment and hearing about its status. pacs is between financial institutions, camt is Cash Management."
+    lesson: message-families
+  - id: statement-family
+    prompt: "A bank sends its customer a statement of what was booked on the account. Which family is it from?"
+    options:
+      - "camt"
+      - "pacs"
+      - "pain"
+    answer: 0
+    explanation: "Statements are part of Cash Management, camt. The statement message is camt.053."
+    lesson: message-families
+  - id: version-part
+    prompt: "In the name pain.001.001.13, what does the 13 tell you?"
+    options:
+      - "That it is the thirteenth message in the family."
+      - "Which revision of the message definition is meant."
+      - "How many payments the message holds."
+    answer: 1
+    explanation: "The parts are the business area, the message functionality, the variant and, last, the version."
+    lesson: message-families
