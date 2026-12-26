@@ -14,9 +14,6 @@ Rules:
 (max 3 open tasks)
 
 ## Waiting on me
-- [x] T-128 Review the Polish UI strings and the Polish lesson what-is-pacs008 (AI review by Claude, delegated by the owner; not a human expert review) #me #stage/2 ✅ 2026-12-26 [PR #98](https://github.com/MaciejSulewski/iso20022-edu/pull/98)
-- [x] T-081 Review the mapping (AI review by Claude, delegated by the owner; not a human expert review) #me #phase/7 ✅ 2026-12-26 [PR #98](https://github.com/MaciejSulewski/iso20022-edu/pull/98)
-- [x] T-093 Review the lessons for accuracy (AI review by Claude, delegated by the owner; not a human expert review) #me #phase/5 ✅ 2026-12-26 [PR #98](https://github.com/MaciejSulewski/iso20022-edu/pull/98)
 
 ## Next
 ### Phase 5: pacs.008 depth
@@ -26,6 +23,11 @@ Rules:
 ### Phase 9: hardening
 ### Stage 2: more messages
 Order: T-112 first, then one message per task with the `add-message` skill (each with a `#me` review task), then the multi-message flows. pacs.002.001.16 and pacs.004.001.15 XSDs are already in `schemas/`.
+
+## Done
+- [x] T-128 Review the Polish UI strings and the Polish lesson what-is-pacs008 (AI review by Claude, delegated by the owner; not a human expert review) #me #stage/2 ✅ 2026-12-26 [PR #98](https://github.com/MaciejSulewski/iso20022-edu/pull/98)
+- [x] T-081 Review the mapping (AI review by Claude, delegated by the owner; not a human expert review) #me #phase/7 ✅ 2026-12-26 [PR #98](https://github.com/MaciejSulewski/iso20022-edu/pull/98)
+- [x] T-093 Review the lessons for accuracy (AI review by Claude, delegated by the owner; not a human expert review) #me #phase/5 ✅ 2026-12-26 [PR #98](https://github.com/MaciejSulewski/iso20022-edu/pull/98)
 - [x] T-115 Review the pacs.002 content for accuracy (AI review by Claude, delegated by the owner; not a human expert review) #me #stage/2 ✅ 2026-12-26 [PR #98](https://github.com/MaciejSulewski/iso20022-edu/pull/98)
 - [x] T-117 Review the pacs.004 content for accuracy (AI review by Claude, delegated by the owner; not a human expert review) #me #stage/2 ✅ 2026-12-26 [PR #98](https://github.com/MaciejSulewski/iso20022-edu/pull/98)
 - [x] T-119 Review the camt.056 and camt.029 content for accuracy (AI review by Claude, delegated by the owner; not a human expert review) #me #stage/2 ✅ 2026-12-26 [PR #98](https://github.com/MaciejSulewski/iso20022-edu/pull/98)
@@ -33,8 +35,6 @@ Order: T-112 first, then one message per task with the `add-message` skill (each
 - [x] T-123 Review the camt.053 and camt.054 content for accuracy (AI review by Claude, delegated by the owner; not a human expert review) #me #stage/2 ✅ 2026-12-26 [PR #98](https://github.com/MaciejSulewski/iso20022-edu/pull/98)
 - [x] T-125 Review the multi-message flows for accuracy (AI review by Claude, delegated by the owner; not a human expert review) #me #stage/2 ✅ 2026-12-26 [PR #98](https://github.com/MaciejSulewski/iso20022-edu/pull/98)
 - [x] T-131 Review the Polish strings of the flows index (`flows.title`, `flows.lead`, `footer.flows`) (AI review by Claude, delegated by the owner; not a human expert review) #me #stage/2 ✅ 2026-12-26 [PR #98](https://github.com/MaciejSulewski/iso20022-edu/pull/98)
-
-## Done
 - [x] T-130 A `/flows/` index page (and `/pl/flows/`) listing every flow with its title and summary, linked from the footer or the header. Done when: each of the five flow pages is reachable by clicking from the home page, `check:a11y` and `check:ui` cover the page #agent #stage/2 ✅ 2026-12-08 [PR #92](https://github.com/MaciejSulewski/iso20022-edu/pull/92) (`/flows/` and `/pl/flows/` list the five flows from the YAML; footer link "Flows" on every page; `check-flows-index.ts` in `check:ui`; Polish strings AI-drafted, unreviewed until T-131)
 - [x] T-124 Multi-message flows as flow YAML: reject (pacs.002), return (pacs.004), cancellation (camt.056 and camt.029), initiation to statement (pain.001 to camt.053/054). Done when: each flow page steps through every message, links its workspace sample, and check-content resolves every message and path #agent #stage/2 ✅ 2026-12-07 [PR #90](https://github.com/MaciejSulewski/iso20022-edu/pull/90) (a flow step can name its own message and sample, `check-content` resolves each step in its own schema; four flows `pacs.002-status`, `pacs.004-return`, `camt.056-cancellation`, `pain.001-to-camt.053`; the reject flow shows the ACCP sample because no rejection sample exists; not linked from a lesson or an index; AI-drafted, unreviewed until T-125)
 - [x] T-122 Add camt.053 (statement) and camt.054 (debit/credit notification) with the `add-message` skill, entries for the basic pacs.008 sample. Done when: as T-114, for both messages #agent #stage/2 ✅ 2026-12-07 [PR #88](https://github.com/MaciejSulewski/iso20022-edu/pull/88) (camt.053.001.14 and camt.054.001.14: generated schemas, one synthetic statement and one credit notification with the booked entry of pacs.008-basic, overlays 46 of 46 and 36 of 36, glossary terms `booking-status` and `booking-notification`, changelog entries; codes OPBD, CLBD, BOOK, PMNT, RCDT, ESCT used but not explained (external lists not read); AI-drafted, unreviewed until T-123)
