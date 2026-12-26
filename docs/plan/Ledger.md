@@ -21,6 +21,7 @@ Rules:
 ### Phase 7: mapping
 ### Phase 8: glossary and quiz
 ### Phase 9: hardening
+- [ ] T-149 Shorten CI: run `check:a11y` pages in parallel, same coverage. Done when: the CI `build` job runs clearly faster and still scans every view #agent #phase/9
 ### Stage 2: more messages
 Order: T-112 first, then one message per task with the `add-message` skill (each with a `#me` review task), then the multi-message flows. pacs.002.001.16 and pacs.004.001.15 XSDs are already in `schemas/`.
 
