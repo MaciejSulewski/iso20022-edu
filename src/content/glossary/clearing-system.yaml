@@ -1,0 +1,15 @@
+id: clearing-system
+term: Clearing system
+plain: >-
+  A system shared by many banks that passes payment information between them, often adding many payments together. The money then moves between accounts the banks hold in one place, often at the central bank.
+sources:
+  - title: "How payments work (Sveriges Riksbank)"
+    url: https://www.riksbank.se/en-gb/payments--cash/how-payments-work/
+    retrieved: "2026-12-27"
+related:
+  - settlement
+  - settlement-method
+lesson: settlement-methods
+lastReviewed:
+  date: "2026-12-26"
+  by: Claude (AI-drafted, AI review in T-136; human review pending, T-143)

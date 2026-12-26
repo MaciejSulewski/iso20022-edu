@@ -56,6 +56,8 @@ Passing the instruction is not the same as moving the money. **Settlement** is t
 - `COVE`: settlement happens through a separate cover payment.
 - `CLRG`: settlement happens through a payment clearing system.
 
+[The four settlement methods](../settlement-methods/), in the next module, works through an example of each and shows whose books change.
+
 The group header can also name reimbursement agents (`InstgRmbrsmntAgt` and others), banks through which one party repays the other.
 
 ## Serial and cover

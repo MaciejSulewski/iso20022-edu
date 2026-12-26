@@ -12,6 +12,9 @@ sources:
 related:
   - settlement-method
   - interbank-settlement-date
+  - clearing-system
+  - cover-payment
+lesson: message-is-not-money
 lastReviewed:
   date: "2026-12-26"
   by: Claude (AI-drafted, AI review in T-136; human review pending, T-143)

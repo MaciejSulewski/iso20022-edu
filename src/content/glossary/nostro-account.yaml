@@ -1,0 +1,22 @@
+id: nostro-account
+term: Nostro account
+plain: >-
+  A bank's own money in an account at another bank, seen from the side of the bank that owns the money: "our account with you". The other bank keeps the books and calls the same account a vostro account.
+sources:
+  - title: "European Central Bank: Tenth survey on correspondent banking in euro (February 2017)"
+    url: https://www.ecb.europa.eu/pub/pdf/other/surveycorrespondentbankingineuro201702.en.pdf
+    retrieved: "2026-12-26"
+  - title: "BIS Committee on Payments and Market Infrastructures: Correspondent banking (July 2016)"
+    url: https://www.bis.org/cpmi/publ/d147.htm
+    retrieved: "2026-12-26"
+  - title: "Nostro and vostro accounts (Wikipedia)"
+    url: https://en.wikipedia.org/wiki/Nostro_and_vostro_accounts
+    retrieved: "2026-12-27"
+related:
+  - vostro-account
+  - loro-account
+  - correspondent-bank
+lesson: nostro-vostro-loro
+lastReviewed:
+  date: "2026-12-26"
+  by: Claude (AI-drafted, AI review in T-136; human review pending, T-143)

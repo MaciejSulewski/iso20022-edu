@@ -1,0 +1,15 @@
+id: cover-payment
+term: Cover payment
+plain: >-
+  A transfer between banks that brings the money for a customer payment whose details travel in a separate message. The pacs.008 tells the payee's bank about the payment, and a pacs.009 moves the money through another bank. The pacs.009 can repeat the details of the customer payment in the part shown here.
+message: pacs.009.001.13
+elements:
+  - CdtTrfTxInf/UndrlygCstmrCdtTrf
+related:
+  - settlement-method
+  - settlement
+  - correspondent-bank
+lesson: cover-payments
+lastReviewed:
+  date: "2026-12-26"
+  by: Claude (AI-drafted, AI review in T-136; human review pending, T-143)
