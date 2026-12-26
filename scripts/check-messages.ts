@@ -1,9 +1,9 @@
 // Browser check for the /messages/ index: the list against the YAML (messages with a sample, sorted by id),
-// the Polish fallback, the pacs.002 workspace page it leads to, and the landing page link.
+// the Polish fallback, and the pacs.002 workspace page it leads to.
 // Needs a built dist (npm run build).
 import { readdirSync, readFileSync } from "node:fs";
 import { parse as parseYaml } from "yaml";
-import { chromium, type Page } from "playwright";
+import { chromium } from "playwright";
 import { serveDist, BASE } from "./serve-dist.ts";
 import { throttle, verifying } from "./ui-wait.ts";
 import { parseXml } from "../src/lib/xml-tree.ts";
@@ -93,6 +93,19 @@ try {
       ),
   );
 
+  // 4. the header links the section and marks it: "page" on its own page (4b: "true" below it)
+  const current = (href: string) =>
+    document
+      .querySelector(`header nav a[href="${href}"]`)
+      ?.getAttribute("aria-current") ?? null;
+  await settle(
+    en,
+    `4. the header links ${BASE}messages/ with aria-current="page"`,
+    current,
+    (c) => c === "page",
+    `${BASE}messages/`,
+  );
+
   // 2. the Polish index: same list, English content marked, one fallback notice
   const pl = await open(`${url}pl/messages/`);
   const plUi = JSON.parse(readFileSync("src/i18n/ui.pl.json", "utf8")) as {
@@ -132,6 +145,13 @@ try {
     }),
     (s) => s.h1 === pacs002?.name && !!top && same(s.top, top),
   );
+  await settle(
+    en,
+    `4b. on the ${PACS002} page the header link has aria-current="true"`,
+    current,
+    (c) => c === "true",
+    `${BASE}messages/`,
+  );
   await en.click(`[data-id="${MSGID}"]`);
   await settle(
     en,
@@ -146,16 +166,6 @@ try {
   check(
     en.errors.length === 0,
     `3c. no console or page errors (${en.errors.join(" | ")})`,
-  );
-
-  // 4. the landing page links the index
-  const home: Page = await open(url);
-  await settle(
-    home,
-    `4. the landing page links ${BASE}messages/`,
-    (href) => !!document.querySelector(`main a[href="${href}"]`),
-    (s) => s,
-    `${BASE}messages/`,
   );
 } finally {
   await browser.close();

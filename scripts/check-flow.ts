@@ -342,27 +342,10 @@ try {
     );
   }
 
-  // Start here step 4 offers "Open step" to the flow page; lesson 4 links it
-  const home = await open(1280, url);
-  await settle(
-    home,
-    "Start here step 4 shows Open step linking the flow page",
-    () =>
-      [...document.querySelectorAll("#step-flow ~ div a")].map((a) => ({
-        text: a.textContent,
-        path: (a as HTMLAnchorElement).pathname,
-      })),
-    (links) =>
-      links.some(
-        (l) =>
-          l.text?.includes("Open step") &&
-          l.path === `${BASE}flows/pacs.008-agent-chain/`,
-      ),
-  );
   const lesson = await open(1280, `${url}lessons/follow-the-flow/`);
   await settle(
     lesson,
-    "lesson 4 links the flow page and no longer says Coming soon",
+    "lesson follow-the-flow links the flow page and no longer says Coming soon",
     () => ({
       links: [...document.querySelectorAll(".lesson a")].map(
         (a) => (a as HTMLAnchorElement).pathname,
@@ -372,6 +355,16 @@ try {
         ?.textContent?.includes("oming soon"),
     }),
     (x) => x.links.includes(`${BASE}flows/pacs.008-agent-chain/`) && !x.soon,
+  );
+  await settle(
+    lesson,
+    "lesson follow-the-flow: one Open the flow tool link, to the flow page",
+    () =>
+      [...document.querySelectorAll("article > p > a")]
+        .filter((a) => a.textContent?.trim() === "Open the flow")
+        .map((a) => (a as HTMLAnchorElement).pathname),
+    (hrefs) =>
+      hrefs.length === 1 && hrefs[0] === `${BASE}flows/pacs.008-agent-chain/`,
   );
 
   // Ctrl+K finds the flow page

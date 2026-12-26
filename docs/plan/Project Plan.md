@@ -1,7 +1,7 @@
 # ISO 20022 Learning Site — Design & Plan
 
 ## Context
-Personal, public, non-affiliated project: a static interactive site teaching ISO 20022 (bank payments) to new bank staff/analysts who know payments but not MX messages. Built over multiple sessions.
+Personal, public, non-affiliated project: a static interactive site teaching ISO 20022 (bank payments) to someone starting from zero, who knows neither ISO 20022 nor how banks pay each other; a reader who knows payments can skip a module ([[ADR-023 Course in modules]]). Built over multiple sessions.
 
 Decisions made:
 - **Stage 1 scope: pacs.008 only.** Other messages come in Stage 2.
@@ -11,7 +11,7 @@ Decisions made:
 - **GitHub Pages** hosting.
 - **Licences:** code MIT, own content CC BY 4.0, disclaimer "educational, not affiliated with ISO/Swift".
 - **Reviewer:** the user does the subject-matter review; Claude merges its own PRs under the rule in [[ADR-020 Delegated merging and session loop]].
-- Every decision has an ADR in `decisions/` (ADR-001 to ADR-020), listed in [[Ledger]] under Decisions.
+- Every decision has an ADR in `decisions/` (ADR-001 to ADR-023), listed in [[Ledger]] under Decisions.
 
 Repo: `MaciejSulewski/iso20022-edu` on GitHub (Phase 0 is done). Plans and docs are managed in **Obsidian**, with `iso20022-edu/docs/` as the vault.
 
@@ -51,15 +51,16 @@ iso20022-edu/
       quizzes/*.yaml            # [[ADR-019 Quiz as YAML content]]
     lib/                        # unit-tested: resolver, schema-tree, xml-tree, xml-view, tree-view, workspace, palette,
                                 # flow, glossary, quiz (score), content-schemas, lessons (locale resolver with English fallback);
-                                # also lesson-tools (Start-here tools), reveal (DOM)
+                                # also course (modules and what comes next, build time only), progress (finished lessons in localStorage),
+                                # nav (header section of a path), lesson-tools (a lesson's tool link), reveal (DOM)
     components/                 # Preact islands: Workspace (owns selection, hash and details; ADR-014) with
                                 # AnnotatedXml, SchemaTree, ElementPanel; Palette (Ctrl+K on every page, ADR-015);
-                                # FlowPlayer; Quiz; StartHere; FallbackNotice.astro (pl pages with English content).
+                                # FlowPlayer; Quiz; Course (home page modules and progress); FallbackNotice.astro (pl pages with English content).
                                 # ui/: Button, Badge (.astro), Tabs, Sheet, ThemeToggle
     i18n/ui.en.json, ui.pl.json # all UI text goes through t(key, locale); pl has every en key (t.test.ts)
     i18n/t.ts, i18n/locale.ts   # t(); Locale, localeFromParam, pageBase (page-link prefix), switchHref
-    layouts/Base.astro          # header (language switch, hreflang), palette, footer with disclaimer and licences
-    pages/[...lang]/            # every page twice, at / (en) and /pl/: index (Start here), messages/ (index), messages/[id]/[...sample]
+    layouts/Base.astro          # header (navigation, language switch, hreflang), palette, footer with disclaimer and licences
+    pages/[...lang]/            # every page twice, at / (en) and /pl/: index (the course), messages/ (index), messages/[id]/[...sample]
                                 # (the workspace), lessons/, flows/[id], mappings/[id] (static), glossary/ (static), quiz/[id],
                                 # changelog/, dev/ui (primitives showcase, English only)
     pages/                      # 404 (English only),
@@ -140,7 +141,7 @@ Visual and UX principles are in section 4a ([[ADR-010 UX direction]]).
 With scope cut to pacs.008, the effort goes into depth and experience. See [[ADR-010 UX direction]].
 - **Style:** clean docs-style, content first. Sans body, mono XML, one accent colour. Light and dark follow the system, with a toggle. WCAG AA contrast.
 - **XML colour system:** mandatory, optional, choice and repeating elements have distinct badges. A legend is always visible. Never colour alone: each state also has an icon and a label.
-- **Landing page:** what pacs.008 is and a "Start here" guided path of 5 to 6 steps (lesson, annotated XML, tree, flow, mapping, quiz). Progress is kept in `localStorage`.
+- **Landing page:** what ISO 20022 is and the course in modules, each with its question, lessons and quiz. Lessons lead to one another; progress per lesson is kept in `localStorage` ([[ADR-023 Course in modules]]).
 - **Workspace (desktop):** resizable split panes XML | tree | details. On mobile: one pane with tabs plus the bottom sheet. Beginner mode hides optional, unannotated branches; full mode shows everything.
 - **Hover previews:** desktop hover (mobile tap) shows name, mandatory badge and a one-line explanation. A click opens the full ElementPanel. Deep links stay.
 - **Ctrl+K palette:** jump to elements (tag or ISO name), glossary terms and lessons. Keyboard first.
@@ -175,6 +176,8 @@ Status: Phases 0 to 8 are done; Phase 9 is in progress (T-100). See [[Ledger]].
 - Add messages: pacs.002, pacs.004, camt.056 (+ camt.029), pain.001, camt.053, camt.054. Each one is new XSD import + overlay + sample.
 - Multi-message flows: rejection, return, cancellation, statements.
 - Polish locale.
+
+**Stage 3: course for beginners** ([[2026-12-26-course-design]], [[ADR-023 Course in modules]]): the course skeleton, new modules, the payment map on the Messages page, pacs.009 and cover samples, Polish lessons. Tasks are in the [[Ledger]] Stage 3 section.
 
 ## 6. Questions (all answered)
 1. **Exact version:** pacs.008.001.14 (T-030, T-104, [[sources]]). Keeping .08 as well is not planned unless the owner asks.

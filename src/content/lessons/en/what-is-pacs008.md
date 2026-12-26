@@ -1,7 +1,7 @@
 ---
 title: What is pacs.008?
 summary: pacs.008 is the message one bank sends to the next bank to carry a customer's payment on.
-step: lesson
+module: payment
 order: 1
 message: pacs.008.001.14
 relatedElements:
@@ -65,7 +65,7 @@ A customer does not normally send pacs.008. They give their instruction to their
 
 ## Where MT 103 fits
 
-MT 103 is a Swift MT message for a customer payment. Citi calls pacs.008 the equivalent of the MT 103, and the Bank of England's handbook lists the MT 103 "Customer Transfer" next to pacs.008. Lesson 5 compares the two in more detail.
+MT 103 is a Swift MT message for a customer payment. Citi calls pacs.008 the equivalent of the MT 103, and the Bank of England's handbook lists the MT 103 "Customer Transfer" next to pacs.008. [From MT 103 to pacs.008](../from-mt103/) compares the two in more detail.
 
 ## Check your understanding
 

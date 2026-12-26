@@ -8,9 +8,17 @@ import { throttle, verifying } from "./ui-wait.ts";
 
 const PL = `${BASE}pl/`;
 const ui = JSON.parse(readFileSync("src/i18n/ui.pl.json", "utf8")) as Record<
-  "lang.fallback" | "home.start.title",
+  | "lang.fallback"
+  | "home.title"
+  | "nav.course"
+  | "nav.messages"
+  | "nav.flows"
+  | "nav.glossary",
   string
 >;
+const en_ui = JSON.parse(
+  readFileSync("src/i18n/ui.en.json", "utf8"),
+) as typeof ui;
 const title = (lang: string, slug: string) =>
   (
     parseYaml(
@@ -154,10 +162,50 @@ try {
   const c = await open(PL);
   await settle(
     c,
-    `7. /pl/ shows the Start here heading "${ui["home.start.title"]}"`,
-    () => document.querySelector("main h2")?.textContent?.trim() ?? "",
-    (h) => h === ui["home.start.title"],
+    `7. /pl/ shows the h1 "${ui["home.title"]}"`,
+    () => document.querySelector("main h1")?.textContent?.trim() ?? "",
+    (h) => h === ui["home.title"],
   );
+
+  // 8. the header navigation on a phone: all four links on screen, no sideways scroll
+  for (const [home, strings] of [
+    [BASE, en_ui],
+    [PL, ui],
+  ] as const) {
+    const want = (["course", "messages", "flows", "glossary"] as const).map(
+      (id) =>
+        `${strings[`nav.${id}`]} ${home}${id === "course" ? "" : `${id}/`}`,
+    );
+    const m = await (
+      await browser.newContext({ viewport: { width: 375, height: 800 } })
+    ).newPage();
+    await throttle(m);
+    await m.goto(origin + home, { waitUntil: "networkidle" });
+    await settle(
+      m,
+      `8. ${home} at 375 px: the header shows ${want.join(", ")}; no sideways scroll`,
+      () => ({
+        wide:
+          document.documentElement.scrollWidth -
+          document.documentElement.clientWidth,
+        visible: [
+          ...document.querySelectorAll<HTMLAnchorElement>("header nav a"),
+        ]
+          .filter((a) => {
+            const r = a.getBoundingClientRect();
+            return (
+              a.checkVisibility() &&
+              r.width > 0 &&
+              r.left >= 0 &&
+              r.right <= document.documentElement.clientWidth
+            );
+          })
+          .map((a) => `${a.textContent?.trim()} ${a.pathname}`),
+      }),
+      (s) => s.wide <= 0 && JSON.stringify(s.visible) === JSON.stringify(want),
+    );
+    await m.context().close();
+  }
 } finally {
   await browser.close();
   server.close();

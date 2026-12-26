@@ -1,9 +1,12 @@
 ---
 title: Following a payment from bank to bank
 summary: How one customer payment crosses several banks, which references change at each step and which one stays, and what settlement means.
-step: flow
-order: 4
+module: payment
+order: 2
 message: pacs.008.001.14
+tool:
+  kind: flow
+  id: pacs.008-agent-chain
 relatedElements:
   - GrpHdr/MsgId
   - CdtTrfTxInf/PmtId/EndToEndId

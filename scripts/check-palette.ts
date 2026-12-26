@@ -377,7 +377,7 @@ try {
         document.querySelector("dialog[data-palette]") as HTMLDialogElement
       ).open,
       hash: location.hash,
-      marked: document.querySelectorAll("[aria-current='true']").length,
+      marked: document.querySelectorAll("main [aria-current='true']").length,
     }),
     (s) => !s.open && s.hash === `#${E2E}` && s.marked === 1,
   );

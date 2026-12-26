@@ -3,54 +3,67 @@ import FallbackNotice from "../../../components/FallbackNotice.astro";
 import { getCollection, render } from "astro:content";
 import Base from "../../../layouts/Base.astro";
 import { toolLabelKey, toolPath } from "../../../lib/lesson-tools";
-import { STEPS } from "../../../lib/content-schemas";
+import { afterLesson, buildCourse } from "../../../lib/course";
 import { resolveLessons } from "../../../lib/lessons";
-import { t } from "../../../i18n/t";
+import { t, type UiKey } from "../../../i18n/t";
 import { localeFromParam, pageBase } from "../../../i18n/locale";
 
 export async function getStaticPaths() {
   const all = await getCollection("lessons");
+  const quizzes = await getCollection("quizzes");
   return [undefined, "pl"].flatMap((lang) => {
     const lessons = resolveLessons(all, localeFromParam(lang));
-    return lessons.map((lesson, i) => ({
-      params: { lang, slug: lesson.slug },
-      props: { lesson, prev: lessons[i - 1], next: lessons[i + 1] },
-    }));
+    const course = buildCourse(lessons, quizzes);
+    return lessons.map((lesson, i) => {
+      const module = course.find((m) => m.lessons.includes(lesson))!;
+      const next = afterLesson(course, lesson.slug);
+      return {
+        params: { lang, slug: lesson.slug },
+        props: {
+          lesson,
+          prev: lessons[i - 1],
+          next,
+          nextLesson:
+            next.kind === "lesson"
+              ? lessons.find((l) => l.slug === next.slug)
+              : undefined,
+          moduleId: module.id,
+          n: module.lessons.indexOf(lesson) + 1,
+          total: module.lessons.length,
+        },
+      };
+    });
   });
 }
 
-const { lesson, prev, next } = Astro.props;
+const { lesson, prev, next, nextLesson, moduleId, n, total } = Astro.props;
 const { Content } = await render(lesson.entry);
-const { title, summary, step, order, message, relatedElements, sources } =
+const { title, summary, message, tool, relatedElements, sources } =
   lesson.entry.data;
 const locale = localeFromParam(Astro.params.lang);
 const pages = pageBase(locale);
 // lang="en" only where a Polish page shows an English fallback
 const langOf = (l: { fallback: boolean } | undefined) =>
   locale !== "en" && l?.fallback ? "en" : undefined;
-const ref = (e: { id: string; data: { message: string; lesson: string } }) => ({
-  id: e.id,
-  message: e.data.message,
-  lesson: e.data.lesson,
-});
-const toolRel = toolPath(
-  { slug: lesson.slug, step, message },
-  {
-    flows: (await getCollection("flows")).map(ref),
-    mappings: (await getCollection("mappings")).map(ref),
-    quizzes: (await getCollection("quizzes")).map(ref),
-  },
+const forward =
+  next.kind === "lesson"
+    ? `${pages}lessons/${next.slug}/`
+    : next.kind === "quiz"
+      ? `${pages}quiz/${next.id}/`
+      : pages;
+const [doneBefore, doneAfter] = t("lesson.done.lesson", locale).split(
+  "{title}",
 );
-const tool = toolRel && pages + toolRel;
 ---
 
 <Base locale={locale} title={title} description={summary}>
   <article class="mx-auto max-w-2xl px-4">
     {langOf(lesson) && <FallbackNotice locale={locale} />}
     <p class="text-sm text-muted">
-      {t("lesson.step", locale)
-        .replace("{n}", String(order))
-        .replace("{total}", String(STEPS.length))}
+      {t("lesson.position", locale)
+        .replace("{module}", t(`course.${moduleId}.title` as UiKey, locale))
+        .replace("{n}", String(n))
+        .replace("{total}", String(total))}
     </p>
     <h1 class="mt-1 text-3xl leading-tight font-bold" lang={langOf(lesson)}>
       {title}
@@ -88,7 +101,9 @@ const tool = toolRel && pages + toolRel;
 
     {tool && (
       <p class="mt-6">
-        <a href={tool}>{t(toolLabelKey(step), locale)}</a>
+        <a href={pages + toolPath(tool)}>
+          {t(toolLabelKey(tool.kind), locale)}
+        </a>
       </p>
     )}
 
@@ -122,15 +137,32 @@ const tool = toolRel && pages + toolRel;
       ) : (
         <span />
       )}
-      {next && (
-        <a href={`${pages}lessons/${next.slug}/`} rel="next">
-          {t("lesson.next", locale)}:{" "}
-          <span lang={langOf(next)}>{next.entry.data.title}</span>
-        </a>
-      )}
+      <a
+        href={forward}
+        rel={next.kind === "end" ? undefined : "next"}
+        data-done={lesson.slug}
+      >
+        {nextLesson ? (
+          <>
+            {doneBefore}
+            <span lang={langOf(nextLesson)}>{nextLesson.entry.data.title}</span>
+            {doneAfter}
+          </>
+        ) : (
+          t(`lesson.done.${next.kind}` as UiKey, locale)
+        )}
+      </a>
     </nav>
     <p class="mt-4">
       <a href={`${pages}lessons/`}>{t("lesson.all", locale)}</a>
     </p>
   </article>
 </Base>
+
+<script>
+  import { markDone } from "../../../lib/progress";
+
+  // no preventDefault: the link navigates (or opens a tab) as usual
+  const forward = document.querySelector<HTMLElement>("a[data-done]");
+  forward?.addEventListener("click", () => markDone(forward.dataset.done!));
+</script>

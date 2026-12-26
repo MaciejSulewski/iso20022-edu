@@ -12,7 +12,7 @@ import {
   MessageSchema,
   QuizSchema,
   SampleSchema,
-  STEPS,
+  type ModuleId,
 } from "../src/lib/content-schemas.ts";
 import { resolvePath } from "../src/lib/resolver.ts";
 import { elementPaths, parseXml } from "../src/lib/xml-tree.ts";
@@ -33,8 +33,6 @@ export type Input = {
   glossary?: File[];
   quizzes?: File[];
   changelog?: File[];
-  /** Turn "a step has no lesson" from a report into an error (on once all six lessons exist). */
-  requireAllSteps?: boolean;
 };
 
 export function checkContent({
@@ -49,7 +47,6 @@ export function checkContent({
   glossary = [],
   quizzes = [],
   changelog = [],
-  requireAllSteps = false,
 }: Input) {
   const errors: string[] = [];
   const ids = new Set<string>();
@@ -169,26 +166,34 @@ export function checkContent({
     }
   }
 
-  const byStep = new Map<string, string>();
-  const byOrder = new Map<number, string>();
+  const toolIds = {
+    message: ids,
+    flow: new Set(flows.map((f) => (f.data as { id?: string }).id)),
+    mapping: new Set(mappings.map((f) => (f.data as { id?: string }).id)),
+  };
+  // module -> order -> file name
+  const places = new Map<ModuleId, Map<number, string>>();
+  const moduleOrders = new Map<ModuleId, number[]>();
   for (const f of lessons) {
     const l = parsed(f, LessonSchema);
     if (!l) continue;
-    const used = byStep.get(l.step);
+    const taken =
+      places.get(l.module) ?? places.set(l.module, new Map()).get(l.module)!;
+    const used = taken.get(l.order);
     if (used)
-      errors.push(`${f.name}: step "${l.step}" is already used by ${used}`);
-    else byStep.set(l.step, f.name);
-    const usedOrder = byOrder.get(l.order);
-    if (usedOrder)
       errors.push(
-        `${f.name}: order ${l.order} is already used by ${usedOrder}`,
+        `${f.name}: ${l.module} ${l.order} is already used by ${used}`,
       );
-    else byOrder.set(l.order, f.name);
-    const pos = STEPS.indexOf(l.step) + 1;
-    if (l.order !== pos)
+    else taken.set(l.order, f.name);
+    moduleOrders.set(l.module, [
+      ...(moduleOrders.get(l.module) ?? []),
+      l.order,
+    ]);
+    if (l.tool && !toolIds[l.tool.kind].has(l.tool.id))
       errors.push(
-        `${f.name}: order ${l.order} does not match: step "${l.step}" is position ${pos}`,
+        `${f.name}: tool ${l.tool.kind} "${l.tool.id}" does not exist`,
       );
+    if (!l.message) continue;
     if (!ids.has(l.message)) {
       errors.push(
         `${f.name}: message "${l.message}" is not a known message id`,
@@ -203,6 +208,13 @@ export function checkContent({
           `${f.name}: relatedElements "${p}" does not resolve in ${schema.id}`,
         );
   }
+  for (const [module, found] of moduleOrders) {
+    found.sort((a, b) => a - b);
+    if (found.some((o, i) => o !== i + 1))
+      errors.push(
+        `module "${module}": orders must run 1 to ${found.length}, found ${found.join(", ")}`,
+      );
+  }
   for (const f of plLessons) {
     const slug = f.name.replace(/\.md$/, "");
     const twin = lessons.find((e) => e.name === f.name);
@@ -213,14 +225,16 @@ export function checkContent({
     const pl = parsed({ ...f, name: `pl/${f.name}` }, LessonSchema);
     const en = LessonSchema.safeParse(twin.data).data;
     if (!pl || !en) continue;
-    for (const k of ["message", "step", "order", "relatedElements"] as const)
+    for (const k of [
+      "module",
+      "order",
+      "message",
+      "tool",
+      "relatedElements",
+    ] as const)
       if (JSON.stringify(pl[k]) !== JSON.stringify(en[k]))
         errors.push(`Polish lesson ${slug} differs from English in ${k}`);
   }
-  const missingSteps = STEPS.filter((s) => !byStep.has(s));
-  if (requireAllSteps)
-    for (const s of missingSteps) errors.push(`step "${s}" has no lesson`);
-
   const lessonIds = new Set(lessons.map((l) => l.name.replace(/\.md$/, "")));
   for (const f of flows) {
     const fl = parsed(f, FlowSchema);
@@ -406,13 +420,20 @@ export function checkContent({
     }
   }
 
+  const quizByModule = new Map<ModuleId, string>();
   for (const f of quizzes) {
     const q = parsed(f, QuizSchema);
     if (!q) continue;
     idMatches(f, q.id);
-    const schema = schemaFor(f, q.message);
-    if (!lessonIds.has(q.lesson))
-      errors.push(`${f.name}: lesson "${q.lesson}" is not a lesson id`);
+    const schema = q.message ? schemaFor(f, q.message) : undefined;
+    const other = quizByModule.get(q.module);
+    if (other)
+      errors.push(
+        `${f.name}: module "${q.module}" already has quiz "${other}"`,
+      );
+    else quizByModule.set(q.module, q.id);
+    if (!places.has(q.module))
+      errors.push(`${f.name}: module "${q.module}" has no lesson`);
     const seenIds = new Set<string>();
     q.questions.forEach((qn, n) => {
       const where = `question ${n + 1} "${qn.id}"`;
@@ -482,7 +503,10 @@ export function checkContent({
   return {
     errors,
     coverage,
-    lessons: { count: byStep.size, missingSteps },
+    lessons: {
+      count: [...places.values()].reduce((n, m) => n + m.size, 0),
+      modules: places.size,
+    },
     flows: flows.length,
     mappings: mappings.length,
     glossary: glossary.length,
@@ -573,7 +597,6 @@ if (import.meta.main) {
     glossary: load("glossary"),
     quizzes: load("quizzes"),
     changelog: load("changelog"),
-    requireAllSteps: true,
   });
   for (const c of coverage)
     console.log(
@@ -584,7 +607,7 @@ if (import.meta.main) {
   console.log(`Glossary: ${glossaryCount}`);
   console.log(`Quizzes: ${quizCount}`);
   console.log(`Changelog: ${changelogCount}`);
-  console.log(`Lessons: ${lessonInfo.count} of ${STEPS.length} steps`);
+  console.log(`Lessons: ${lessonInfo.count} in ${lessonInfo.modules} modules`);
   const annotationData = load("annotations").map(
     (f) => f.data as { message?: string; byType?: object },
   );

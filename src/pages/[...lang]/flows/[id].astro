@@ -92,9 +92,7 @@ const labels = {
 
     <p class="mt-10">
       <a href={`${pages}lessons/${lesson}/`}>
-        {t("flow.lesson", locale)
-          .replace("{n}", String(lessonEntry.data.order))
-          .replace("{title}", lessonEntry.data.title)}
+        {t("flow.lesson", locale).replace("{title}", lessonEntry.data.title)}
       </a>
     </p>
 

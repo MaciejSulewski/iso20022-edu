@@ -2,6 +2,7 @@
 import FallbackNotice from "../../../components/FallbackNotice.astro";
 import { getCollection } from "astro:content";
 import { resolveLessons } from "../../../lib/lessons";
+import { afterQuiz, buildCourse } from "../../../lib/course";
 import Base from "../../../layouts/Base.astro";
 import Quiz from "../../../components/Quiz";
 import { t } from "../../../i18n/t";
@@ -15,7 +16,7 @@ export async function getStaticPaths() {
 }
 
 const { quiz } = Astro.props;
-const { title, summary, message, lesson } = quiz.data;
+const { title, summary, message, module } = quiz.data;
 const locale = localeFromParam(Astro.params.lang);
 const pages = pageBase(locale);
 // English-only content on a Polish page
@@ -23,17 +24,23 @@ const en = locale === "en" ? undefined : "en";
 const lessons = resolveLessons(await getCollection("lessons"), locale);
 const lessonBySlug = (slug: string) =>
   lessons.find((l) => l.slug === slug)?.entry;
-const lessonLink = (id: string, key: "quiz.lesson" | "quiz.back") => {
+const lessonLink = (id: string) => {
   const entry = lessonBySlug(id);
   if (!entry) throw new Error(`Lesson "${id}" missing for quiz ${quiz.id}`);
   return {
     href: `${pages}lessons/${id}/`,
-    text: t(key, locale)
-      .replace("{n}", String(entry.data.order))
-      .replace("{title}", entry.data.title),
+    text: t("quiz.lesson", locale).replace("{title}", entry.data.title),
   };
 };
-const back = lessonLink(lesson, "quiz.back");
+const next = afterQuiz(
+  buildCourse(lessons, await getCollection("quizzes")),
+  quiz.id,
+);
+const nextLesson =
+  next.kind === "lesson"
+    ? lessons.find((l) => l.slug === next.slug)
+    : undefined;
+const [nextBefore, nextAfter] = t("quiz.next", locale).split("{title}");
 const questions = quiz.data.questions.map((q) => ({
   id: q.id,
   prompt: q.prompt,
@@ -41,7 +48,7 @@ const questions = quiz.data.questions.map((q) => ({
   answer: q.answer,
   explanation: q.explanation,
   elements: q.elements,
-  lesson: q.lesson ? lessonLink(q.lesson, "quiz.lesson") : undefined,
+  lesson: q.lesson ? lessonLink(q.lesson) : undefined,
 }));
 const labels = {
   form: t("quiz.form", locale),
@@ -75,12 +82,21 @@ const labels = {
         client:load
         questions={questions}
         labels={labels}
-        elementBase={`${pages}messages/${message}/`}
+        elementBase={message ? `${pages}messages/${message}/` : ""}
       />
     </div>
 
-    <p class="mt-10">
-      <a href={back.href}>{back.text}</a>
+    <p class="mt-10 flex flex-wrap gap-x-6 gap-y-2">
+      {nextLesson && (
+        <a href={`${pages}lessons/${nextLesson.slug}/`} rel="next">
+          {nextBefore}
+          <span lang={nextLesson.fallback ? en : undefined}>
+            {nextLesson.entry.data.title}
+          </span>
+          {nextAfter}
+        </a>
+      )}
+      <a href={`${pages}#module-${module}`}>{t("quiz.course", locale)}</a>
     </p>
     <p class="mt-10 border-t border-line pt-4">
       <a href={`${pages}lessons/`}>{t("lesson.all", locale)}</a>

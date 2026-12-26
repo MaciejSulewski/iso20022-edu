@@ -2,7 +2,6 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import type { Schema } from "./schema-model.ts";
-import { STEPS } from "../src/lib/content-schemas.ts";
 import { checkContent, sharedTypes, type Input } from "./check-content.ts";
 
 const schema: Schema = JSON.parse(
@@ -213,13 +212,14 @@ test("two samples of one message with the same order fail", () => {
   assert.doesNotMatch(errs(i), /same order/);
 });
 
-const lessonFile = (name: string, step: string, order: number) => ({
+const lessonFile = (name: string, module: string, order: number) => ({
   name,
   data: {
     title: "T",
-    message: id,
+    message: id as string | undefined,
+    tool: undefined as { kind: string; id: string } | undefined,
     summary: "S",
-    step,
+    module,
     order,
     relatedElements: ["GrpHdr/MsgId"],
     sources: [
@@ -234,75 +234,86 @@ const withLessons = (...l: ReturnType<typeof lessonFile>[]) => ({
 });
 
 test("clean lessons pass and are counted", () => {
-  const r = checkContent(withLessons(lessonFile("a.md", "lesson", 1)));
+  const r = checkContent(
+    withLessons(
+      lessonFile("a.md", "money", 1),
+      lessonFile("b.md", "money", 2),
+      lessonFile("c.md", "mt", 1),
+    ),
+  );
   assert.deepEqual(r.errors, []);
-  assert.deepEqual(r.lessons, { count: 1, missingSteps: STEPS.slice(1) });
+  assert.deepEqual(r.lessons, { count: 3, modules: 2 });
 });
 
 test("lesson with bad front matter fails", () => {
-  const l = lessonFile("a.md", "lesson", 1);
+  const l = lessonFile("a.md", "money", 1);
   (l.data as { sources: unknown[] }).sources = [];
   assert.match(errs(withLessons(l)), /a\.md/);
 });
 
-test("two lessons for one step count as one step", () => {
+test("two lessons at one position in a module fail", () => {
   const i = withLessons(
-    lessonFile("a.md", "lesson", 1),
-    lessonFile("b.md", "lesson", 2),
+    lessonFile("a.md", "money", 1),
+    lessonFile("b.md", "money", 1),
   );
-  assert.match(errs(i), /b\.md: step "lesson" is already used by a\.md/);
-  assert.equal(checkContent(i).lessons.count, 1);
+  assert.match(errs(i), /b\.md: money 1 is already used by a\.md/);
 });
 
-test("two lessons with one order fail", () => {
+test("orders in a module must be contiguous", () => {
   const i = withLessons(
-    lessonFile("a.md", "lesson", 1),
-    lessonFile("b.md", "xml", 1),
+    lessonFile("a.md", "money", 1),
+    lessonFile("b.md", "money", 3),
   );
-  assert.match(errs(i), /b\.md: order 1 is already used by a\.md/);
+  assert.match(errs(i), /module "money": orders must run 1 to 2, found 1, 3/);
 });
 
-test("order must equal the step position", () => {
-  const i = withLessons(lessonFile("a.md", "xml", 3));
-  assert.match(errs(i), /a\.md: order 3 .* step "xml" is position 2/);
+test("a lesson's tool must exist", () => {
+  const l = lessonFile("a.md", "money", 1);
+  l.data.tool = { kind: "flow", id: "nope" };
+  assert.match(errs(withLessons(l)), /a\.md: tool flow "nope" does not exist/);
+  l.data.tool = { kind: "message", id };
+  assert.deepEqual(checkContent(withLessons(l)).errors, []);
 });
 
 test("related element that does not resolve fails", () => {
-  const l = lessonFile("a.md", "lesson", 1);
+  const l = lessonFile("a.md", "money", 1);
   l.data.relatedElements = ["GrpHdr/Nope"];
   assert.match(errs(withLessons(l)), /a\.md: relatedElements "GrpHdr\/Nope"/);
 });
 
-test("a step without a lesson is an error only when required", () => {
-  const i = withLessons(lessonFile("a.md", "lesson", 1));
-  assert.doesNotMatch(errs(i), /no lesson/);
-  assert.match(
-    errs({ ...i, requireAllSteps: true }),
-    /step "xml" has no lesson/,
-  );
-});
-
 test("a Polish lesson needs an English twin", () => {
   const i = {
-    ...withLessons(lessonFile("a.md", "lesson", 1)),
-    plLessons: [lessonFile("b.md", "lesson", 1)],
+    ...withLessons(lessonFile("a.md", "money", 1)),
+    plLessons: [lessonFile("b.md", "money", 1)],
   };
   assert.match(errs(i), /Polish lesson b has no English twin/);
 });
 
-test("a Polish lesson must keep its twin's order", () => {
-  const i = {
-    ...withLessons(lessonFile("a.md", "lesson", 1)),
-    plLessons: [lessonFile("a.md", "lesson", 2)],
-  };
-  assert.match(errs(i), /Polish lesson a differs from English in order/);
-});
+for (const [field, edit] of [
+  ["module", (d) => (d.module = "why")],
+  ["order", (d) => (d.order = 2)],
+  ["message", (d) => (d.message = "pacs.002.001.16")],
+  ["tool", (d) => (d.tool = { kind: "message", id })],
+  ["relatedElements", (d) => (d.relatedElements = [])],
+] as [string, (d: ReturnType<typeof lessonFile>["data"]) => void][])
+  test(`a Polish lesson must keep its twin's ${field}`, () => {
+    const pl = lessonFile("a.md", "money", 1);
+    edit(pl.data);
+    const i = {
+      ...withLessons(lessonFile("a.md", "money", 1)),
+      plLessons: [pl],
+    };
+    assert.match(
+      errs(i),
+      new RegExp(`Polish lesson a differs from English in ${field}`),
+    );
+  });
 
-test("a Polish lesson with the same step, order and relatedElements passes", () => {
-  const pl = lessonFile("a.md", "lesson", 1);
+test("a Polish lesson with the same position and references passes", () => {
+  const pl = lessonFile("a.md", "money", 1);
   pl.data.title = "Polski tytuł";
   const i = {
-    ...withLessons(lessonFile("a.md", "lesson", 1)),
+    ...withLessons(lessonFile("a.md", "money", 1)),
     plLessons: [pl],
   };
   assert.deepEqual(checkContent(i).errors, []);
@@ -352,7 +363,7 @@ const withFlow = (edit?: (d: FlowData) => void) => {
   edit?.(f.data);
   return {
     ...base(),
-    lessons: [lessonFile("l.md", "lesson", 1)],
+    lessons: [lessonFile("l.md", "money", 1)],
     flows: [f],
   };
 };
@@ -494,7 +505,7 @@ const withMapping = (edit?: (d: MappingData) => void) => {
   edit?.(f.data);
   return {
     ...base(),
-    lessons: [lessonFile("l.md", "lesson", 1)],
+    lessons: [lessonFile("l.md", "money", 1)],
     mappings: [f],
   };
 };
@@ -614,7 +625,7 @@ const withGlossary = (edit?: (a: TermFile, b: TermFile) => void) => {
   edit?.(a, b);
   return {
     ...base(),
-    lessons: [lessonFile("l.md", "lesson", 1)],
+    lessons: [lessonFile("l.md", "money", 1)],
     glossary: [a, b],
   };
 };
@@ -711,14 +722,14 @@ const withQuiz = (
     message: id,
     title: "T",
     summary: "S",
-    lesson: "l",
+    module: "money",
     lastReviewed: { date: "2026-11-23", by: "u" },
     questions: [quizQ(1, 0), quizQ(2, 1), quizQ(3, 2)],
   };
   edit?.(data);
   return {
     ...base(),
-    lessons: [lessonFile("l.md", "lesson", 1)],
+    lessons: [lessonFile("l.md", "money", 1)],
     quizzes: [{ name: "z.yaml", data }],
   };
 };
@@ -748,10 +759,7 @@ test("quiz message must have a schema", () => {
   assert.match(errs(i), /z.yaml: no schema for message "pacs.009.001.10"/);
 });
 
-test("quiz lesson and question lesson must exist", () => {
-  const i = withQuiz();
-  (i.quizzes[0]!.data as { lesson: string }).lesson = "nope";
-  assert.match(errs(i), /z.yaml: lesson "nope" is not a lesson id/);
+test("a question's lesson must exist", () => {
   assert.match(
     errs(withQuiz((q) => (q.questions[1]!.lesson = "nope"))),
     /z.yaml: question 2 "q2": lesson "nope" is not a lesson id/,
@@ -760,6 +768,21 @@ test("quiz lesson and question lesson must exist", () => {
     checkContent(withQuiz((q) => (q.questions[1]!.lesson = undefined))).errors,
     [],
   );
+});
+
+test("a module has one quiz at most", () => {
+  const i = withQuiz();
+  const second = structuredClone(i.quizzes![0]!);
+  (second.data as { id: string }).id = "y";
+  second.name = "y.yaml";
+  i.quizzes!.push(second);
+  assert.match(errs(i), /module "money" already has quiz/);
+});
+
+test("a quiz needs a module with a lesson", () => {
+  const i = withQuiz();
+  (i.quizzes![0]!.data as { module: string }).module = "mt";
+  assert.match(errs(i), /module "mt" has no lesson/);
 });
 
 test("quiz element that does not resolve fails", () => {
@@ -1003,7 +1026,7 @@ test("a known message without a schema is an error", () => {
 });
 
 test("lesson relatedElements resolve in the lesson's message", () => {
-  const l = lessonFile("a.md", "lesson", 1);
+  const l = lessonFile("a.md", "money", 1);
   l.data.message = id2;
   const i = { ...withSecond(), lessons: [l] };
   assert.deepEqual(checkContent(i).errors, []);
@@ -1020,12 +1043,12 @@ test("lesson relatedElements resolve in the lesson's message", () => {
 });
 
 test("a Polish lesson must name the same message as its twin", () => {
-  const pl = lessonFile("a.md", "lesson", 1);
+  const pl = lessonFile("a.md", "money", 1);
   pl.data.message = id2;
   pl.data.relatedElements = ["GrpHdr/MsgId"];
   const i = {
     ...withSecond(),
-    lessons: [lessonFile("a.md", "lesson", 1)],
+    lessons: [lessonFile("a.md", "money", 1)],
     plLessons: [pl],
   };
   assert.match(errs(i), /Polish lesson a differs from English in message/);

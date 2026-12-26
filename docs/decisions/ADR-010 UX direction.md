@@ -15,3 +15,5 @@ date: 2026-11-21
 **Constraints:** WCAG AA contrast; colour is never the only signal; full keyboard use; `prefers-reduced-motion` respected; about 100 KB JS per page; the user reviews the look in Phases 1 and 3.
 
 See [[Project Plan]], [[ADR-009 TypeScript and Tailwind]].
+
+Changed by [[ADR-023 Course in modules]].

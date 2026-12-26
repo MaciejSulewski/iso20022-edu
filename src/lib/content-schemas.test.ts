@@ -62,7 +62,7 @@ test("sample needs an integer order", () => {
 const lesson = {
   title: "What is pacs.008?",
   summary: "One sentence.",
-  step: "lesson",
+  module: "money",
   order: 1,
   message: "pacs.008.001.14",
   relatedElements: ["GrpHdr/MsgId"],
@@ -78,19 +78,29 @@ test("valid lesson passes, relatedElements defaults to empty", () => {
   assert.deepEqual(r.data?.relatedElements, []);
 });
 
-test("lesson without sources, with an unknown step, an http url or an extra key fails", () => {
+test("lesson without sources, with an unknown module, an http url or an extra key fails", () => {
   const bad = (o: object) =>
     !LessonSchema.safeParse({ ...lesson, ...o }).success;
   assert.ok(bad({ sources: [] }));
   assert.ok(bad({ sources: undefined }));
-  assert.ok(bad({ step: "video" }));
-  assert.ok(bad({ order: 7 }));
-  assert.ok(bad({ message: undefined }));
+  assert.ok(bad({ module: "video" }));
+  assert.ok(bad({ order: 0 }));
+  assert.ok(bad({ tool: { kind: "quiz", id: "q" } }));
   assert.ok(bad({ message: "" }));
   assert.ok(
     bad({ sources: [{ ...lesson.sources[0], url: "http://example.org/a" }] }),
   );
   assert.ok(bad({ extra: 1 }));
+});
+
+test("relatedElements without a message fails", () => {
+  const r = LessonSchema.safeParse({ ...lesson, message: undefined });
+  assert.match(r.error!.message, /relatedElements needs a message/);
+});
+
+test("a lesson with no message and no elements passes", () => {
+  const bare = { ...lesson, message: undefined, relatedElements: [] };
+  assert.ok(LessonSchema.safeParse(bare).success);
 });
 
 const step = (from: string, to: string) => ({
@@ -199,7 +209,7 @@ const quiz = () => ({
   message: "pacs.008.001.14",
   title: "T",
   summary: "S",
-  lesson: "check-yourself",
+  module: "reading",
   lastReviewed: { date: "2026-11-23", by: "me" },
   questions: [
     {
@@ -216,6 +226,16 @@ test("good quiz passes and elements default to empty", () => {
   const r = QuizSchema.safeParse(quiz());
   assert.ok(r.success);
   assert.deepEqual(r.data.questions[0]!.elements, []);
+});
+
+test("a quiz question with elements needs the quiz's message", () => {
+  const q = { ...quiz(), message: undefined };
+  assert.ok(QuizSchema.safeParse(q).success);
+  Object.assign(q.questions[0]!, { elements: ["GrpHdr"] });
+  assert.match(
+    QuizSchema.safeParse(q).error!.message,
+    /elements need a message/,
+  );
 });
 
 test("quiz with an extra key fails", () => {

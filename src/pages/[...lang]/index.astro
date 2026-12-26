@@ -1,9 +1,8 @@
 ---
 import { getCollection } from "astro:content";
+import Course, { type CourseView } from "../../components/Course";
 import Base from "../../layouts/Base.astro";
-import StartHere from "../../components/StartHere";
-import { STEPS } from "../../lib/content-schemas";
-import { toolPath } from "../../lib/lesson-tools";
+import { buildCourse } from "../../lib/course";
 import { resolveLessons } from "../../lib/lessons";
 import { t, type UiKey } from "../../i18n/t";
 import { localeFromParam, pageBase } from "../../i18n/locale";
@@ -13,62 +12,52 @@ export const getStaticPaths = () =>
 
 const locale = localeFromParam(Astro.params.lang);
 const pages = pageBase(locale);
-const lessons = resolveLessons(await getCollection("lessons"), locale);
-const ref = (e: { id: string; data: { message: string; lesson: string } }) => ({
-  id: e.id,
-  message: e.data.message,
-  lesson: e.data.lesson,
-});
-const tools = {
-  flows: (await getCollection("flows")).map(ref),
-  mappings: (await getCollection("mappings")).map(ref),
-  quizzes: (await getCollection("quizzes")).map(ref),
-};
-// Every step shows "Open step" for its tool and links its lesson; step 1's tool is its lesson.
-// Every step must have a lesson and exactly one tool: the build fails otherwise.
-const steps = STEPS.map((id) => {
-  const lesson = lessons.find((l) => l.entry.data.step === id);
-  if (!lesson) throw new Error(`Start-here step "${id}" has no lesson`);
-  const lessonHref = `${pages}lessons/${lesson.slug}/`;
-  const href =
-    id === "lesson"
-      ? lessonHref
-      : pages +
-        toolPath(
-          { slug: lesson.slug, step: id, message: lesson.entry.data.message },
-          tools,
-        );
-  return {
-    id,
-    title: t(`home.step.${id}.title` as UiKey, locale),
-    desc: t(`home.step.${id}.desc` as UiKey, locale),
-    href,
-    lessonHref,
-    lessonTitle: lesson.entry.data.title,
-    lessonLang: lesson.fallback && locale !== "en" ? "en" : undefined,
-  };
-});
+const course = buildCourse(
+  resolveLessons(await getCollection("lessons"), locale),
+  await getCollection("quizzes"),
+);
+const text = (id: string, part: "title" | "question") =>
+  t(`course.${id}.${part}` as UiKey, locale);
+// readers who know bank payments skip the first module, once it exists
+const skipTo = course[0]!.id === "money" ? course[1] : undefined;
+const [skipBefore, skipAfter] = t("home.skip", locale).split("{title}");
+const view: CourseView = course.map((m) => ({
+  id: m.id,
+  number: m.number,
+  title: text(m.id, "title"),
+  question: text(m.id, "question"),
+  lessons: m.lessons.map((l) => ({
+    slug: l.slug,
+    title: l.entry.data.title,
+    href: `${pages}lessons/${l.slug}/`,
+    lang: l.fallback && locale !== "en" ? "en" : undefined,
+  })),
+  quizHref: m.quiz ? `${pages}quiz/${m.quiz}/` : undefined,
+}));
 const labels = {
-  progress: t("home.start.progress", locale),
-  done: t("home.start.done", locale),
-  open: t("home.start.open", locale),
-  lesson: t("home.start.lesson", locale),
+  start: t("course.start", locale),
+  continue: t("course.continue", locale),
+  progress: t("course.progress", locale),
+  count: t("course.count", locale),
+  finished: t("course.finished", locale),
+  storage: t("course.storage", locale),
+  mark: t("course.mark", locale),
+  quiz: t("course.quiz", locale),
 };
 ---
 
 <Base locale={locale}>
   <div class="mx-auto max-w-2xl px-4">
-    <h1 class="text-3xl font-bold">{t("site.title", locale)}</h1>
+    <h1 class="text-3xl font-bold">{t("home.title", locale)}</h1>
     <p class="mt-4 text-lg">{t("home.lead", locale)}</p>
-    <p class="mt-3 text-muted">{t("home.lead2", locale)}</p>
-    <h2 class="mt-10 text-2xl font-semibold">
-      {t("home.start.title", locale)}
-    </h2>
-    <p class="mt-2 mb-4 text-muted">{t("home.start.intro", locale)}</p>
-    <StartHere client:load steps={steps} labels={labels} />
-    <p class="mt-4 flex flex-wrap gap-x-6 gap-y-1">
-      <a href={`${pages}lessons/`}>{t("home.start.alllessons", locale)}</a>
-      <a href={`${pages}messages/`}>{t("home.start.allmessages", locale)}</a>
-    </p>
+    <Course client:load modules={view} labels={labels}>
+      {skipTo && (
+        <p class="mt-3 text-muted">
+          {skipBefore}
+          <a href={`#module-${skipTo.id}`}>{text(skipTo.id, "title")}</a>
+          {skipAfter}
+        </p>
+      )}
+    </Course>
   </div>
 </Base>

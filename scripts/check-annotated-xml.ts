@@ -101,7 +101,7 @@ try {
   await d.locator("[role=tooltip]").waitFor({ state: "detached" }); // Esc would first dismiss a tooltip
   await d.keyboard.press("Escape");
   check(
-    (await d.locator("[aria-current='true']").count()) === 0,
+    (await d.locator("main [aria-current='true']").count()) === 0,
     "Esc clears the selection after a breadcrumb click (focus on body)",
   );
   // Esc from other places in the workspace; the click leaves a tooltip, so move focus and wait it out
@@ -153,7 +153,7 @@ try {
   await d.keyboard.press("Escape"); // the first Esc dismisses the tooltip
   await d.keyboard.press("Escape");
   check(
-    (await d.locator("[aria-current='true']").count()) === 0,
+    (await d.locator("main [aria-current='true']").count()) === 0,
     "Esc clears the selection with focus in the tree",
   );
 
@@ -165,7 +165,7 @@ try {
 
   const t = await open(1280, 900);
   const seen: string[] = [];
-  for (let i = 0; i < 12 && !seen.includes("GrpHdr"); i++) {
+  for (let i = 0; i < 20 && !seen.includes("GrpHdr"); i++) {
     await t.keyboard.press("Tab");
     const a = await t.evaluate(() => {
       const e = document.activeElement!;
@@ -273,7 +273,7 @@ try {
   );
   await l.keyboard.press("Escape");
   check(
-    (await l.locator("[aria-current='true']").count()) === 0,
+    (await l.locator("main [aria-current='true']").count()) === 0,
     "a second Esc clears the selection",
   );
   // Esc during the show delay dismisses the pending tooltip and keeps the selection
@@ -324,7 +324,7 @@ try {
     () => ({
       tab: document.querySelector("[role=tab][aria-selected=true]")
         ?.textContent,
-      marked: document.querySelectorAll("[aria-current='true']").length,
+      marked: document.querySelectorAll("main [aria-current='true']").length,
     }),
     (v) => v.tab === "Details" && v.marked === 1,
   );
@@ -408,14 +408,14 @@ try {
     text: document.querySelector("aside")?.textContent ?? "",
     asideTop: document.querySelector("aside")?.getBoundingClientRect().top ?? 0,
     innerHeight,
-    marked: document.querySelectorAll("[aria-current='true']").length,
+    marked: document.querySelectorAll("main [aria-current='true']").length,
     treeSel:
       document
         .querySelector("[role=treeitem][aria-selected=true]")
         ?.getAttribute("data-path") ?? "",
     xmlSel:
       document
-        .querySelector("[aria-current='true']")
+        .querySelector("main [aria-current='true']")
         ?.getAttribute("data-id") ?? "",
     fits: document.documentElement.scrollWidth <= innerWidth,
     scrollY,
@@ -915,7 +915,7 @@ try {
   await x.locator(`[role=treeitem][data-path="${PMT}"]`).click();
   await x.locator(sel(PMT)).waitFor({ timeout: 3000 });
   check(
-    (await x.locator("[aria-current='true']").count()) === 1 &&
+    (await x.locator("main [aria-current='true']").count()) === 1 &&
       (await xAside.innerText()).includes("PaymentIdentification") &&
       (await x.locator(treeSel(MSGID)).count()) === 0,
     "tree pane: selecting PmtId marks it in the XML pane and shows it in the panel",
