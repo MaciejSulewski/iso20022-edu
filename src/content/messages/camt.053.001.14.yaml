@@ -1,6 +1,14 @@
 id: camt.053.001.14
 family: camt
 name: BankToCustomerStatement
+plainTitle:
+  en: Account statement
+  pl: Wyciąg z rachunku
+group: bank-to-customer
+order: 2
+route:
+  from: creditorAgent
+  to: creditor
 purpose: >-
   A bank sends this report about one of its accounts to the account's owner,
   or to someone the owner has authorised: the entries booked in a period, with

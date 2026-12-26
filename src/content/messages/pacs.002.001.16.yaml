@@ -1,6 +1,14 @@
 id: pacs.002.001.16
 family: pacs
 name: FIToFIPaymentStatusReport
+plainTitle:
+  en: Status of a payment
+  pl: Status płatności
+group: exceptions
+order: 1
+route:
+  from: creditorAgent
+  to: debtorAgent
 purpose: >-
   Sent by an agent back to the party that passed it an instruction, to say
   whether that instruction was accepted, rejected or is still pending. It can

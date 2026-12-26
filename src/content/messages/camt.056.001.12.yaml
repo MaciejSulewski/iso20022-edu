@@ -1,6 +1,14 @@
 id: camt.056.001.12
 family: camt
 name: FIToFIPaymentCancellationRequest
+plainTitle:
+  en: Request to cancel a payment
+  pl: Prośba o anulowanie płatności
+group: exceptions
+order: 3
+route:
+  from: debtorAgent
+  to: creditorAgent
 purpose: >-
   Sent by a bank to the bank it earlier sent a payment instruction to, asking it
   to cancel that payment. The same message can also ask for a refund of a
