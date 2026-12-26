@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { afterLesson, afterQuiz, buildCourse, firstOpen } from "./course.ts";
+import { afterLesson, afterQuiz, buildCourse } from "./course.ts";
 
 const lessons = [
   { slug: "a", entry: { data: { module: "money" as const } } },
@@ -25,11 +25,6 @@ test("a lesson leads to the next lesson, the module quiz, then the next module",
   assert.deepEqual(afterLesson(course, "b"), { kind: "quiz", id: "q" });
   assert.deepEqual(afterQuiz(course, "q"), { kind: "lesson", slug: "c" });
   assert.deepEqual(afterLesson(course, "c"), { kind: "end" });
-});
-
-test("firstOpen skips done lessons, ignores unknown ones, is undefined at the end", () => {
-  assert.equal(firstOpen(["a", "b"], ["a", "gone"]), "b");
-  assert.equal(firstOpen(["a"], ["a"]), undefined);
 });
 
 test("a quiz in a module without lessons is an error", () => {

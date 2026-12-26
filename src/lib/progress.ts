@@ -30,3 +30,7 @@ export function markDone(slug: string): void {
   const done = loadDone();
   if (!done.includes(slug)) saveDone([...done, slug]);
 }
+
+export function firstOpen(slugs: string[], done: string[]): string | undefined {
+  return slugs.find((s) => !done.includes(s));
+}

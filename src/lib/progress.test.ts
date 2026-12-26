@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { KEY, loadDone, markDone, parseDone } from "./progress.ts";
+import { firstOpen, KEY, loadDone, markDone, parseDone } from "./progress.ts";
 
 // Node has its own localStorage global: swap it for the test, then put it back.
 function withStorage(storage: object, run: () => void) {
@@ -49,4 +49,9 @@ test("a blocked storage does not throw", () => {
     assert.deepEqual(loadDone(), []);
     assert.doesNotThrow(() => markDone("a"));
   });
+});
+
+test("firstOpen skips done lessons, ignores unknown ones, is undefined at the end", () => {
+  assert.equal(firstOpen(["a", "b"], ["a", "gone"]), "b");
+  assert.equal(firstOpen(["a"], ["a"]), undefined);
 });

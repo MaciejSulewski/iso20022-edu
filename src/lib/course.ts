@@ -59,7 +59,3 @@ export function afterQuiz(course: Course, id: string): Next {
   const m = course.find((m) => m.quiz === id);
   return m ? startOf(course, m.number + 1) : { kind: "end" };
 }
-
-export function firstOpen(slugs: string[], done: string[]): string | undefined {
-  return slugs.find((s) => !done.includes(s));
-}
