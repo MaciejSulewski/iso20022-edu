@@ -11,6 +11,7 @@ const BASE = "/iso20022-edu/";
 const FLOW = `${url}flows/pacs.008-agent-chain/`;
 const MSG = `${BASE}messages/pacs.008.001.14/`;
 const SAMPLE = `${MSG}pacs.008-intermediary/`;
+const PACS009 = `${BASE}messages/pacs.009.001.13/`;
 const TITLE = "One customer payment across three banks";
 
 // What each step must show, in the order of the flow data.
@@ -20,7 +21,10 @@ type Step = {
   message?: string;
   settlement?: string;
   elements?: number;
-  sample?: true;
+  /** Expected link to the step's sample page. */
+  sample?: string;
+  /** Page the element links lead to; default is the flow's message. */
+  links?: string;
 };
 const VARIANTS: { id: string; tab: string; steps: Step[] }[] = [
   {
@@ -34,7 +38,7 @@ const VARIANTS: { id: string; tab: string; steps: Step[] }[] = [
         message: "pacs.008 #1",
         settlement: "INDA",
         elements: 7,
-        sample: true,
+        sample: SAMPLE,
       },
       { from: "intermediary", to: "creditorAgent", message: "pacs.008 #2" },
       { from: "creditorAgent", to: "creditor" },
@@ -50,9 +54,19 @@ const VARIANTS: { id: string; tab: string; steps: Step[] }[] = [
         to: "creditorAgent",
         message: "pacs.008",
         settlement: "COVE",
-        elements: 1,
+        elements: 4,
+        sample: `${MSG}pacs.008-cover/`,
       },
-      { from: "debtorAgent", to: "intermediary", message: "cover payment" },
+      {
+        from: "debtorAgent",
+        to: "intermediary",
+        message: "pacs.009",
+        settlement: "INDA",
+        elements: 4,
+        // pacs.009-cover is the second sample of its message
+        sample: `${PACS009}pacs.009-cover/`,
+        links: PACS009,
+      },
       { from: "intermediary", to: "creditorAgent" },
       { from: "creditorAgent", to: "creditor" },
     ],
@@ -136,8 +150,8 @@ const shows = (s: State, v: (typeof VARIANTS)[number], i: number) => {
       ? s.settlement?.startsWith(`${e.settlement}: `) === true
       : s.settlement === null) &&
     s.elements.length === (e.elements ?? 0) &&
-    s.elements.every((l) => l.href === `${MSG}#${l.text}`) &&
-    JSON.stringify(s.sample) === JSON.stringify(e.sample ? [SAMPLE] : []) &&
+    s.elements.every((l) => l.href === `${e.links ?? MSG}#${l.text}`) &&
+    JSON.stringify(s.sample) === JSON.stringify(e.sample ? [e.sample] : []) &&
     // the Cover notice is shown in cover and absent in serial
     JSON.stringify(s.notice) === JSON.stringify(v.id === "cover" ? [true] : [])
   );

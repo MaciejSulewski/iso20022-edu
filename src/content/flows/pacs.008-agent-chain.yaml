@@ -19,7 +19,7 @@ sources:
     retrieved: "2026-11-22"
 lastReviewed:
   date: "2026-12-26"
-  by: Claude (AI review, delegated by the owner, T-093)
+  by: "Claude (AI-drafted, AI review in T-135; human review pending, T-142)"
 participants:
   - id: debtor
     role: Debtor
@@ -85,8 +85,12 @@ variants:
           chain. We show no booking detail here.
   - id: cover
     title: Cover
-    intro: The customer payment message goes toward the creditor agent, and a second message moves the funds through the banks in between.
-    notice: This outline follows the ISO definition of pacs.008. The matching in the last step rests on a bank software manual. This site has no cover sample.
+    intro: >-
+      The customer payment message goes toward the creditor agent, and a second
+      message moves the funds through the banks in between. This variant shows a
+      payment of its own, with its own samples: USD 3100.00 for invoice
+      INV-2026-0458.
+    notice: This outline follows the ISO definition of pacs.008. The matching in the last step rests on a bank software manual.
     steps:
       - from: debtor
         to: debtorAgent
@@ -101,11 +105,16 @@ variants:
           The debtor agent sends a pacs.008 toward the creditor agent. Its
           settlement method is COVE, which means a separate cover payment
           settles. This message does not move the funds between the banks in
-          the chain.
+          the chain. In this variant's sample it names the intermediary as the
+          instructing reimbursement agent.
         message: pacs.008
         elements:
           - GrpHdr/SttlmInf/SttlmMtd
+          - GrpHdr/SttlmInf/InstgRmbrsmntAgt
+          - CdtTrfTxInf/PmtId/EndToEndId
+          - CdtTrfTxInf/PmtId/UETR
         settlement: COVE
+        sample: pacs.008-cover
       - from: debtorAgent
         to: intermediary
         title: A second message tells the banks in between to move the funds
@@ -114,13 +123,25 @@ variants:
           between to move the funds. The ISO definition of pacs.008 names the
           message for this: a financial institution credit transfer (pacs.009),
           sent to a reimbursement agent. Here the intermediary plays that role.
-        message: cover payment
+          In the sample the debtor is the debtor agent, the creditor is the
+          creditor agent, and UndrlygCstmrCdtTrf repeats the customer payment.
+          The settlement method is INDA, so the intermediary, which receives
+          this message, does the settling.
+        message: pacs.009
+        messageId: pacs.009.001.13
+        elements:
+          - GrpHdr/SttlmInf/SttlmMtd
+          - CdtTrfTxInf/Dbtr
+          - CdtTrfTxInf/Cdtr
+          - CdtTrfTxInf/UndrlygCstmrCdtTrf
+        settlement: INDA
+        sample: pacs.009-cover
       - from: intermediary
         to: creditorAgent
         title: The funds arrive through the banks in between
         text: >-
-          The funds reach the creditor agent through the banks in between. We
-          show no more detail than that.
+          The intermediary, acting as reimbursement agent, credits the account
+          the creditor agent holds with it. We show no more detail than that.
       - from: creditorAgent
         to: creditor
         title: The creditor agent matches the two messages and credits

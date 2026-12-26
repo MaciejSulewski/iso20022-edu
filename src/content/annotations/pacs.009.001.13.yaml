@@ -1,0 +1,256 @@
+message: pacs.009.001.13
+byPath:
+  GrpHdr:
+    explanation:
+      en: "The opening block, with facts about the message as a whole: its reference, when it was made, how many transfers are inside and how they are to be settled."
+  GrpHdr/MsgId:
+    explanation:
+      en: A name the sender gives this message and passes to the receiver, so that either can later point to exactly this message. It labels the message, not the transfer inside it.
+    examples:
+      - MSG-2026-0050
+      - MSG-2026-0044
+  GrpHdr/CreDtTm:
+    explanation:
+      en: When this message was put together, date and time. The day the money moves is given separately, as the interbank settlement date.
+    examples:
+      - "2026-11-23T08:00:00Z"
+      - "2026-11-24T10:01:00Z"
+  GrpHdr/NbOfTxs:
+    explanation:
+      en: A count of the separate transfers inside this message. The basic sample and the cover sample each hold one.
+    examples:
+      - "1"
+  GrpHdr/SttlmInf:
+    explanation:
+      en: Says how the bank sending this message and the bank receiving it square the money between themselves. An instruction and the actual movement of funds are two different things, and this block is about the second.
+  GrpHdr/SttlmInf/SttlmMtd:
+    explanation:
+      en: A code for who does the settling or by what means. It can be the instructed bank, the instructing bank, a cover payment or a clearing system.
+    notes:
+      en: The basic sample and the cover sample both use INDA, where the bank that receives the message settles. In the cover sample that is the US bank where the other two banks have accounts.
+    examples:
+      - INDA
+  CdtTrfTxInf:
+    explanation:
+      en: "One block for each transfer of money from a debtor to a creditor, with its references, amount, date and the institutions involved. A message can hold several. In this message the debtor and the creditor of the transfer are financial institutions."
+  CdtTrfTxInf/PmtId:
+    explanation:
+      en: Gathers the references of this transfer. Several can sit side by side, because different parties use different ones.
+  CdtTrfTxInf/PmtId/InstrId:
+    explanation:
+      en: A label the sender of the message gives this one instruction, so that it and the receiver can quote it later. It is optional.
+    examples:
+      - INSTR-0050
+      - INSTR-0044
+  CdtTrfTxInf/PmtId/EndToEndId:
+    explanation:
+      en: The reference chosen where the transfer began. It travels unaltered to the far end, so each side can match the transfer to its own records. It is mandatory.
+    examples:
+      - E2E-LOAN-0007
+      - E2E-COV-0044
+  CdtTrfTxInf/PmtId/UETR:
+    explanation:
+      en: A version 4 UUID, a randomly generated identifier, that serves as a reference for the transfer from one end to the other. It is optional.
+    notes:
+      en: The basic sample has one. The cover sample has none for its own transfer; the one you see further down, inside UndrlygCstmrCdtTrf, belongs to the customer payment.
+    examples:
+      - e1e7342f-ddae-4064-9e1c-da2e193bcd9d
+  CdtTrfTxInf/IntrBkSttlmAmt:
+    explanation:
+      en: How much money goes from the instructing bank to the instructed bank for this transfer. The Ccy attribute names the currency with its three-letter ISO 4217 code.
+    examples:
+      - Ccy="EUR", value 500000.00
+      - Ccy="USD", value 3100.00
+  CdtTrfTxInf/IntrBkSttlmDt:
+    explanation:
+      en: "The day the money changes hands between the banks: the paying side no longer has it and the receiving side does. The element is optional here because the group header can carry the date instead; the schema's rules require it in one of those two places."
+    examples:
+      - "2026-11-23"
+      - "2026-11-25"
+  CdtTrfTxInf/InstgAgt:
+    explanation:
+      en: The instructing agent, the institution that gives this instruction to the next one. It is optional here; it can be named in the group header instead, but not in both places.
+  CdtTrfTxInf/InstgAgt/FinInstnId:
+    explanation:
+      en: Holds the identifiers of the instructing bank. The basic sample and the cover sample give only a BIC.
+  CdtTrfTxInf/InstgAgt/FinInstnId/BICFI:
+    explanation:
+      en: The BIC (ISO 9362) of the bank sending this message. In the basic sample and in the cover sample it is also the debtor of the transfer. It is fictional.
+    examples:
+      - TESTGB2LXXX
+  CdtTrfTxInf/InstdAgt:
+    explanation:
+      en: The instructed agent, the institution asked to act on this instruction. It is optional here; it can be named in the group header instead, but not in both places.
+  CdtTrfTxInf/InstdAgt/FinInstnId:
+    explanation:
+      en: Holds the identifiers of the instructed bank. The basic sample and the cover sample give only a BIC.
+  CdtTrfTxInf/InstdAgt/FinInstnId/BICFI:
+    explanation:
+      en: The BIC (ISO 9362) of the bank receiving this message. In the basic sample it is the bank being paid. In the cover sample it is the US bank that holds accounts for the paying and the paid bank. Both are fictional.
+    examples:
+      - TESTDEFFXXX
+      - TESTUS33XXX
+  CdtTrfTxInf/Dbtr:
+    explanation:
+      en: The debtor of this transfer, the side that owes the money. Here it is a financial institution, not a customer, and it is mandatory.
+    notes:
+      en: In the basic sample it is the UK bank repaying a loan. In the cover sample it is the bank that serves the paying customer.
+  CdtTrfTxInf/Dbtr/FinInstnId:
+    explanation:
+      en: Holds the identifiers of the debtor institution. The basic sample and the cover sample give only a BIC.
+  CdtTrfTxInf/Dbtr/FinInstnId/BICFI:
+    explanation:
+      en: The BIC (ISO 9362) of the institution that owes the money. It is fictional.
+    examples:
+      - TESTGB2LXXX
+  CdtTrfTxInf/Cdtr:
+    explanation:
+      en: The creditor of this transfer, the side the money goes to. Like the debtor, it is a financial institution, and it is mandatory.
+    notes:
+      en: In the basic sample it is the German bank that lent the money. In the cover sample it is the bank that serves the customer being paid.
+  CdtTrfTxInf/Cdtr/FinInstnId:
+    explanation:
+      en: Holds the identifiers of the creditor institution. The basic sample and the cover sample give only a BIC.
+  CdtTrfTxInf/Cdtr/FinInstnId/BICFI:
+    explanation:
+      en: The BIC (ISO 9362) of the institution being paid. It is fictional.
+    examples:
+      - TESTDEFFXXX
+  CdtTrfTxInf/UndrlygCstmrCdtTrf:
+    explanation:
+      en: "Repeats, inside the cover, the customer payment that this transfer covers: who pays whom, through which banks and for what. It is optional. Only the cover sample has it."
+    notes:
+      en: The details here match the pacs.008 sample "Customer payment with a separate cover" because the two samples were written that way. Do not read a general matching rule into it.
+  CdtTrfTxInf/UndrlygCstmrCdtTrf/PmtId:
+    explanation:
+      en: The references of the customer payment, kept apart from those of the transfer that covers it. The block is optional.
+  CdtTrfTxInf/UndrlygCstmrCdtTrf/PmtId/InstrId:
+    explanation:
+      en: The instruction label of the customer payment, as one bank gave it to the next. It is optional.
+    examples:
+      - INSTR-0043
+  CdtTrfTxInf/UndrlygCstmrCdtTrf/PmtId/EndToEndId:
+    explanation:
+      en: The reference the customer payment carries unaltered from where it started. Once the PmtId block is used here, this element is required in it.
+    examples:
+      - E2E-INV-0458
+  CdtTrfTxInf/UndrlygCstmrCdtTrf/PmtId/UETR:
+    explanation:
+      en: The version 4 UUID that references the customer payment from end to end. It is optional.
+    examples:
+      - 50d56ec4-cef1-4c00-9821-8152a4838f87
+  CdtTrfTxInf/UndrlygCstmrCdtTrf/Dbtr:
+    explanation:
+      en: The payer in the customer payment. This is the customer, not the debtor of the cover transfer. The block can describe a person or an organisation.
+  CdtTrfTxInf/UndrlygCstmrCdtTrf/Dbtr/Nm:
+    explanation:
+      en: The paying customer's name. It is optional.
+    examples:
+      - Sample Importer Ltd
+  CdtTrfTxInf/UndrlygCstmrCdtTrf/DbtrAcct:
+    explanation:
+      en: The paying customer's account, the one the customer payment takes the money from. It is optional.
+  CdtTrfTxInf/UndrlygCstmrCdtTrf/DbtrAcct/Id:
+    explanation:
+      en: Identifies that account, by an IBAN or by another identifier. The cover sample uses an IBAN.
+  CdtTrfTxInf/UndrlygCstmrCdtTrf/DbtrAcct/Id/IBAN:
+    explanation:
+      en: The paying customer's account number in the IBAN format of ISO 13616. It is fictional sample data.
+    examples:
+      - GB29NWBK60161331926819
+  CdtTrfTxInf/UndrlygCstmrCdtTrf/DbtrAgt:
+    explanation:
+      en: The bank that keeps the paying customer's account. In the cover sample it is also the debtor of the cover transfer.
+  CdtTrfTxInf/UndrlygCstmrCdtTrf/DbtrAgt/FinInstnId:
+    explanation:
+      en: Holds the identifiers of the paying customer's bank. The cover sample gives only a BIC.
+  CdtTrfTxInf/UndrlygCstmrCdtTrf/DbtrAgt/FinInstnId/BICFI:
+    explanation:
+      en: The BIC (ISO 9362) of the paying customer's bank. It is fictional.
+    examples:
+      - TESTGB2LXXX
+  CdtTrfTxInf/UndrlygCstmrCdtTrf/CdtrAgt:
+    explanation:
+      en: The bank that keeps the account of the customer being paid. In the cover sample it is also the creditor of the cover transfer.
+  CdtTrfTxInf/UndrlygCstmrCdtTrf/CdtrAgt/FinInstnId:
+    explanation:
+      en: Holds the identifiers of the paid customer's bank. The cover sample gives only a BIC.
+  CdtTrfTxInf/UndrlygCstmrCdtTrf/CdtrAgt/FinInstnId/BICFI:
+    explanation:
+      en: The BIC (ISO 9362) of the bank serving the customer being paid. It is fictional.
+    examples:
+      - TESTDEFFXXX
+  CdtTrfTxInf/UndrlygCstmrCdtTrf/Cdtr:
+    explanation:
+      en: The payee in the customer payment, the customer the money is meant for. The block can describe a person or an organisation.
+  CdtTrfTxInf/UndrlygCstmrCdtTrf/Cdtr/Nm:
+    explanation:
+      en: The paid customer's name. It is optional.
+    examples:
+      - Sample Supplier GmbH
+  CdtTrfTxInf/UndrlygCstmrCdtTrf/CdtrAcct:
+    explanation:
+      en: The account of the customer being paid, where the money of the customer payment should land. It is optional.
+  CdtTrfTxInf/UndrlygCstmrCdtTrf/CdtrAcct/Id:
+    explanation:
+      en: Identifies that account, by an IBAN or by another identifier. The cover sample uses an IBAN.
+  CdtTrfTxInf/UndrlygCstmrCdtTrf/CdtrAcct/Id/IBAN:
+    explanation:
+      en: The paid customer's account number in the IBAN format of ISO 13616. It is fictional sample data.
+    examples:
+      - DE02120300000000202051
+  CdtTrfTxInf/UndrlygCstmrCdtTrf/RmtInf:
+    explanation:
+      en: What the customer payment is for, told to the payee so that it can tie the money to an invoice or other item. It can be free text or structured fields. It is optional.
+  CdtTrfTxInf/UndrlygCstmrCdtTrf/RmtInf/Ustrd:
+    explanation:
+      en: Free text about what the customer payment is for, up to 140 characters in each occurrence. It is optional and can repeat.
+    examples:
+      - INV-2026-0458
+byType:
+  BranchAndFinancialInstitutionIdentification8:
+    explanation:
+      en: A block that identifies a financial institution and, if needed, one of its branches. FinInstnId identifies the institution, for example by BIC. The name of the element holding the block tells you which role the institution plays.
+  CashAccount40:
+    explanation:
+      en: A block that identifies an account, mainly by an IBAN or another identifier. It can also give the account's type, currency, name and a proxy, an alternative name for reaching it. The name of the element holding the block tells you whose account it is.
+  ActiveOrHistoricCurrencyAndAmount:
+    explanation:
+      en: A number with its currency in the Ccy attribute, written as an ISO 4217 code. The currency may be current or one no longer in use. The element holding it says what the amount stands for.
+  ActiveCurrencyAndAmount:
+    explanation:
+      en: A number with its currency in the Ccy attribute, written as an ISO 4217 code. Only currencies in use today are accepted. The element holding it says what the amount stands for.
+  PartyIdentification272:
+    explanation:
+      en: A block that describes a person or an organisation, with fields such as name, postal address, identification, country of residence and contact details, each of them optional. The name of the element holding it tells you the party's role.
+  PostalAddress27:
+    explanation:
+      en: A postal address, in separate fields such as street, building number, post code, town and country, or as free lines of text (AdrLine). All of the fields are optional.
+  PaymentTypeInformation28:
+    explanation:
+      en: Optional detail on how the payment should be handled, such as priority, clearing channel, service level, local instrument and category purpose.
+  ServiceLevel8Choice:
+    explanation:
+      en: Names a service level, an agreement or set of rules that applies to what the parent element describes. Give either a code from an external list (Cd) or one the parties agreed themselves (Prtry), not both.
+  LocalInstrument2Choice:
+    explanation:
+      en: Names a local instrument, one specific to a particular community of users. Give either a code from an external list (Cd) or one the parties agreed themselves (Prtry), not both.
+  CategoryPurpose1Choice:
+    explanation:
+      en: Gives the broad purpose of what the parent element describes. Give either a code from an external list (Cd) or a proprietary one (Prtry), not both.
+  TaxData1:
+    explanation:
+      en: Optional tax information going with a payment, such as the parties concerned, references, the base and the tax amount, a date and tax records.
+  SupplementaryData1:
+    explanation:
+      en: Room for data that no other field of the message covers. PlcAndNm says where in the message the data belongs (an XPath for XML), and Envlp wraps the data itself.
+codes:
+  SettlementMethod1Code:
+    INDA:
+      en: The bank that receives the instruction does the settling.
+    INGA:
+      en: The bank that sends the instruction does the settling, then passes the payment on to the next bank.
+    COVE:
+      en: The banks settle with a separate cover payment instead of through this message.
+    CLRG:
+      en: The banks settle through a payment clearing system.
