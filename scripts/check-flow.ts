@@ -9,10 +9,61 @@ import { throttle, verifying } from "./ui-wait.ts";
 const { server, url } = await serveDist();
 const BASE = "/iso20022-edu/";
 const FLOW = `${url}flows/pacs.008-agent-chain/`;
-const MSG = `${BASE}messages/pacs.008.001.14/`;
-const SAMPLE = `${MSG}pacs.008-intermediary/`;
-const PACS009 = `${BASE}messages/pacs.009.001.13/`;
 const TITLE = "One customer payment across three banks";
+
+const samples = readdirSync("src/content/samples")
+  .filter((f) => f.endsWith(".yaml"))
+  .map(
+    (f) =>
+      parseYaml(readFileSync(`src/content/samples/${f}`, "utf8")) as {
+        id: string;
+        message: string;
+        order: number;
+      },
+  );
+// the lowest-order sample of a message is at /messages/<id>/, the others under their id
+const sampleHref = (id: string) => {
+  const m = samples.find((s) => s.id === id)!.message;
+  const first = samples
+    .filter((s) => s.message === m)
+    .sort((x, y) => x.order - y.order)[0]!.id;
+  return `${BASE}messages/${m}/${first === id ? "" : `${id}/`}`;
+};
+type FlowData = {
+  message: string;
+  sample?: string;
+  participants: { id: string }[];
+  variants: {
+    id: string;
+    steps: {
+      from: string;
+      to: string;
+      message?: string;
+      messageId?: string;
+      sample?: string | true;
+      elements?: string[];
+    }[];
+  }[];
+};
+const flowData = (id: string) =>
+  parseYaml(readFileSync(`src/content/flows/${id}.yaml`, "utf8")) as FlowData;
+// A step's sample link, and its element links: on that sample's page, or the message's default page.
+const linksOf = (
+  f: FlowData,
+  e: FlowData["variants"][number]["steps"][number],
+) => {
+  const id = e.sample === true ? f.sample : e.sample;
+  const sample = id ? sampleHref(id) : undefined;
+  const page = sample ?? `${BASE}messages/${e.messageId ?? f.message}/`;
+  return {
+    sample: sample ? [sample] : [],
+    elements: (e.elements ?? []).map((p) => ({
+      href: `${page}#${p}`,
+      text: p,
+    })),
+  };
+};
+const CHAIN = flowData("pacs.008-agent-chain");
 
 // What each step must show, in the order of the flow data.
 type Step = {
@@ -20,11 +71,6 @@ type Step = {
   to: string;
   message?: string;
   settlement?: string;
-  elements?: number;
-  /** Expected link to the step's sample page. */
-  sample?: string;
-  /** Page the element links lead to; default is the flow's message. */
-  links?: string;
 };
 const VARIANTS: { id: string; tab: string; steps: Step[] }[] = [
   {
@@ -37,8 +83,6 @@ const VARIANTS: { id: string; tab: string; steps: Step[] }[] = [
         to: "intermediary",
         message: "pacs.008 #1",
         settlement: "INDA",
-        elements: 7,
-        sample: SAMPLE,
       },
       { from: "intermediary", to: "creditorAgent", message: "pacs.008 #2" },
       { from: "creditorAgent", to: "creditor" },
@@ -54,18 +98,12 @@ const VARIANTS: { id: string; tab: string; steps: Step[] }[] = [
         to: "creditorAgent",
         message: "pacs.008",
         settlement: "COVE",
-        elements: 4,
-        sample: `${MSG}pacs.008-cover/`,
       },
       {
         from: "debtorAgent",
         to: "intermediary",
         message: "pacs.009",
         settlement: "INDA",
-        elements: 4,
-        // pacs.009-cover is the second sample of its message
-        sample: `${PACS009}pacs.009-cover/`,
-        links: PACS009,
       },
       { from: "intermediary", to: "creditorAgent" },
       { from: "creditorAgent", to: "creditor" },
@@ -149,9 +187,10 @@ const shows = (s: State, v: (typeof VARIANTS)[number], i: number) => {
     (e.settlement
       ? s.settlement?.startsWith(`${e.settlement}: `) === true
       : s.settlement === null) &&
-    s.elements.length === (e.elements ?? 0) &&
-    s.elements.every((l) => l.href === `${e.links ?? MSG}#${l.text}`) &&
-    JSON.stringify(s.sample) === JSON.stringify(e.sample ? [e.sample] : []) &&
+    JSON.stringify({ sample: s.sample, elements: s.elements }) ===
+      JSON.stringify(
+        linksOf(CHAIN, CHAIN.variants.find((c) => c.id === v.id)!.steps[i]!),
+      ) &&
     // the Cover notice is shown in cover and absent in serial
     JSON.stringify(s.notice) === JSON.stringify(v.id === "cover" ? [true] : [])
   );
@@ -240,6 +279,23 @@ try {
   await next(d).click();
   await settle(d, "cover step 2 shows the COVE settlement text", read, (x) =>
     /^COVE: .{10}/.test(x.settlement ?? ""),
+  );
+
+  // following that step's link lands on the sample that holds the value the step talks about
+  const STTLM = "GrpHdr/SttlmInf/SttlmMtd";
+  const held = /<SttlmMtd>(\w+)</.exec(
+    readFileSync("src/content/samples/pacs.008-cover.xml", "utf8"),
+  )![1]!;
+  const f = await open(1280, `${FLOW}#cover/2`);
+  await f.locator("[data-flow-detail] dl a", { hasText: STTLM }).click();
+  await settle(
+    f,
+    `cover step 2: the ${STTLM} link lands on a page where it holds ${held}`,
+    (path) =>
+      document.querySelector(`[data-id="${path}"]`)?.parentElement
+        ?.textContent ?? "",
+    (t) => t.includes(held),
+    STTLM,
   );
 
   // variant switch resets to step 1
@@ -400,44 +456,13 @@ try {
   );
 
   // the multi-message flows: one variant (no tabs); every step checked against the flow YAML
-  const samples = readdirSync("src/content/samples")
-    .filter((f) => f.endsWith(".yaml"))
-    .map(
-      (f) =>
-        parseYaml(readFileSync(`src/content/samples/${f}`, "utf8")) as {
-          id: string;
-          message: string;
-          order: number;
-        },
-    );
-  // the lowest-order sample of a message is at /messages/<id>/, the others under their id
-  const sampleHref = (id: string) => {
-    const m = samples.find((s) => s.id === id)!.message;
-    const first = samples
-      .filter((s) => s.message === m)
-      .sort((x, y) => x.order - y.order)[0]!.id;
-    return `${BASE}messages/${m}/${first === id ? "" : `${id}/`}`;
-  };
   for (const id of [
     "pacs.002-status",
     "pacs.004-return",
     "camt.056-cancellation",
     "pain.001-to-camt.053",
   ]) {
-    const f = parseYaml(
-      readFileSync(`src/content/flows/${id}.yaml`, "utf8"),
-    ) as {
-      message: string;
-      participants: { id: string }[];
-      variants: {
-        id: string;
-        steps: (Omit<Step, "sample" | "elements"> & {
-          messageId?: string;
-          sample?: string;
-          elements?: string[];
-        })[];
-      }[];
-    };
+    const f = flowData(id);
     const steps = f.variants[0]!.steps;
     const p = await open(1280, `${url}flows/${id}/`);
     await settle(
@@ -461,15 +486,8 @@ try {
           roles(x.roles) ===
             roles({ [e.from]: "Sender", [e.to]: "Receiver" }) &&
           x.message === (e.message ?? null) &&
-          JSON.stringify(x.elements.map((l) => l.text)) ===
-            JSON.stringify(e.elements ?? []) &&
-          x.elements.every(
-            (l) =>
-              l.href ===
-              `${BASE}messages/${e.messageId ?? f.message}/#${l.text}`,
-          ) &&
-          JSON.stringify(x.sample) ===
-            JSON.stringify(e.sample ? [sampleHref(e.sample)] : []),
+          JSON.stringify({ sample: x.sample, elements: x.elements }) ===
+            JSON.stringify(linksOf(f, e)),
       );
       for (const r of Object.keys(s?.roles ?? {})) seen.add(r);
     }
