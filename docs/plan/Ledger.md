@@ -26,7 +26,7 @@ Order: T-112 first, then one message per task with the `add-message` skill (each
 
 ### Stage 3: course for beginners
 Order: one PR per task, top to bottom ([[2026-12-26-course-design]]). T-133 merges right after T-132.
-- [ ] T-132 Course skeleton: modules instead of the six steps, home page as the course, header navigation, lesson progress, checks, ADR-023. Done when: the five kept lessons sit in their modules, "Done, next lesson" saves progress and `verify` passes #agent #stage/3
+- [ ] T-132 Course skeleton: modules instead of the six steps, home page as the course, header navigation, lesson progress, checks, ADR-023. Done when: the five kept lessons sit in their modules, "Done, next lesson" saves progress and `verify` passes. Plan ready and approved: [[2026-12-26-t-132-course-skeleton-plan]] #agent #stage/3
 - [ ] T-133 Modules 0 and 1 (how money moves, why ISO 20022): four lessons and a quiz for each module. Done when: a reader starting at the home page meets no message id before `message-families` #agent #stage/3
 - [ ] T-134 Messages page: payment map, groups by role, plain titles; message pages show the purpose and link their lessons and flows. Done when: every message with a page is on the map and the map fits 375 px #agent #stage/3
 - [ ] T-135 Add pacs.009.001.13 with the `add-message` skill, the samples `pacs.009-basic`, `pacs.008-cover` and `pacs.009-cover`, and link the cover flow to them #agent #stage/3
