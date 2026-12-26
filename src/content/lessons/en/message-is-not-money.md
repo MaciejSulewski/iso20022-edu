@@ -66,7 +66,7 @@ Between the message and the settlement, the receiving bank knows about money it 
 
 It also helps you read what others write. ISO's own description says a pacs.008 "is used to move funds". Take that as the purpose of the message.
 
-ISO goes further for two banks that settle over an account one of them has with the other, as in our story. It says the message then "contains both the funds for the customer transfer(s) as well as the payment details". Those are ISO's words. We read them like this: one message does two jobs. It gives the details of the payment and also asks for the settlement, so no second message is needed for the money. The balances still change only when the bank that keeps the books makes the entry.
+ISO goes further for two banks that settle over an account one of them has with the other, as in our story. It says the message then "contains both the funds for the customer transfer(s) as well as the payment details". Those are ISO's words. We read them like this: one message does two jobs. It gives the details of the payment and also deals with the settlement. In our story it asks TESTDEFFXXX to settle, so no second message is needed for the money. The balances still change only when the bank that keeps the books makes the entry.
 
 ## Check your understanding
 

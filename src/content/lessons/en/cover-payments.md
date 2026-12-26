@@ -1,6 +1,6 @@
 ---
 title: Cover payments
-summary: When two banks have no account with each other in the right currency, one message tells the payee's bank about the payment and another asks a third bank to move the money. What the pacs.008 and the pacs.009 each do, and what can go wrong.
+summary: When two banks have no account with each other in the right currency, one way to pay is with two messages. One tells the payee's bank about the payment, the other asks a third bank to move the money. What the pacs.008 and the pacs.009 each do, and what can go wrong.
 module: settlement
 order: 5
 message: pacs.009.001.13
