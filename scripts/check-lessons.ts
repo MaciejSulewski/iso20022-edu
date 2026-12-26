@@ -320,7 +320,10 @@ try {
     p.goto(to, { waitUntil: "networkidle" });
   const stored = () => localStorage.getItem("progress.course");
   const arrives = async (p: typeof home, slug: string, what: string) => {
-    await p.waitForURL(`${url}lessons/${slug}/`).catch(() => {});
+    // a miss is reported by the settled read below
+    await p
+      .waitForURL(`${url}lessons/${slug}/`, { timeout: 5000 })
+      .catch(() => {});
     await settle(
       p,
       what,
@@ -482,8 +485,12 @@ try {
       .evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).pathname));
     check(
       links.join() === LESSONS.map((l) => lessonPath(l.slug)).join() &&
-        (await p.locator("a[data-course-start]").isVisible()),
-      "without JavaScript: every lesson link and the start link",
+        (await p.locator("a[data-course-start]").isVisible()) &&
+        (await p
+          .locator("a[data-course-start]")
+          .evaluate((a) => (a as HTMLAnchorElement).pathname)) ===
+          lessonPath(FIRST.slug),
+      "without JavaScript: every lesson link, and the start link to lesson 1",
     );
     await ctx.close();
   }

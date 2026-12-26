@@ -95,7 +95,7 @@ try {
   check(
     (await there(d.locator(tree(BIC)))) &&
       (await title(d, "BICFI")) &&
-      (await d.locator("[aria-current='true']").count()) === 0,
+      (await d.locator("main [aria-current='true']").count()) === 0,
     "round trip, not in the sample: the tree and panel show it and the XML marks nothing",
   );
   await d.click(`[data-id="${MSGID}"]`);
@@ -119,7 +119,7 @@ try {
   await search(d, "InstructingAgent", "GrpHdr/InstgAgt");
   check(
     (await there(d.locator(tree("GrpHdr/InstgAgt")))) &&
-      (await d.locator("[aria-current='true']").count()) === 0,
+      (await d.locator("main [aria-current='true']").count()) === 0,
     "search pick of a path not in the sample leaves nothing marked in the XML pane",
   );
 
@@ -184,7 +184,7 @@ try {
     () => ({
       tab: document.querySelector("[role=tab][aria-selected=true]")
         ?.textContent,
-      marked: document.querySelectorAll("[aria-current='true']").length,
+      marked: document.querySelectorAll("main [aria-current='true']").length,
     }),
     (v) => v.tab === "XML" && v.marked === 0,
   );

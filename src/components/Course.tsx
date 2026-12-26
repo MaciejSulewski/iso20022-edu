@@ -143,7 +143,8 @@ export default function Course({
                     onChange={() => toggle(l.slug)}
                     class="mt-0.5 size-5 shrink-0 accent-accent"
                   />
-                  <a href={l.href} lang={l.lang} class="min-w-0">
+                  {/* self-baseline: the list number lines up with the title, not the checkbox */}
+                  <a href={l.href} lang={l.lang} class="min-w-0 self-baseline">
                     {l.title}
                   </a>
                 </div>

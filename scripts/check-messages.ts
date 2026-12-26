@@ -93,6 +93,19 @@ try {
       ),
   );
 
+  // 4. the header links the section and marks it: "page" on its own page (4b: "true" below it)
+  const current = (href: string) =>
+    document
+      .querySelector(`header nav a[href="${href}"]`)
+      ?.getAttribute("aria-current") ?? null;
+  await settle(
+    en,
+    `4. the header links ${BASE}messages/ with aria-current="page"`,
+    current,
+    (c) => c === "page",
+    `${BASE}messages/`,
+  );
+
   // 2. the Polish index: same list, English content marked, one fallback notice
   const pl = await open(`${url}pl/messages/`);
   const plUi = JSON.parse(readFileSync("src/i18n/ui.pl.json", "utf8")) as {
@@ -131,6 +144,13 @@ try {
         .filter((id) => !id.includes("/")),
     }),
     (s) => s.h1 === pacs002?.name && !!top && same(s.top, top),
+  );
+  await settle(
+    en,
+    `4b. on the ${PACS002} page the header link has aria-current="true"`,
+    current,
+    (c) => c === "true",
+    `${BASE}messages/`,
   );
   await en.click(`[data-id="${MSGID}"]`);
   await settle(

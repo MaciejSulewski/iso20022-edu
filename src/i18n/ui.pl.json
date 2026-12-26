@@ -1,5 +1,10 @@
 {
   "site.title": "ISO 20022 Edu",
+  "nav.label": "Menu główne",
+  "nav.course": "Kurs",
+  "nav.messages": "Komunikaty",
+  "nav.flows": "Przepływy",
+  "nav.glossary": "Słownik",
   "footer.disclaimer": "Projekt edukacyjny, niezwiązany z ISO ani ze Swift.",
   "footer.code_licence": "Kod: licencja MIT",
   "footer.content_licence": "Treść: licencja CC BY 4.0",

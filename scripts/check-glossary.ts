@@ -52,7 +52,7 @@ const open = async (width: number, to: string) => {
 const links = (p: Awaited<ReturnType<typeof open>>) =>
   p.evaluate(
     (o) =>
-      [...document.querySelectorAll("a[href]")]
+      [...document.querySelectorAll("main a[href]")]
         .map((a) => new URL((a as HTMLAnchorElement).href))
         .filter(
           (u) => u.origin === o && u.pathname.startsWith("/iso20022-edu/"),

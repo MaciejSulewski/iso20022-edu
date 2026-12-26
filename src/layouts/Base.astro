@@ -6,6 +6,7 @@ import Palette from "../components/Palette";
 import { t } from "../i18n/t";
 import { pageBase, switchHref, type Locale } from "../i18n/locale";
 import { ownFirst } from "../lib/palette";
+import { navSection } from "../lib/nav";
 
 interface Props {
   locale: Locale;
@@ -69,6 +70,25 @@ const labels = {
     "palette.error": t("palette.error", locale),
   },
 };
+const section = navSection(Astro.url.pathname, pages);
+const nav = (
+  [
+    ["course", pages],
+    ["messages", `${pages}messages/`],
+    ["flows", `${pages}flows/`],
+    ["glossary", `${pages}glossary/`],
+  ] as const
+).map(([id, href]) => ({
+  href,
+  label: t(`nav.${id}`, locale),
+  // "page" on the section's own page, "true" below it
+  current:
+    id !== section
+      ? undefined
+      : Astro.url.pathname === href
+        ? ("page" as const)
+        : ("true" as const),
+}));
 const ogImage = new URL(`${import.meta.env.BASE_URL}og.png`, Astro.site);
 ---
 
@@ -116,8 +136,29 @@ const ogImage = new URL(`${import.meta.env.BASE_URL}og.png`, Astro.site);
     <meta name="twitter:image" content={ogImage} />
   </head>
   <body>
-    <header class="flex items-center justify-between gap-4 p-4">
-      <a href={pages}>{t("site.title", locale)}</a>
+    <header class="flex flex-wrap items-center gap-x-6 gap-y-2 p-4">
+      <a class="mr-auto md:mr-0" href={pages}>
+        {t("site.title", locale)}
+      </a>
+      {/* below md the links take a second row of their own */}
+      <nav
+        aria-label={t("nav.label", locale)}
+        class="order-last w-full md:order-none md:mr-auto md:w-auto"
+      >
+        <ul class="flex flex-wrap gap-x-5 gap-y-1">
+          {nav.map((n) => (
+            <li>
+              <a
+                class="inline-block py-1 text-muted no-underline decoration-accent decoration-2 underline-offset-8 hover:text-fg hover:underline aria-[current]:font-semibold aria-[current]:text-fg aria-[current]:underline"
+                href={n.href}
+                aria-current={n.current}
+              >
+                {n.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
       <div class="flex items-center gap-2">
         <Palette
           client:idle
