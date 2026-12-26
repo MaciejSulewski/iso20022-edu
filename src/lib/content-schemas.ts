@@ -195,7 +195,8 @@ export const QuizSchema = z
           elements: z.array(z.string()).default([]),
         }),
       )
-      .min(1),
+      .min(4)
+      .max(8),
   })
   .refine((q) => q.message || q.questions.every((x) => !x.elements.length), {
     message: "elements need a message",

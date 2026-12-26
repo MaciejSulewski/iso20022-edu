@@ -44,7 +44,7 @@ const pathOf = (n: Next) =>
 const FIRST = LESSONS[0]!;
 const LESSON = `${url}lessons/${FIRST.slug}/`;
 const TITLE = FIRST.entry.data.title;
-const PHRASE = "exchanging"; // a word only this lesson uses, so the glossary pages do not crowd it out
+const PHRASE = "groceries"; // a word only this lesson uses, so the glossary pages do not crowd it out
 
 const browser = await chromium.launch();
 let bad = 0;
@@ -92,6 +92,19 @@ try {
       document.querySelector<HTMLAnchorElement>("a[data-course-start]")
         ?.pathname,
     (p) => p === lessonPath(FIRST.slug),
+  );
+
+  const skip = ui["home.skip"]!.replace("{title}", ui["course.why.title"]!);
+  await settle(
+    home,
+    `home page: "${skip}"`,
+    () =>
+      document
+        .querySelector("main a[href='#module-why']")
+        ?.closest("p")
+        ?.textContent?.replace(/\s+/g, " ")
+        .trim(),
+    (s) => s === skip,
   );
 
   for (const l of LESSONS) {
