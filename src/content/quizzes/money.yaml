@@ -7,11 +7,11 @@ lastReviewed:
   by: Claude (AI review, T-133; owner review open, T-141)
 questions:
   - id: debtor
-    prompt: "Ana pays Ben EUR 50.00 by bank transfer. Who is the debtor?"
+    prompt: "Marta pays Joris EUR 50.00 by bank transfer. Who is the debtor?"
     options:
-      - "Ben, because he receives the money."
-      - "Ana, because she owes the money and is paying it."
-      - "Ana's bank, because it sends the money."
+      - "Joris, because he receives the money."
+      - "Marta, because she owes the money and is paying it."
+      - "Marta's bank, because it sends the money."
     answer: 1
     explanation: "The debtor is the party that owes the amount, so here the payer. The creditor is the party the money is due to. The payer's bank handles the payment for the debtor, so here it is an agent."
     lesson: who-is-who

@@ -21,7 +21,7 @@ You want to pay someone. Before anything else, it helps to see who is involved, 
 
 Here is the story this course follows. A company called Example Debtor Ltd owes EUR 1000.00 to another company, Example Creditor GmbH, and wants to pay it. Both names are made up.
 
-An **account** is a record a bank keeps for a customer: what came in, what went out and how much is left. Unlike handing over cash, a transfer between accounts needs a bank to carry it out. There are four parts to this story:
+An **account** is a record a bank keeps for a customer: what came in, what went out and how much is left. Unlike handing over cash, a transfer between accounts needs a bank or another payment firm to carry it out. There are four parts to this story:
 
 - The **payer** is the one whose money is being sent: Example Debtor Ltd.
 - The **payee** is the one who is to receive it: Example Creditor GmbH.

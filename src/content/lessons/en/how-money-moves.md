@@ -49,7 +49,7 @@ In our story the accounts are at different banks: the payer's at TESTGB2LXXX, th
 
 In our story the two banks can do the second directly: the payer's bank, TESTGB2LXXX, has an account at the payee's bank, TESTDEFFXXX. The payee's bank lowers the balance of that account by EUR 1000.00 and raises Example Creditor GmbH's balance by the same amount. The payer's bank, for its part, takes EUR 1000.00 off Example Debtor Ltd's balance.
 
-The other common way, for two banks in general, is for both to hold accounts at a third place that they both use, often the **central bank**, the public institution where a country's banks hold accounts of their own. There the payer's bank's balance goes down and the payee's bank's balance goes up by the same amount, and each bank updates its own customer's balance.
+The other common way, for two banks in general, is for both to hold accounts at a third place that they both use, often the **central bank**, the public institution where the banks of a country or currency area hold accounts of their own. There the payer's bank's balance goes down and the payee's bank's balance goes up by the same amount, and each bank updates its own customer's balance.
 
 The idea is the same as inside one bank: banks have accounts too, and paying between them changes records.
 
