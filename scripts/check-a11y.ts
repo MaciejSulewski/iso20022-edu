@@ -138,7 +138,10 @@ async function scanView({ page, width, theme }: (typeof jobs)[number]) {
   }
 }
 
-const workers = Number(process.env.A11Y_WORKERS) || availableParallelism();
+// junk or anything below 1 falls back to the default: a pool of none would scan nothing
+const workers =
+  Math.max(0, Math.floor(Number(process.env.A11Y_WORKERS) || 0)) ||
+  availableParallelism();
 const browser = await chromium.launch();
 try {
   const queue = jobs.values();
@@ -153,4 +156,4 @@ try {
   server.close();
 }
 console.log(`${scans} scans, ${bad} violation(s)`);
-if (bad) process.exit(1);
+if (bad || !scans) process.exit(1);
