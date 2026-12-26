@@ -60,7 +60,7 @@ The message on its own still moves nothing, just as in the first lesson of this 
 
 ## What is different from a pacs.008?
 
-|                              | pacs.008          | pacs.009               |
+| Point of comparison          | pacs.008          | pacs.009               |
 | ---------------------------- | ----------------- | ---------------------- |
 | Made for                     | Customer payments | Payments between banks |
 | Debtor and creditor          | Usually customers | Financial institutions |
