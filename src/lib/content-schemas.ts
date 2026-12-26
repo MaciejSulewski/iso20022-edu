@@ -40,6 +40,18 @@ export const SampleSchema = z.strictObject({
   order: z.number().int(),
 });
 
+/** The course modules in order. */
+export const MODULES = [
+  "money",
+  "why",
+  "payment",
+  "settlement",
+  "exceptions",
+  "reading",
+  "mt",
+] as const;
+export type ModuleId = (typeof MODULES)[number];
+
 /** The "Start here" steps in order; one lesson per step. */
 export const STEPS = [
   "lesson",
