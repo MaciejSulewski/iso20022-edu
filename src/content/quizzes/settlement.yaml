@@ -1,0 +1,80 @@
+id: settlement
+title: "How banks settle: quiz"
+summary: "Eight multiple-choice questions on when and where the money moves between banks, scored when you press one button."
+module: settlement
+lastReviewed:
+  date: "2026-12-26"
+  by: Claude (AI-drafted, AI review in T-136; human review pending, T-143)
+questions:
+  - id: news-or-money
+    prompt: "On 21 November TESTDEFFXXX receives a pacs.008 for EUR 1000.00. The settlement date in it is 23 November. What does TESTDEFFXXX have on 21 November?"
+    options:
+      - "The EUR 1000.00, because a pacs.008 carries the money with it."
+      - "Nothing it can use, because a message only counts from its settlement date."
+      - "The news of a payment. The money is due to move between the banks two days later."
+    answer: 2
+    explanation: "A message is information. Money moves when balances change in a bank's books, and this message says that is to happen on 23 November."
+    lesson: message-is-not-money
+  - id: whose-word
+    prompt: "TESTGB2LXXX has money in an account at TESTDEFFXXX. Someone who works at TESTDEFFXXX talks about this account. Which word fits?"
+    options:
+      - "Vostro, because the money belongs to the other bank."
+      - "Nostro, because TESTDEFFXXX keeps the books."
+      - "Nostro, because the account is at TESTDEFFXXX."
+    answer: 0
+    explanation: "Nostro is what the owner of the money says, wherever the books are kept. TESTDEFFXXX keeps the account for another bank, so from its side it is a vostro: your account with us."
+    lesson: nostro-vostro-loro
+  - id: inda-books
+    prompt: "TESTGB2LXXX sends TESTDEFFXXX a pacs.008 for EUR 1000.00 with the code INDA. What happens between the two banks in our story?"
+    options:
+      - "TESTGB2LXXX adds EUR 1000.00 to an account that TESTDEFFXXX has with it."
+      - "TESTDEFFXXX takes EUR 1000.00 from the account that TESTGB2LXXX has with it."
+      - "A third bank takes EUR 1000.00 from TESTGB2LXXX and gives it to TESTDEFFXXX."
+    answer: 1
+    explanation: "With INDA the instructed agent settles. That is the bank that receives the message, TESTDEFFXXX. In our story it lowers the balance of the account TESTGB2LXXX has in its books."
+    lesson: settlement-methods
+  - id: inga-books
+    prompt: "North Bank and South Bank each have an account with the other. North Bank sends South Bank a payment with the code INGA. Where would you look for the booking between them?"
+    options:
+      - "In North Bank's books, where South Bank's balance goes up."
+      - "In South Bank's books, where North Bank's balance goes down."
+      - "In both, because each bank settles one half."
+    answer: 0
+    explanation: "With INGA the instructing agent settles, the bank that sends the message. North Bank keeps an account for South Bank, so it can pay by raising that balance. A booking in South Bank's books would fit INDA."
+    lesson: settlement-methods
+  - id: clrg-meaning
+    prompt: "A pacs.008 carries the code CLRG. What does that tell the bank that receives it?"
+    options:
+      - "It should take the money from the sender's account in its own books."
+      - "The sender has asked one other bank to pass the money on with a second message."
+      - "The money moves through a system that many banks share."
+    answer: 2
+    explanation: "CLRG means settlement through a payment clearing system. The first answer would fit INDA, and the second describes a cover payment, COVE."
+    lesson: settlement-methods
+  - id: bank-as-debtor
+    prompt: "TESTGB2LXXX borrowed money from TESTDEFFXXX and pays it back with a pacs.009. Who are the debtor and the creditor?"
+    options:
+      - "The debtor is TESTDEFFXXX, which gave the loan, and the creditor is TESTGB2LXXX."
+      - "The debtor is TESTGB2LXXX and the creditor is TESTDEFFXXX."
+      - "There are none, because both banks are only agents here."
+    answer: 1
+    explanation: "The debtor owes the money and the creditor is due to receive it. TESTGB2LXXX is paying its own debt, so here the two banks are the debtor and the creditor, not agents for customers."
+    lesson: bank-to-bank-payments
+  - id: which-moves
+    prompt: "A bank uses the cover method for a customer payment and sends a pacs.008 and a pacs.009. Which of them leads to the change in the balances the two customers' banks hold at the third bank?"
+    options:
+      - "The pacs.009, which goes to the third bank."
+      - "The pacs.008, which goes to the payee's bank."
+      - "Both: the pacs.008 for the amount and the pacs.009 for the fees."
+    answer: 0
+    explanation: "The pacs.008 tells the payee's bank about the payment. The pacs.009 goes to the bank where both have an account, and that bank changes the two balances."
+    lesson: cover-payments
+  - id: why-third-bank
+    prompt: "Two banks have no account with each other in the currency of a payment. Why does the cover method bring in a third bank?"
+    options:
+      - "Because only a third bank may read the names of the customers."
+      - "Because the payee's bank cannot receive a pacs.008 from the payer's bank."
+      - "Because both have an account there, so it can lower one balance and raise the other."
+    answer: 2
+    explanation: "Money between banks moves by changing balances in someone's books. If neither bank keeps a suitable account for the other, they need a bank that keeps one for each of them. The pacs.008 can still go straight to the payee's bank."
+    lesson: cover-payments
