@@ -14,9 +14,9 @@ Rules:
 (max 3 open tasks)
 
 ## Waiting on me
-- [ ] T-128 Review the Polish UI strings and the Polish lesson what-is-pacs008 #me #stage/2
-- [ ] T-081 Review the mapping #me #phase/7
-- [ ] T-093 Review the lessons for accuracy #me #phase/5
+- [x] T-128 Review the Polish UI strings and the Polish lesson what-is-pacs008 (AI review by Claude, delegated by the owner; not a human expert review) #me #stage/2 ✅ 2026-12-26 [PR #98](https://github.com/MaciejSulewski/iso20022-edu/pull/98)
+- [x] T-081 Review the mapping (AI review by Claude, delegated by the owner; not a human expert review) #me #phase/7 ✅ 2026-12-26 [PR #98](https://github.com/MaciejSulewski/iso20022-edu/pull/98)
+- [x] T-093 Review the lessons for accuracy (AI review by Claude, delegated by the owner; not a human expert review) #me #phase/5 ✅ 2026-12-26 [PR #98](https://github.com/MaciejSulewski/iso20022-edu/pull/98)
 
 ## Next
 ### Phase 5: pacs.008 depth
@@ -26,13 +26,13 @@ Rules:
 ### Phase 9: hardening
 ### Stage 2: more messages
 Order: T-112 first, then one message per task with the `add-message` skill (each with a `#me` review task), then the multi-message flows. pacs.002.001.16 and pacs.004.001.15 XSDs are already in `schemas/`.
-- [ ] T-115 Review the pacs.002 content for accuracy #me #stage/2
-- [ ] T-117 Review the pacs.004 content for accuracy #me #stage/2
-- [ ] T-119 Review the camt.056 and camt.029 content for accuracy #me #stage/2
-- [ ] T-121 Review the pain.001 content for accuracy #me #stage/2
-- [ ] T-123 Review the camt.053 and camt.054 content for accuracy #me #stage/2
-- [ ] T-125 Review the multi-message flows for accuracy #me #stage/2
-- [ ] T-131 Review the Polish strings of the flows index (`flows.title`, `flows.lead`, `footer.flows`) #me #stage/2
+- [x] T-115 Review the pacs.002 content for accuracy (AI review by Claude, delegated by the owner; not a human expert review) #me #stage/2 ✅ 2026-12-26 [PR #98](https://github.com/MaciejSulewski/iso20022-edu/pull/98)
+- [x] T-117 Review the pacs.004 content for accuracy (AI review by Claude, delegated by the owner; not a human expert review) #me #stage/2 ✅ 2026-12-26 [PR #98](https://github.com/MaciejSulewski/iso20022-edu/pull/98)
+- [x] T-119 Review the camt.056 and camt.029 content for accuracy (AI review by Claude, delegated by the owner; not a human expert review) #me #stage/2 ✅ 2026-12-26 [PR #98](https://github.com/MaciejSulewski/iso20022-edu/pull/98)
+- [x] T-121 Review the pain.001 content for accuracy (AI review by Claude, delegated by the owner; not a human expert review) #me #stage/2 ✅ 2026-12-26 [PR #98](https://github.com/MaciejSulewski/iso20022-edu/pull/98)
+- [x] T-123 Review the camt.053 and camt.054 content for accuracy (AI review by Claude, delegated by the owner; not a human expert review) #me #stage/2 ✅ 2026-12-26 [PR #98](https://github.com/MaciejSulewski/iso20022-edu/pull/98)
+- [x] T-125 Review the multi-message flows for accuracy (AI review by Claude, delegated by the owner; not a human expert review) #me #stage/2 ✅ 2026-12-26 [PR #98](https://github.com/MaciejSulewski/iso20022-edu/pull/98)
+- [x] T-131 Review the Polish strings of the flows index (`flows.title`, `flows.lead`, `footer.flows`) (AI review by Claude, delegated by the owner; not a human expert review) #me #stage/2 ✅ 2026-12-26 [PR #98](https://github.com/MaciejSulewski/iso20022-edu/pull/98)
 
 ## Done
 - [x] T-130 A `/flows/` index page (and `/pl/flows/`) listing every flow with its title and summary, linked from the footer or the header. Done when: each of the five flow pages is reachable by clicking from the home page, `check:a11y` and `check:ui` cover the page #agent #stage/2 ✅ 2026-12-08 [PR #92](https://github.com/MaciejSulewski/iso20022-edu/pull/92) (`/flows/` and `/pl/flows/` list the five flows from the YAML; footer link "Flows" on every page; `check-flows-index.ts` in `check:ui`; Polish strings AI-drafted, unreviewed until T-131)
