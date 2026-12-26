@@ -9,8 +9,8 @@ questions:
   - id: news-or-money
     prompt: "On 21 November TESTDEFFXXX receives a pacs.008 for EUR 1000.00. The settlement date in it is 23 November. What does TESTDEFFXXX have on 21 November?"
     options:
-      - "The EUR 1000.00, because a pacs.008 carries the money with it."
-      - "Nothing it can use, because a message only counts from its settlement date."
+      - "The EUR 1000.00, because the money arrives together with the message."
+      - "Nothing at all, because the message does not count until 23 November."
       - "The news of a payment. The money is due to move between the banks two days later."
     answer: 2
     explanation: "A message is information. Money moves when balances change in a bank's books, and this message says that is to happen on 23 November."
@@ -63,8 +63,8 @@ questions:
   - id: which-moves
     prompt: "A bank uses the cover method for a customer payment and sends a pacs.008 and a pacs.009. Which of them leads to the change in the balances the two customers' banks hold at the third bank?"
     options:
-      - "The pacs.009, which goes to the third bank."
-      - "The pacs.008, which goes to the payee's bank."
+      - "The pacs.009."
+      - "The pacs.008."
       - "Both: the pacs.008 for the amount and the pacs.009 for the fees."
     answer: 0
     explanation: "The pacs.008 tells the payee's bank about the payment. The pacs.009 goes to the bank where both have an account, and that bank changes the two balances."
@@ -76,5 +76,5 @@ questions:
       - "Because the payee's bank cannot receive a pacs.008 from the payer's bank."
       - "Because both have an account there, so it can lower one balance and raise the other."
     answer: 2
-    explanation: "Money between banks moves by changing balances in someone's books. If neither bank keeps a suitable account for the other, they need a bank that keeps one for each of them. The pacs.008 can still go straight to the payee's bank."
+    explanation: "Money between banks moves by changing balances in someone's books. If neither bank keeps a suitable account for the other, a bank that keeps one for each of them can make the booking. The pacs.008 can still go straight to the payee's bank."
     lesson: cover-payments

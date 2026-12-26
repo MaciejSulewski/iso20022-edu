@@ -67,7 +67,7 @@ The receiver takes the money from the sender's account. For the sender, that acc
 
 ## INGA: in the sender's books
 
-Now suppose the payment cannot be completed: the account of Example Creditor GmbH turns out to be closed. TESTDEFFXXX sends the money back. A message called a payment return (pacs.004) does this, and it carries the same four codes.
+Now suppose the payment cannot be completed: the account of Example Creditor GmbH turns out to be closed. TESTDEFFXXX has to give the money back. The message for that is the payment return (pacs.004), and it carries one of the same four codes.
 
 The direction has turned round. TESTDEFFXXX is now the sender, so it is the instructing agent. With `INGA`, the sender settles. In our story it again uses the account TESTGB2LXXX has in its books, but this time the balance goes up:
 
@@ -80,7 +80,7 @@ The second line is our own simplification. In this version of the story the EUR 
 
 Compare the two examples. The books are the same both times: those of TESTDEFFXXX. The code changed because TESTDEFFXXX was the receiver in the first message and is the sender in the second.
 
-`INGA` is not only for returns. A pacs.008 can carry it too, when the sending bank keeps the account of the receiving bank.
+`INGA` is not only for returns. A pacs.008 can carry it too, when the sending bank keeps an account for the receiving bank. It then pays by raising the balance of that account in its own books.
 
 ## CLRG: through a system many banks share
 

@@ -37,7 +37,7 @@ The message in our story carries two dates:
 
 The second date is called the **interbank settlement date**. ISO defines it as the "Date on which the amount of money ceases to be available to the agent that owes it and when the amount of money becomes available to the agent to which it is due." An agent, remember, is a bank that handles the payment for others.
 
-In plain words: up to that day the money belongs to the paying bank's side, and from that day the receiving bank can use it.
+In plain words: up to that day the paying bank can use the money, and from that day the receiving bank can.
 
 The two dates can also be the same day. The point is only that they answer two questions: when was the message made, and when does the money move?
 
@@ -64,7 +64,9 @@ It can also be the other way round. The European Central Bank describes a paymen
 
 Between the message and the settlement, the receiving bank knows about money it does not have yet. If it pays its customer straight away, it uses its own money and trusts that the rest will follow. The last lesson of this module shows what can go wrong then.
 
-It also helps you read what others write. ISO's own description says a pacs.008 "is used to move funds". Take that as the purpose of the message. The message gives the instruction, and the books are where the move happens.
+It also helps you read what others write. ISO's own description says a pacs.008 "is used to move funds". Take that as the purpose of the message.
+
+ISO goes further for two banks that settle over an account one of them has with the other, as in our story. It says the message then "contains both the funds for the customer transfer(s) as well as the payment details". Those are ISO's words. We read them like this: one message does two jobs. It gives the details of the payment and also asks for the settlement, so no second message is needed for the money. The balances still change only when the bank that keeps the books makes the entry.
 
 ## Check your understanding
 

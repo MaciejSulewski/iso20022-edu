@@ -9,6 +9,8 @@ related:
   - settlement
   - interbank-settlement-amount
   - interbank-settlement-date
+  - clearing-system
+  - cover-payment
 lesson: settlement-methods
 lastReviewed:
   date: "2026-12-26"

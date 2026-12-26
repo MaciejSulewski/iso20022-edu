@@ -13,9 +13,6 @@ sources:
   - title: "Nostro and vostro accounts (Wikipedia)"
     url: https://en.wikipedia.org/wiki/Nostro_and_vostro_accounts
     retrieved: "2026-12-27"
-  - title: "ISO 20022 eRepository, edition 2026-09-04 (pacs.008.001.14: interbank settlement date, settlement method codes, cover and serial method)"
-    url: https://www.iso20022.org/iso-20022-message-definitions
-    retrieved: "2026-12-26"
 lastReviewed:
   date: "2026-12-26"
   by: Claude (AI-drafted, AI review in T-136; human review pending, T-143)

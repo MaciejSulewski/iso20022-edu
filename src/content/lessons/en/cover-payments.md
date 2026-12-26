@@ -1,6 +1,6 @@
 ---
 title: Cover payments
-summary: When two banks have no account with each other in the right currency, one message can tell and another can pay. What the pacs.008 and the pacs.009 each do, and what can go wrong.
+summary: When two banks have no account with each other in the right currency, one message tells the payee's bank about the payment and another asks a third bank to move the money. What the pacs.008 and the pacs.009 each do, and what can go wrong.
 module: settlement
 order: 5
 message: pacs.009.001.13
@@ -26,7 +26,7 @@ lastReviewed:
 
 ## What if the two banks hold no account with each other?
 
-Then they need a bank where both of them have one.
+One way is to use a bank where both of them have an account. That is what this lesson shows. (A clearing system, or a longer chain of banks, are others.)
 
 Here is a new made-up payment. Sample Importer Ltd, a customer of TESTGB2LXXX, owes USD 3100.00 to Sample Supplier GmbH, a customer of TESTDEFFXXX. You know that TESTGB2LXXX has a euro account at TESTDEFFXXX. But this payment is in US dollars, and in our story the two banks have no dollar account with each other.
 
@@ -36,14 +36,14 @@ Both do have a dollar account at a third bank, TESTUS33XXX. The money can move t
 
 In the **cover method**, the payer's bank sends two messages:
 
-| Message  | Goes to     | Its job         |
-| -------- | ----------- | --------------- |
-| pacs.008 | TESTDEFFXXX | Tells           |
-| pacs.009 | TESTUS33XXX | Moves the money |
+| Message  | Goes to     | Its job                        |
+| -------- | ----------- | ------------------------------ |
+| pacs.008 | TESTDEFFXXX | Tells about the payment        |
+| pacs.009 | TESTUS33XXX | Asks for the money to be moved |
 
 **The pacs.008 tells.** It goes straight to the creditor's bank and says who pays whom, how much and what for. Its settlement method is `COVE`, which means: the money comes through a separate cover payment. The message also names TESTUS33XXX as the bank the money comes through. ISO calls a bank in this role a **reimbursement agent**.
 
-**The pacs.009 moves the money.** It goes to TESTUS33XXX and is a transfer from one bank to another, as in the previous lesson. The debtor is TESTGB2LXXX and the creditor is TESTDEFFXXX. This transfer is the **cover payment**: it covers the customer payment with money.
+**The pacs.009 gets the money moved.** It goes to TESTUS33XXX and asks it to make a transfer from one bank to another, as in the previous lesson. The debtor is TESTGB2LXXX and the creditor is TESTDEFFXXX. This transfer is the **cover payment**: it covers the customer payment with money. The money moves when TESTUS33XXX changes its books.
 
 TESTDEFFXXX does not receive the pacs.009 in this example.
 
@@ -74,15 +74,15 @@ The part lets the bank in the middle see whose payment it is handling. A 2016 re
 
 The banks could also use the **serial method**, which you met in the previous module. TESTGB2LXXX would send the pacs.008 to TESTUS33XXX, and TESTUS33XXX would send a new one to TESTDEFFXXX. The information and the money then travel together, step by step, and no pacs.009 is needed.
 
-The CPMI report says the cover method is generally considered faster. It also notes that with the serial method, the creditor's bank does not know a payment is coming until the banks in between have handled it. The report recommends neither. It leaves the choice to the banks.
+The CPMI report compares the two methods. It dates from 2016 and describes payments sent with the older MT messages, so read the points here and in the next section with that in mind. It says the cover method is generally considered faster. It also notes that with the serial method, the creditor's bank does not know a payment is coming until the banks in between have handled it. The report recommends neither. It leaves the choice to the banks.
 
 ## What can go wrong
 
 With cover, the news and the money take different routes. So one can arrive without the other.
 
-Suppose TESTDEFFXXX has the pacs.008, but the cover is stopped at a bank on the way, for example because of a check on the payment. TESTDEFFXXX knows about USD 3100.00 that it does not have. The CPMI report describes the danger: a bank may feel pressed to pay its customer before the money is there, and must then be able to take the payment back.
+Suppose TESTDEFFXXX has the pacs.008, but the cover is stopped at TESTUS33XXX, for example because of a check on the payment. TESTDEFFXXX knows about USD 3100.00 that it does not have. The CPMI report describes the danger: a bank may feel pressed to pay its customer before the money is there, and must then be able to take the payment back.
 
-The report also says that the receiving bank has to match the two flows, the payment details and the money. That describes how banks work with the older messages the report covers. It is not a rule of ISO 20022.
+The report also says that the receiving bank has to match two flows of messages, the payment details and the cover. In our example TESTDEFFXXX gets no pacs.009, so it matches the pacs.008 with the money that arrives on its account. Matching is how the report describes the work of banks. It is not a rule of ISO 20022.
 
 This is the first lesson of the module again: a message arrived, but that does not mean the money has moved.
 

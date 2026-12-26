@@ -73,7 +73,7 @@ A pacs.009 does not have to go straight from the debtor to the creditor. Like a 
 
 ## One more job
 
-The pacs.009 can also have a customer payment behind it. A bank then uses it to send the money for a customer payment whose details travel in a separate message. It is still a transfer from one bank to another, but it also names the customers. That is a cover payment, the subject of the next lesson.
+The pacs.009 can also have a customer payment behind it. A bank then uses it to get the money moved for a customer payment whose details travel in a separate message. It is still a transfer from one bank to another, but it can also name the customers. That is a cover payment, the subject of the next lesson.
 
 You can look at the full loan example in the workspace through the links below. That is optional.
 
