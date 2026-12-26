@@ -44,7 +44,7 @@ const pathOf = (n: Next) =>
 const FIRST = LESSONS[0]!;
 const LESSON = `${url}lessons/${FIRST.slug}/`;
 const TITLE = FIRST.entry.data.title;
-const PHRASE = "exchanging"; // a word only this lesson uses, so the glossary pages do not crowd it out
+const PHRASE = "groceries"; // a word only this lesson uses, so the glossary pages do not crowd it out
 
 const browser = await chromium.launch();
 let bad = 0;

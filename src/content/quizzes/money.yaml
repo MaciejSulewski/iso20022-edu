@@ -1,0 +1,62 @@
+id: money
+title: "How money moves: quiz"
+summary: "Six multiple-choice questions on who takes part in a payment and how money gets from bank to bank, scored when you press one button."
+module: money
+lastReviewed:
+  date: "2026-12-26"
+  by: Claude (AI review, delegated by the owner, T-133)
+questions:
+  - id: debtor
+    prompt: "Example Debtor Ltd pays EUR 1000.00 to Example Creditor GmbH. Who is the debtor?"
+    options:
+      - "Example Creditor GmbH, because it receives the money."
+      - "Example Debtor Ltd, because it owes the money and is paying it."
+      - "The payer's bank, because it sends the money."
+    answer: 1
+    explanation: "The debtor is the party that owes the amount, so here the payer. The creditor is the party the money is due to. A bank is an agent, not the debtor."
+    lesson: who-is-who
+  - id: creditor-agent
+    prompt: "What is the creditor agent?"
+    options:
+      - "The bank that looks after an account for the creditor."
+      - "The bank that looks after an account for the debtor."
+      - "A person who collects debts for the creditor."
+    answer: 0
+    explanation: "ISO calls a bank an agent and names it by whom it serves. The creditor agent services an account for the creditor, the debtor agent for the debtor."
+    lesson: who-is-who
+  - id: balance
+    prompt: "What is the balance in your bank account?"
+    options:
+      - "A pile of notes the bank keeps separately in your name."
+      - "A record of money the bank is holding in a vault and cannot use."
+      - "A record in the bank's books of how much it owes you."
+    answer: 2
+    explanation: "A balance is an entry in the bank's records. It shows what the bank owes you, not notes set aside for you."
+    lesson: how-money-moves
+  - id: same-bank
+    prompt: "Payer and payee bank with the same bank. What happens to make the payment?"
+    options:
+      - "The bank changes two records in its own books: one balance goes down, the other up."
+      - "The bank sends the notes to the central bank first."
+      - "Another bank has to stand in between."
+    answer: 0
+    explanation: "Both accounts are in the same books, so the bank lowers one balance and raises the other. No other bank is needed."
+    lesson: how-money-moves
+  - id: two-banks
+    prompt: "The payer and payee use different banks. What has to happen?"
+    options:
+      - "Only the payee's bank has to be told; no money has to move between the banks."
+      - "The payee's bank has to learn about the payment, and money has to get from one bank to the other."
+      - "The payer's bank writes the new balance directly into the payee's bank's books."
+    answer: 1
+    explanation: "One bank cannot write in another's books. The payee's bank needs the information, and the money has to move, for example through accounts both banks hold at a central bank."
+    lesson: how-money-moves
+  - id: intermediary
+    prompt: "What is an intermediary agent?"
+    options:
+      - "The payer's bank."
+      - "A customer who passes a payment on to someone else."
+      - "A bank between the debtor agent and the creditor agent."
+    answer: 2
+    explanation: "When the two banks cannot deal with each other directly, a bank in between can carry the payment on. ISO calls it an intermediary agent."
+    lesson: how-money-moves
