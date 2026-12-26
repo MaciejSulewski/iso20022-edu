@@ -724,7 +724,7 @@ const withQuiz = (
     summary: "S",
     module: "money",
     lastReviewed: { date: "2026-11-23", by: "u" },
-    questions: [quizQ(1, 0), quizQ(2, 1), quizQ(3, 2)],
+    questions: [quizQ(1, 0), quizQ(2, 1), quizQ(3, 2), quizQ(4, 0)],
   };
   edit?.(data);
   return {
@@ -822,11 +822,23 @@ test("quiz right answers must not all sit at one index", () => {
     ),
     /z.yaml: every right answer is option 2/,
   );
-  // two questions are too few to judge
-  const two = withQuiz((q) => {
-    q.questions = [quizQ(1, 1), quizQ(2, 1)];
-  });
-  assert.deepEqual(checkContent(two).errors, []);
+});
+
+test("no message id before message-families", () => {
+  const named = (module: string, order: number, text: string) => {
+    const l = lessonFile("a.md", module, order);
+    return errs(withLessons({ ...l, text } as typeof l));
+  };
+  const re = /a\.md: names a message before message-families/;
+  for (const t of ["pain.001", "PACS.008", "a camt.053", "MT103", "MT 202"]) {
+    assert.match(named("money", 1, t), re, t);
+    assert.match(named("why", 1, t), re, t);
+  }
+  assert.doesNotMatch(named("money", 1, "pain, pacs, camt, MT and MX"), re);
+  assert.doesNotMatch(named("why", 2, "pacs.008"), re);
+  assert.doesNotMatch(named("mt", 1, "MT 103"), re);
+  const quiz = withQuiz((q) => (q.questions[0]!.prompt = "What is\nMT 103?"));
+  assert.match(errs(quiz), /z\.yaml: names a message before message-families/);
 });
 
 const withChangelog = (edit?: (d: Record<string, unknown>) => void) => {
