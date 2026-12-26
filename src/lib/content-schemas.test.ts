@@ -16,6 +16,10 @@ const message = {
   family: "pacs",
   name: "X",
   purpose: "y",
+  plainTitle: { en: "a", pl: "b" },
+  group: "between-banks",
+  order: 1,
+  route: { from: "debtorAgent", to: "creditorAgent" },
   sources: [
     { title: "t", url: "https://example.org/a", retrieved: "2026-11-21" },
   ],
@@ -28,6 +32,15 @@ test("valid message passes", () =>
 test("missing lastReviewed fails", () => {
   const bad = { ...message, lastReviewed: undefined };
   assert.ok(!MessageSchema.safeParse(bad).success);
+});
+
+test("a message needs a route between two parties and both plain titles", () => {
+  for (const bad of [
+    { ...message, route: undefined },
+    { ...message, route: { from: "debtor", to: "debtor" } },
+    { ...message, plainTitle: { en: "a" } },
+  ])
+    assert.ok(!MessageSchema.safeParse(bad).success);
 });
 
 test("bad source URL fails", () => {

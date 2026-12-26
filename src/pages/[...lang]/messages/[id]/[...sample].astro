@@ -6,6 +6,8 @@ import { buildTree } from "../../../../lib/xml-tree";
 import { termsByPath } from "../../../../lib/glossary";
 import { childRecords } from "../../../../lib/schema-tree";
 import { rootTypeName } from "../../../../lib/resolver";
+import { resolveLessons } from "../../../../lib/lessons";
+import { usesOf } from "../../../../lib/messages";
 import { t } from "../../../../i18n/t";
 import { localeFromParam, pageBase } from "../../../../i18n/locale";
 import type { Schema } from "../../../../../scripts/schema-model";
@@ -37,6 +39,31 @@ const base = import.meta.env.BASE_URL; // tree/ JSON is not localised
 const locale = localeFromParam(Astro.params.lang);
 const pages = pageBase(locale);
 const isDefault = sample.id === samples[0]!.id;
+// English-only content on a Polish page
+const en = locale === "en" ? undefined : "en";
+const uses = usesOf(
+  message.id,
+  resolveLessons(await getCollection("lessons"), locale),
+  (await getCollection("flows")).sort((x, y) => x.id.localeCompare(y.id)),
+);
+const usedBy = [
+  {
+    kind: "lessons" as const,
+    links: uses.lessons.map((l) => ({
+      href: `${pages}lessons/${l.slug}/`,
+      title: l.entry.data.title,
+      lang: l.fallback ? en : undefined,
+    })),
+  },
+  {
+    kind: "flows" as const,
+    links: uses.flows.map((f) => ({
+      href: `${pages}flows/${f.id}/`,
+      title: f.data.title,
+      lang: en,
+    })),
+  },
+].filter((u) => u.links.length);
 // Vite ?raw keeps paths independent of the working directory.
 const xmls = import.meta.glob("../../../../content/samples/*.xml", {
   query: "?raw",
@@ -164,12 +191,57 @@ const labels = {
   pagefind={isDefault}
 >
   <div class="mx-auto max-w-5xl px-4">
-    <h1 class="text-3xl font-bold break-words">{message.data.name}</h1>
-    <p class="mt-1 font-mono text-sm text-muted">{message.id}</p>
-    <p class="mt-4">{sample.data.scenario}</p>
-    <p class="mt-2 mb-6 text-muted">{t("xml.lead", locale)}</p>
+    <div class="flex flex-wrap items-baseline gap-x-3">
+      <h1 class="max-w-full text-3xl font-bold break-words">
+        {message.data.name}
+      </h1>
+      <p class="font-mono text-sm text-muted">{message.id}</p>
+      <p data-message-title>{message.data.plainTitle[locale]}</p>
+    </div>
+    {/* side by side on wide screens: every line here pushes the workspace panes down */}
+    <div class="mb-3 grid gap-x-6 text-sm lg:grid-cols-2">
+      <div>
+        <p class="mt-1" lang={en} data-message-purpose>
+          {message.data.purpose}
+        </p>
+        {usedBy.length > 0 && (
+          <details class="mt-2 rounded border border-line" data-message-uses>
+            <summary class="cursor-pointer px-4 py-1 font-semibold">
+              {t("messages.uses", locale)}
+            </summary>
+            <div class="grid gap-2 border-t border-line px-4 py-3 text-sm">
+              {usedBy.map((u) => (
+                <div
+                  class="flex flex-wrap items-baseline gap-x-4 gap-y-1"
+                  {...{ [`data-message-${u.kind}`]: true }}
+                >
+                  <h2 class="font-semibold">
+                    {t(`messages.${u.kind}`, locale)}
+                  </h2>
+                  <ul class="contents">
+                    {u.links.map((l) => (
+                      <li>
+                        <a href={l.href} lang={l.lang}>
+                          {l.title}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </details>
+        )}
+      </div>
+      <div>
+        <p class="mt-2 lg:mt-1" lang={en}>
+          {sample.data.scenario}
+        </p>
+        <p class="mt-1 text-muted">{t("xml.lead", locale)}</p>
+      </div>
+    </div>
     {samples.length > 1 && (
-      <nav aria-label={t("xml.samples", locale)} class="mb-6">
+      <nav aria-label={t("xml.samples", locale)} class="mb-3">
         <p class="mb-2 text-sm font-semibold">{t("xml.samples", locale)}</p>
         <ul class="grid gap-2 sm:grid-cols-2">
           {samples.map((s, i) => (
@@ -177,11 +249,11 @@ const labels = {
               <a
                 href={`${pages}messages/${message.id}/${i ? `${s.id}/` : ""}`}
                 aria-current={s.id === sample.id ? "page" : undefined}
-                class="block h-full rounded border border-line px-3 py-2 hover:bg-line/30 aria-[current=page]:border-l-4 aria-[current=page]:font-semibold"
+                class="flex h-full flex-wrap items-baseline gap-x-3 rounded border border-line px-3 py-2 hover:bg-line/30 aria-[current=page]:border-l-4 aria-[current=page]:font-semibold"
               >
-                <span class="block">{s.data.title}</span>
+                <span>{s.data.title}</span>
                 {s.id === sample.id && (
-                  <span class="block text-sm font-normal text-muted">
+                  <span class="text-sm font-normal text-muted">
                     {t("xml.samples.current", locale)}
                   </span>
                 )}

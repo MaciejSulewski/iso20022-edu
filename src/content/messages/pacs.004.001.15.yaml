@@ -1,6 +1,14 @@
 id: pacs.004.001.15
 family: pacs
 name: PaymentReturn
+plainTitle:
+  en: Return of a payment
+  pl: Zwrot płatności
+group: exceptions
+order: 1
+route:
+  from: creditorAgent
+  to: debtorAgent
 purpose: >-
   Sent by an agent to hand the funds of an earlier, already settled payment
   back along the chain to the agent it came from, usually with a reason for
@@ -11,4 +19,4 @@ sources:
     retrieved: "2026-11-29"
 lastReviewed:
   date: "2026-12-26"
-  by: Claude (AI review, delegated by the owner, T-117)
+  by: "Claude (AI review, delegated by the owner, T-117); plain title, group and route: AI review in T-134, owner review open (T-148)"

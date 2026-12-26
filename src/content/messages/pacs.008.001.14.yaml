@@ -1,6 +1,14 @@
 id: pacs.008.001.14
 family: pacs
 name: FIToFICustomerCreditTransfer
+plainTitle:
+  en: Customer credit transfer between banks
+  pl: Przelew klienta między bankami
+group: between-banks
+order: 1
+route:
+  from: debtorAgent
+  to: creditorAgent
 purpose: >-
   Moves a customer credit transfer from one financial institution to the next,
   carrying the instruction and the settlement details between the agents.
@@ -11,4 +19,4 @@ sources:
     retrieved: "2026-11-21"
 lastReviewed:
   date: "2026-12-26"
-  by: Claude (AI review, delegated by the owner, T-093)
+  by: "Claude (AI review, delegated by the owner, T-093); plain title, group and route: AI review in T-134, owner review open (T-148)"

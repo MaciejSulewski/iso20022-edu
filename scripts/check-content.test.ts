@@ -12,6 +12,7 @@ const schema: Schema = JSON.parse(
 );
 const id = "pacs.008.001.14";
 const loc = { en: "x" };
+const loc2 = { en: "x", pl: "y" };
 const base = (): Input => ({
   schemas: [schema],
   messages: [
@@ -22,6 +23,10 @@ const base = (): Input => ({
         family: "pacs",
         name: "n",
         purpose: "p",
+        plainTitle: loc2,
+        group: "between-banks",
+        order: 1,
+        route: { from: "debtorAgent", to: "creditorAgent" },
         sources: [
           { title: "t", url: "https://example.com", retrieved: "2026-01-01" },
         ],

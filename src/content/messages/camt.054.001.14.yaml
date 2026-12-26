@@ -1,6 +1,14 @@
 id: camt.054.001.14
 family: camt
 name: BankToCustomerDebitCreditNotification
+plainTitle:
+  en: Notice of entries on an account
+  pl: Powiadomienie o zapisach na rachunku
+group: bank-to-customer
+order: 1
+route:
+  from: creditorAgent
+  to: creditor
 purpose: >-
   The bank that services an account sends it to the account owner, or to a
   party the owner has authorised, to tell it about one or more debit or
@@ -13,4 +21,4 @@ sources:
     retrieved: "2026-12-07"
 lastReviewed:
   date: "2026-12-26"
-  by: Claude (AI review, delegated by the owner, T-123)
+  by: "Claude (AI review, delegated by the owner, T-123); plain title, group and route: AI review in T-134, owner review open (T-148)"

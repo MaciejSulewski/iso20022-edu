@@ -12,11 +12,36 @@ const Overlay = z.strictObject({
   notes: Loc.optional(),
 });
 
+/** Groups of the Messages page, in order. */
+export const MESSAGE_GROUPS = [
+  "customer-to-bank",
+  "between-banks",
+  "bank-to-customer",
+  "exceptions",
+] as const;
+export type MessageGroup = (typeof MESSAGE_GROUPS)[number];
+
+/** The lanes of the payment map, left to right. */
+export const PARTIES = [
+  "debtor",
+  "debtorAgent",
+  "creditorAgent",
+  "creditor",
+] as const;
+
 export const MessageSchema = z.strictObject({
   id: z.string(),
   family: z.string(),
   name: z.string(),
   purpose: z.string(),
+  plainTitle: z.strictObject({ en: z.string().min(1), pl: z.string().min(1) }),
+  group: z.enum(MESSAGE_GROUPS),
+  /** Position inside the group. */
+  order: z.number().int().min(1),
+  /** Who sends it to whom, on the map. */
+  route: z
+    .strictObject({ from: z.enum(PARTIES), to: z.enum(PARTIES) })
+    .refine((r) => r.from !== r.to, { message: "from and to must differ" }),
   mtEquivalent: z.string().optional(),
   sources: z
     .array(z.strictObject({ title: z.string(), url: z.url(), retrieved: day }))

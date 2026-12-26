@@ -1,6 +1,14 @@
 id: pain.001.001.13
 family: pain
 name: CustomerCreditTransferInitiation
+plainTitle:
+  en: Customer asks its bank to pay
+  pl: Klient zleca swojemu bankowi płatność
+group: customer-to-bank
+order: 1
+route:
+  from: debtor
+  to: debtorAgent
 purpose: >-
   Sent by a customer, or by a party acting for the customer, to the customer's
   bank (directly or through a forwarding bank) to ask it to make one or more
@@ -14,4 +22,4 @@ sources:
     retrieved: "2026-12-06"
 lastReviewed:
   date: "2026-12-26"
-  by: Claude (AI review, delegated by the owner, T-121)
+  by: "Claude (AI review, delegated by the owner, T-121); plain title, group and route: AI review in T-134, owner review open (T-148)"
