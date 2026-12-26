@@ -1,7 +1,7 @@
 // Browser check for the quiz: scoring and verdicts against the YAML's answers, Try again, keyboard only,
-// no sideways scroll at 390px, axe on the results state, the lesson and Start here links.
+// no sideways scroll at 390px, axe on the results state, the lesson and home page links.
 // Expected values come from the YAML, never from the page. Needs a built dist (npm run build).
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { parse as parseYaml } from "yaml";
 import { chromium, type Page } from "playwright";
@@ -25,7 +25,21 @@ const PAGE = `${url}quiz/${quiz.id}/`;
 const RIGHT = "Right";
 const WRONG = "Not quite";
 const SKIPPED = "Not answered";
-const LESSON = "check-yourself";
+// the quiz closes its module: the module's last lesson leads to it
+const MODULE = (quiz as unknown as { module: string }).module;
+const LESSON = readdirSync("src/content/lessons/en")
+  .map((f) => {
+    const front = readFileSync(`src/content/lessons/en/${f}`, "utf8").split(
+      /^---$/m,
+    )[1]!;
+    const { module, order } = parseYaml(front) as {
+      module: string;
+      order: number;
+    };
+    return { slug: f.replace(/\.md$/, ""), module, order };
+  })
+  .filter((l) => l.module === MODULE)
+  .sort((a, b) => b.order - a.order)[0]!.slug;
 
 const browser = await chromium.launch();
 let bad = 0;
@@ -280,28 +294,29 @@ try {
     await p.context().close();
   }
 
-  // (g) the lesson's tool link and Start here step 6 go to the quiz
+  // (g) the module's last lesson and the module on the home page link the quiz
   {
     const want = `${BASE}quiz/${quiz.id}/`;
     const l = await open(1280, `${url}lessons/${LESSON}/`);
     await settle(
       l,
-      `(g) lesson ${LESSON}: a "Take the quiz" link goes to ${want}`,
+      `(g) lesson ${LESSON}: the forward link goes to ${want}`,
       () =>
-        [...document.querySelectorAll("article a")]
-          .filter((a) => a.textContent === "Take the quiz")
-          .map((a) => (a as HTMLAnchorElement).pathname),
+        [...document.querySelectorAll("a[data-done]")].map(
+          (a) => (a as HTMLAnchorElement).pathname,
+        ),
       (hrefs) => hrefs.length === 1 && hrefs[0] === want,
     );
     const h = await open(1280, url);
     await settle(
       h,
-      `(g) Start here: step 6 links ${want}`,
-      () =>
-        [...document.querySelectorAll("#step-quiz ~ div a")].map(
+      `(g) home page: module ${MODULE} links ${want}`,
+      (id) =>
+        [...document.querySelectorAll(`#module-${id} a`)].map(
           (a) => (a as HTMLAnchorElement).pathname,
         ),
       (hrefs) => hrefs.includes(want),
+      MODULE,
     );
   }
 } finally {

@@ -1,48 +1,49 @@
-// Browser check for the lessons: Start here links, lesson page structure, related-element deep links, palette search.
-// Needs a built dist (npm run build, which also runs Pagefind).
+// Browser check for the lessons: the course on the home page, lesson page structure, related-element deep
+// links, the walk through the course, palette search. Expected values come from the front matter and the
+// quiz YAML. Needs a built dist (npm run build, which also runs Pagefind).
+import { readdirSync, readFileSync } from "node:fs";
+import { parse as parseYaml } from "yaml";
 import { chromium } from "playwright";
+import { LessonSchema, QuizSchema } from "../src/lib/content-schemas.ts";
+import { afterLesson, afterQuiz, buildCourse } from "../src/lib/course.ts";
+import type { Next } from "../src/lib/course.ts";
+import { toolLabelKey, toolPath } from "../src/lib/lesson-tools.ts";
+import { resolveLessons } from "../src/lib/lessons.ts";
 import { serveDist } from "./serve-dist.ts";
 import { verifying } from "./ui-wait.ts";
 
 const { server, url } = await serveDist();
 const BASE = "/iso20022-edu/";
-const WORKSPACE = `${BASE}messages/pacs.008.001.14/`;
-// the six lessons in step order, with the step each belongs to
-const LESSONS = [
-  { step: "lesson", slug: "what-is-pacs008", title: "What is pacs.008?" },
-  { step: "xml", slug: "read-the-xml", title: "Reading the annotated XML" },
-  {
-    step: "tree",
-    slug: "explore-the-tree",
-    title: "Exploring the schema tree",
-  },
-  {
-    step: "flow",
-    slug: "follow-the-flow",
-    title: "Following a payment from bank to bank",
-  },
-  { step: "mapping", slug: "from-mt103", title: "From MT 103 to pacs.008" },
-  { step: "quiz", slug: "check-yourself", title: "Check yourself: a recap" },
-];
-// steps that have a tool, with where it lives; the others show only their lesson link
-const TOOLS: Record<string, string> = {
-  xml: WORKSPACE,
-  tree: WORKSPACE,
-  flow: `${BASE}flows/pacs.008-agent-chain/`,
-  mapping: `${BASE}mappings/mt103-pacs.008/`,
-  quiz: `${BASE}quiz/pacs.008/`,
-};
-// the tool link's wording per step
-const label = (step: string) =>
-  step === "flow"
-    ? "Open the flow"
-    : step === "mapping"
-      ? "Open the mapping table"
-      : step === "quiz"
-        ? "Take the quiz"
-        : "Open the workspace";
-const LESSON = `${url}lessons/${LESSONS[0]!.slug}/`;
-const TITLE = LESSONS[0]!.title;
+const ui = JSON.parse(readFileSync("src/i18n/ui.en.json", "utf8")) as Record<
+  string,
+  string
+>;
+const entries = readdirSync("src/content/lessons/en").map((f) => ({
+  id: `en/${f.replace(/\.md$/, "")}`,
+  data: LessonSchema.parse(
+    parseYaml(
+      readFileSync(`src/content/lessons/en/${f}`, "utf8").split(/^---$/m)[1]!,
+    ),
+  ),
+}));
+const quizzes = readdirSync("src/content/quizzes").map((f) => {
+  const data = QuizSchema.parse(
+    parseYaml(readFileSync(`src/content/quizzes/${f}`, "utf8")),
+  );
+  return { id: data.id, data };
+});
+const LESSONS = resolveLessons(entries, "en");
+const course = buildCourse(LESSONS, quizzes);
+const lessonPath = (slug: string) => `${BASE}lessons/${slug}/`;
+const pathOf = (n: Next) =>
+  n.kind === "lesson"
+    ? lessonPath(n.slug)
+    : n.kind === "quiz"
+      ? `${BASE}quiz/${n.id}/`
+      : BASE;
+const FIRST = LESSONS[0]!;
+const LESSON = `${url}lessons/${FIRST.slug}/`;
+const TITLE = FIRST.entry.data.title;
 const PHRASE = "exchanging"; // a word only this lesson uses, so the glossary pages do not crowd it out
 
 const browser = await chromium.launch();
@@ -61,90 +62,50 @@ const page = async (width: number, to: string) => {
 };
 
 try {
-  // 1. Start here: step 1 links to a lesson page; "All lessons" links to the index
+  // 1. the home page lists exactly the modules, lessons and quizzes of the course, in order
   const home = await page(1280, url);
+  const want = course.map((m) => ({
+    id: `module-${m.id}`,
+    title: `${m.number + 1}. ${ui[`course.${m.id}.title`]}`,
+    links: [
+      ...m.lessons.map((l) => lessonPath(l.slug)),
+      ...(m.quiz ? [`${BASE}quiz/${m.quiz}/`] : []),
+    ],
+  }));
   await settle(
     home,
-    "Start here: step 1 links to a /lessons/ page, and All lessons links to the index",
-    () => ({
-      step: [...document.querySelectorAll("#step-lesson ~ div a")].map(
-        (a) => (a as HTMLAnchorElement).pathname,
-      ),
-      all: [...document.querySelectorAll("a")]
-        .filter((a) => a.textContent === "All lessons")
-        .map((a) => a.pathname),
-    }),
-    (s) =>
-      s.step.length === 1 &&
-      /^\/iso20022-edu\/lessons\/[^/]+\/$/.test(s.step[0]!) &&
-      s.all.length === 1 &&
-      s.all[0] === "/iso20022-edu/lessons/",
-  );
-
-  // 1b. every step links its lesson; steps with a tool also keep the tool link; the others link nothing else
-  await settle(
-    home,
-    "Start here: every step links its lesson (and only xml, tree, flow, mapping and quiz also their tool)",
+    `home page: modules ${course.map((m) => m.id).join(", ")} with their lessons and quizzes, in order`,
     () =>
-      Object.fromEntries(
-        ["lesson", "xml", "tree", "flow", "mapping", "quiz"].map((id) => [
-          id,
-          [...document.querySelectorAll(`#step-${id} ~ div a`)].map(
-            (a) => (a as HTMLAnchorElement).pathname,
-          ),
-        ]),
-      ),
-    (s) =>
-      LESSONS.every((l) => {
-        const links = s[l.step] ?? [];
-        const lesson = `${BASE}lessons/${l.slug}/`;
-        const tool = TOOLS[l.step];
-        return tool
-          ? links.length === 2 && links.includes(tool) && links.includes(lesson)
-          : links.length === 1 && links[0] === lesson;
-      }),
-  );
-
-  // 1c. the lesson links appear in step order
-  await settle(
-    home,
-    "Start here: the six lesson links are in step order",
-    () =>
-      [...document.querySelectorAll("a")]
-        .map((a) => (a as HTMLAnchorElement).pathname)
-        .filter(
-          (h) =>
-            /\/lessons\/[^/]+\/$/.test(h) && h !== "/iso20022-edu/lessons/",
+      [...document.querySelectorAll("main section[id^=module-]")].map((s) => ({
+        id: s.id,
+        title: s.querySelector("h2")?.textContent?.trim(),
+        links: [...s.querySelectorAll("a")].map(
+          (a) => (a as HTMLAnchorElement).pathname,
         ),
-    (hrefs) =>
-      [...new Set(hrefs)].join() ===
-      LESSONS.map((l) => `${BASE}lessons/${l.slug}/`).join(),
+      })),
+    (s) => JSON.stringify(s) === JSON.stringify(want),
   );
-
-  // 1d. after hydration the step numbers read "1." to "6." (a split text node once doubled the dot)
   await settle(
     home,
-    "Start here: after hydration each step number is its position and one dot",
-    () => ({
-      hydrated: !document.querySelector("astro-island[ssr]"),
-      numbers: [
-        ...document.querySelectorAll("ol label > span:first-child"),
-      ].map((s) => s.textContent),
-    }),
-    (s) =>
-      s.hydrated &&
-      s.numbers.join() === LESSONS.map((_, i) => `${i + 1}.`).join(),
+    "home page: the start link goes to the first lesson",
+    () =>
+      document.querySelector<HTMLAnchorElement>("a[data-course-start]")
+        ?.pathname,
+    (p) => p === lessonPath(FIRST.slug),
   );
 
   for (const l of LESSONS) {
-    const lessonUrl = `${url}lessons/${l.slug}/`;
+    const { slug } = l;
+    const { title, tool, message, relatedElements } = l.entry.data;
     // 2. the lesson page
-    const p = await page(1280, lessonUrl);
+    const p = await page(1280, `${url}lessons/${slug}/`);
     await settle(
       p,
-      `lesson ${l.slug}: one h1 with the title, the draft notice, Sources with at least one link`,
+      `lesson ${slug}: one h1 with the title, the draft notice, Sources with at least one link`,
       () => ({
-        h1: [...document.querySelectorAll("h1")].map((h) => h.textContent),
+        h1: [...document.querySelectorAll("h1")].map((h) =>
+          h.textContent?.trim(),
+        ),
         draft: document.body.textContent!.includes(
           "AI-drafted from public sources and checked by an AI reviewer, not by a human expert.",
         ),
@@ -152,99 +113,100 @@ try {
           .length,
       }),
       (s) =>
-        s.h1.length === 1 && s.h1[0] === l.title && s.draft && s.sources >= 1,
+        s.h1.length === 1 && s.h1[0] === title && s.draft && s.sources >= 1,
     );
 
-    // 2b. the tool link at the end of the lesson: its wording and target (steps without a tool have none)
-    const tool = TOOLS[l.step];
+    // 2b. the tool link at the end of the lesson: its wording and target (a lesson without a tool has none)
+    const wantTool = tool
+      ? [{ text: ui[toolLabelKey(tool.kind)], path: BASE + toolPath(tool) }]
+      : [];
     await settle(
       p,
-      `${l.slug}: the tool link ${tool ? `reads "${label(l.step)}" and goes to ${tool}` : "is absent"}`,
+      `${slug}: the tool link is ${JSON.stringify(wantTool)}`,
       () =>
         [...document.querySelectorAll("article > p > a")]
-          .filter(
-            (a) =>
-              a.textContent?.startsWith("Open the") ||
-              a.textContent === "Take the quiz",
-          )
+          .filter((a) => a.textContent?.trim().startsWith("Open the"))
           .map((a) => ({
-            text: a.textContent,
+            text: a.textContent?.trim(),
             path: (a as HTMLAnchorElement).pathname,
           })),
-      (links) =>
-        JSON.stringify(links) ===
-        JSON.stringify(
-          tool
-            ? [
-                {
-                  text: label(l.step),
-                  path: tool,
-                },
-              ]
-            : [],
-        ),
+      (links) => JSON.stringify(links) === JSON.stringify(wantTool),
     );
 
     // 3. related-element links point into the workspace and select the element
-    const hrefs = await settle(
-      p,
-      `${l.slug}: related-element links go to /messages/pacs.008.001.14/#<path>`,
-      () =>
-        [...document.querySelectorAll("#related ~ ul a")].map((a) => ({
-          href:
-            (a as HTMLAnchorElement).pathname + (a as HTMLAnchorElement).hash,
-          text: a.textContent,
-        })),
-      (links) =>
-        links.length > 0 &&
-        links.every(
-          (a) => a.href === `/iso20022-edu/messages/pacs.008.001.14/#${a.text}`,
-        ),
-    );
-    const first = hrefs?.[0]?.text ?? "";
-    await p.locator("#related ~ ul a").first().click();
-    await p
-      .waitForURL(`${url}messages/pacs.008.001.14/#${first}`)
-      .catch(() => {}); // a miss shows up in the settled read below
+    if (!relatedElements.length) continue;
+    const workspace = `${BASE}messages/${message}/`;
     await settle(
       p,
-      `${l.slug}: following the first related link selects ${first} in the tree`,
+      `${slug}: related-element links go to ${workspace}#<path>`,
+      () =>
+        [...document.querySelectorAll("#related ~ ul a")].map(
+          (a) =>
+            (a as HTMLAnchorElement).pathname + (a as HTMLAnchorElement).hash,
+        ),
+      (links) =>
+        links.join() ===
+        relatedElements.map((path) => `${workspace}#${path}`).join(),
+    );
+    const first = relatedElements[0]!;
+    const target = `${url}messages/${message}/#${first}`;
+    await p.locator("#related ~ ul a").first().click();
+    await p.waitForURL(target).catch(() => {}); // a miss shows up in the settled read below
+    await settle(
+      p,
+      `${slug}: following the first related link selects ${first} in the tree`,
       (path) => ({
         tree: !!document.querySelector(
           `[role=treeitem][aria-selected='true'][data-path="${path}"]`,
         ),
         url: location.pathname + location.hash,
       }),
-      (s) =>
-        s.tree && s.url === `/iso20022-edu/messages/pacs.008.001.14/#${first}`,
+      (s) => s.tree && s.url === `${workspace}#${first}`,
       first,
     );
   }
 
-  // 3b. previous/next walk 1 to 6 and back
-  const w = await page(1280, `${url}lessons/${LESSONS[0]!.slug}/`);
-  const nav = (rel: string) =>
-    document.querySelectorAll(`a[rel=${rel}]`).length;
-  await settle(w, "lesson 1 has no previous link", nav, (n) => n === 0, "prev");
-  for (const l of LESSONS.slice(1)) {
-    await w.locator("a[rel=next]").click();
-    await w.waitForURL(`${url}lessons/${l.slug}/`).catch(() => {});
-    await settle(
-      w,
-      `Next walks to ${l.slug}`,
-      () => location.pathname,
-      (p) => p === `${BASE}lessons/${l.slug}/`,
+  // 3b. the forward link walks the course from the first lesson to the end, through the quizzes
+  const w = await page(1280, LESSON);
+  await settle(
+    w,
+    "the first lesson has no previous link",
+    () => document.querySelectorAll("a[rel=prev]").length,
+    (n) => n === 0,
+  );
+  let at: Next = { kind: "lesson", slug: FIRST.slug };
+  for (let i = 0; at.kind !== "end"; i++) {
+    const next: Next =
+      at.kind === "lesson"
+        ? afterLesson(course, at.slug)
+        : afterQuiz(course, at.id);
+    // a quiz at the very end has no forward link: its way out is "Back to the course"
+    if (at.kind === "quiz" && next.kind === "end") break;
+    const link = w.locator(
+      at.kind === "lesson" ? "a[data-done]" : "a[rel=next]",
     );
-  }
-  await settle(w, "lesson 6 has no next link", nav, (n) => n === 0, "next");
-  for (const l of LESSONS.slice(0, -1).reverse()) {
-    await w.locator("a[rel=prev]").click();
-    await w.waitForURL(`${url}lessons/${l.slug}/`).catch(() => {});
+    await link.click();
+    await w.waitForURL(new URL(pathOf(next), url).href).catch(() => {});
     await settle(
       w,
+      `step ${i + 1}: forward goes to ${pathOf(next)}`,
+      () => location.pathname,
+      (p) => p === pathOf(next),
+    );
+    at = next;
+  }
+
+  // 3c. previous goes back one lesson, across modules
+  const last = LESSONS.at(-1)!;
+  const b = await page(1280, `${url}lessons/${last.slug}/`);
+  for (const l of LESSONS.slice(0, -1).reverse()) {
+    await b.locator("a[rel=prev]").click();
+    await b.waitForURL(`${url}lessons/${l.slug}/`).catch(() => {});
+    await settle(
+      b,
       `Previous walks back to ${l.slug}`,
       () => location.pathname,
-      (p) => p === `${BASE}lessons/${l.slug}/`,
+      (p) => p === lessonPath(l.slug),
     );
   }
 

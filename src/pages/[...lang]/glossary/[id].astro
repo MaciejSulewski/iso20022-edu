@@ -108,9 +108,10 @@ if (lesson && !lessonEntry)
     {lessonEntry && (
       <p class="mt-10">
         <a href={`${pages}lessons/${lesson}/`}>
-          {t("glossary.lesson", locale)
-            .replace("{n}", String(lessonEntry.data.order))
-            .replace("{title}", lessonEntry.data.title)}
+          {t("glossary.lesson", locale).replace(
+            "{title}",
+            lessonEntry.data.title,
+          )}
         </a>
       </p>
     )}

@@ -8,7 +8,7 @@ import { throttle, verifying } from "./ui-wait.ts";
 
 const PL = `${BASE}pl/`;
 const ui = JSON.parse(readFileSync("src/i18n/ui.pl.json", "utf8")) as Record<
-  "lang.fallback" | "home.start.title",
+  "lang.fallback" | "home.title",
   string
 >;
 const title = (lang: string, slug: string) =>
@@ -154,9 +154,9 @@ try {
   const c = await open(PL);
   await settle(
     c,
-    `7. /pl/ shows the Start here heading "${ui["home.start.title"]}"`,
-    () => document.querySelector("main h2")?.textContent?.trim() ?? "",
-    (h) => h === ui["home.start.title"],
+    `7. /pl/ shows the h1 "${ui["home.title"]}"`,
+    () => document.querySelector("main h1")?.textContent?.trim() ?? "",
+    (h) => h === ui["home.title"],
   );
 } finally {
   await browser.close();

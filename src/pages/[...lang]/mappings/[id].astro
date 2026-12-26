@@ -172,9 +172,7 @@ const tables = [
 
     <p class="mt-10">
       <a href={`${pages}lessons/${lesson}/`}>
-        {t("mapping.lesson", locale)
-          .replace("{n}", String(lessonEntry.data.order))
-          .replace("{title}", lessonEntry.data.title)}
+        {t("mapping.lesson", locale).replace("{title}", lessonEntry.data.title)}
       </a>
     </p>
 

@@ -1,9 +1,12 @@
 ---
 title: From MT 103 to pacs.008
 summary: What an MT 103 is, why pacs.008 breaks information into more parts, two examples of how that looks in the schema, and where to find the MT 103 mapping table.
-step: mapping
-order: 5
+module: mt
+order: 1
 message: pacs.008.001.14
+tool:
+  kind: mapping
+  id: mt103-pacs.008
 relatedElements:
   - CdtTrfTxInf/Dbtr/PstlAdr
   - CdtTrfTxInf/Dbtr/PstlAdr/AdrLine
@@ -36,7 +39,7 @@ A table that pairs MT 103 fields with pacs.008 elements is on its own page, link
 
 ## Why ISO 20022 has more parts
 
-An ISO 20022 message is built from named elements, as lessons 2 and 3 showed. The Bank of England handbook talks about "enhanced data", meaning data beyond the minimum that the existing MT formats require. For CHAPS it makes sending such data optional at first, then mandates some of it, such as purpose codes and legal entity identifiers.
+An ISO 20022 message is built from named elements, as [Reading the annotated XML](../read-the-xml/) and [Exploring the schema tree](../explore-the-tree/) showed. The Bank of England handbook talks about "enhanced data", meaning data beyond the minimum that the existing MT formats require. For CHAPS it makes sending such data optional at first, then mandates some of it, such as purpose codes and legal entity identifiers.
 
 The idea behind that is simple. A computer can check or route a postcode that sits in its own element. It can do little with the same postcode buried in a line of text.
 
@@ -50,7 +53,7 @@ Both examples follow one pattern: where you once wrote a line of text, you now h
 
 ## What did not change
 
-A pacs.008 still says who pays whom, how much, through which banks. Lesson 1 and the workspace cover that.
+A pacs.008 still says who pays whom, how much, through which banks. [What is pacs.008?](../what-is-pacs008/) and the workspace cover that.
 
 ## Check your understanding
 

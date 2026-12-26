@@ -1,8 +1,9 @@
 import type { Locale } from "../i18n/locale.ts";
+import { MODULES, type ModuleId } from "./content-schemas.ts";
 
 // The English set defines the lessons; a locale's own file replaces its English twin.
 export function resolveLessons<
-  E extends { id: string; data: { order: number } },
+  E extends { id: string; data: { module: ModuleId; order: number } },
 >(
   entries: E[],
   locale: Locale,
@@ -17,5 +18,10 @@ export function resolveLessons<
         ? { slug, entry: own, fallback: false }
         : { slug, entry: en, fallback: true };
     })
-    .sort((a, b) => a.entry.data.order - b.entry.data.order);
+    .sort(
+      (a, b) =>
+        MODULES.indexOf(a.entry.data.module) -
+          MODULES.indexOf(b.entry.data.module) ||
+        a.entry.data.order - b.entry.data.order,
+    );
 }

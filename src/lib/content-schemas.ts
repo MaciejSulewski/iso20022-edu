@@ -52,16 +52,6 @@ export const MODULES = [
 ] as const;
 export type ModuleId = (typeof MODULES)[number];
 
-/** The "Start here" steps in order; one lesson per step. */
-export const STEPS = [
-  "lesson",
-  "xml",
-  "tree",
-  "flow",
-  "mapping",
-  "quiz",
-] as const;
-
 const Sources = z
   .array(
     z.strictObject({
@@ -73,16 +63,28 @@ const Sources = z
   .min(1);
 const Reviewed = z.strictObject({ date: day, by: z.string() });
 
-export const LessonSchema = z.strictObject({
-  title: z.string().min(1),
-  summary: z.string().min(1),
-  step: z.enum(STEPS),
-  order: z.number().int().min(1).max(STEPS.length),
-  message: z.string().min(1),
-  relatedElements: z.array(z.string()).default([]),
-  sources: Sources,
-  lastReviewed: Reviewed,
-});
+export const LessonSchema = z
+  .strictObject({
+    title: z.string().min(1),
+    summary: z.string().min(1),
+    module: z.enum(MODULES),
+    /** Position inside the module. */
+    order: z.number().int().min(1),
+    message: z.string().min(1).optional(),
+    /** The tool the lesson sends the reader to. */
+    tool: z
+      .strictObject({
+        kind: z.enum(["message", "flow", "mapping"]),
+        id: z.string().min(1),
+      })
+      .optional(),
+    relatedElements: z.array(z.string()).default([]),
+    sources: Sources,
+    lastReviewed: Reviewed,
+  })
+  .refine((l) => l.message || l.relatedElements.length === 0, {
+    message: "relatedElements needs a message",
+  });
 
 const FlowStep = z.strictObject({
   from: z.string().min(1),
@@ -173,27 +175,31 @@ export const GlossarySchema = z.strictObject({
   lastReviewed: Reviewed,
 });
 
-export const QuizSchema = z.strictObject({
-  id: z.string().min(1),
-  message: z.string(),
-  title: z.string().min(1),
-  summary: z.string().min(1),
-  lesson: z.string(),
-  lastReviewed: Reviewed,
-  questions: z
-    .array(
-      z.strictObject({
-        id: z.string().min(1),
-        prompt: z.string().min(1),
-        options: z.array(z.string().min(1)).min(3).max(4),
-        answer: z.number().int().min(0),
-        explanation: z.string().min(1),
-        lesson: z.string().optional(),
-        elements: z.array(z.string()).default([]),
-      }),
-    )
-    .min(1),
-});
+export const QuizSchema = z
+  .strictObject({
+    id: z.string().min(1),
+    message: z.string().optional(),
+    title: z.string().min(1),
+    summary: z.string().min(1),
+    module: z.enum(MODULES),
+    lastReviewed: Reviewed,
+    questions: z
+      .array(
+        z.strictObject({
+          id: z.string().min(1),
+          prompt: z.string().min(1),
+          options: z.array(z.string().min(1)).min(3).max(4),
+          answer: z.number().int().min(0),
+          explanation: z.string().min(1),
+          lesson: z.string().optional(),
+          elements: z.array(z.string()).default([]),
+        }),
+      )
+      .min(1),
+  })
+  .refine((q) => q.message || q.questions.every((x) => !x.elements.length), {
+    message: "elements need a message",
+  });
 
 export const ChangelogSchema = z.strictObject({
   id: z.string().regex(/^\d{4}-\d{2}-\d{2}-[a-z0-9-]+$/, "YYYY-MM-DD-slug"),
