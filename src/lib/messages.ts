@@ -8,9 +8,7 @@ export function byGroup<
     group,
     messages: messages
       .filter((m) => m.data.group === group)
-      .sort(
-        (a, b) => a.data.order - b.data.order || a.id.localeCompare(b.id),
-      ),
+      .sort((a, b) => a.data.order - b.data.order || a.id.localeCompare(b.id)),
   })).filter((g) => g.messages.length);
 }
 
@@ -21,13 +19,16 @@ export const shortId = (id: string) => id.split(".").slice(0, 2).join(".");
 export function usesOf<
   L extends {
     entry: {
-      data: { message?: string; tool?: { kind: string; id: string } };
+      data: {
+        message?: string | undefined;
+        tool?: { kind: string; id: string } | undefined;
+      };
     };
   },
   F extends {
     data: {
       message: string;
-      variants: { steps: { messageId?: string }[] }[];
+      variants: { steps: { messageId?: string | undefined }[] }[];
     };
   },
 >(id: string, lessons: L[], flows: F[]): { lessons: L[]; flows: F[] } {

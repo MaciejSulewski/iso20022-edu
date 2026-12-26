@@ -4,6 +4,8 @@ import Base from "../../../layouts/Base.astro";
 import FallbackNotice from "../../../components/FallbackNotice.astro";
 import { t } from "../../../i18n/t";
 import { localeFromParam, pageBase } from "../../../i18n/locale";
+import { PARTIES } from "../../../lib/content-schemas";
+import { byGroup, shortId } from "../../../lib/messages";
 
 export const getStaticPaths = () =>
   [undefined, "pl"].map((lang) => ({ params: { lang } }));
@@ -14,9 +16,29 @@ const pages = pageBase(locale);
 const en = locale === "en" ? undefined : "en";
 // only messages with a sample have a page (the Base.astro rule)
 const samples = await getCollection("samples");
-const messages = (await getCollection("messages"))
-  .filter((m) => samples.some((s) => s.data.message === m.id))
-  .sort((x, y) => x.id.localeCompare(y.id));
+const groups = byGroup(
+  (await getCollection("messages")).filter((m) =>
+    samples.some((s) => s.data.message === m.id),
+  ),
+);
+type Message = (typeof groups)[number]["messages"][number];
+
+// The payment itself is a sequence; what can go wrong is not, so it is drawn apart.
+const inMap = (exceptions: boolean) =>
+  groups
+    .filter((g) => (g.group === "exceptions") === exceptions)
+    .flatMap((g) => g.messages);
+const party = (p: (typeof PARTIES)[number]) => t(`messages.party.${p}`, locale);
+// An arrow runs between lane centres: `lo` is the left lane, `span` the number of lanes it crosses.
+const arrow = ({ data: { route } }: Message) => {
+  const from = PARTIES.indexOf(route.from);
+  const to = PARTIES.indexOf(route.to);
+  return {
+    lo: Math.min(from, to),
+    span: Math.abs(to - from),
+    dir: to > from ? "right" : "left",
+  };
+};
 ---
 
 <Base
@@ -28,21 +50,134 @@ const messages = (await getCollection("messages"))
     <FallbackNotice locale={locale} />
     <h1 class="text-3xl font-bold">{t("messages.title", locale)}</h1>
     <p class="mt-3 text-muted">{t("messages.lead", locale)}</p>
-    <ul class="mt-6 grid gap-3" data-messages-list lang={en}>
-      {messages.map((m) => (
-        <li class="rounded border border-line p-3" data-message={m.id}>
-          <h2 class="text-lg font-semibold">
-            <a href={`${pages}messages/${m.id}/`}>{m.data.name}</a>
-          </h2>
-          <p class="font-mono text-sm text-muted">{m.id}</p>
-          <p class="mt-1 text-sm">{m.data.purpose}</p>
-          {m.data.mtEquivalent && (
-            <p class="mt-1 text-sm text-muted" lang={en && locale}>
-              {t("messages.mt", locale).replace("{mt}", m.data.mtEquivalent)}
-            </p>
+  </div>
+
+  <section aria-labelledby="map-title" class="mt-10">
+    <div class="mx-auto max-w-2xl px-4">
+      <h2 id="map-title" class="text-2xl font-bold">
+        {t("messages.map.title", locale)}
+      </h2>
+      <p class="mt-2 text-muted">{t("messages.map.lead", locale)}</p>
+    </div>
+    <div class="mx-auto mt-6 max-w-2xl px-4 md:max-w-5xl" data-messages-map>
+      <div
+        class="hidden grid-cols-4 text-center text-sm font-semibold md:grid"
+        aria-hidden="true"
+      >
+        {PARTIES.map((p) => (
+          <span class="px-2" data-lane={p}>
+            {party(p)}
+          </span>
+        ))}
+      </div>
+      {[false, true].map((exceptions) => (
+        <>
+          {exceptions && (
+            <h3 class="mt-8 mb-3 text-lg font-semibold md:text-center">
+              {t("messages.group.exceptions", locale)}
+            </h3>
           )}
-        </li>
+          <ul class="lanes mt-3 grid gap-3 md:gap-0 md:py-2">
+            {inMap(exceptions).map((m) => {
+              const a = arrow(m);
+              return (
+                <li data-map-message={m.id} class="md:py-2">
+                  <div
+                    class="border-l-2 border-line pl-3 md:ml-[calc((var(--lo)+0.5)*25%)] md:w-[calc(var(--span)*25%)] md:border-0 md:pl-0 md:text-center"
+                    style={`--lo:${a.lo};--span:${a.span}`}
+                  >
+                    <a
+                      href={`${pages}messages/${m.id}/`}
+                      class="block text-sm md:px-3"
+                    >
+                      {m.data.plainTitle[locale]}{" "}
+                      <span class="font-mono whitespace-nowrap">
+                        {shortId(m.id)}
+                      </span>
+                    </a>
+                    <span class="block text-sm text-muted md:sr-only">
+                      {t("messages.route", locale)
+                        .replace("{from}", party(m.data.route.from))
+                        .replace("{to}", party(m.data.route.to))}
+                    </span>
+                    <span
+                      class="relative mt-1 hidden h-2 md:block"
+                      aria-hidden="true"
+                      data-dir={a.dir}
+                    >
+                      <span class="absolute inset-x-0 top-[3px] h-0.5 bg-muted" />
+                      <span
+                        class:list={[
+                          "absolute top-0 border-y-4 border-y-transparent",
+                          a.dir === "right"
+                            ? "right-0 border-l-8 border-l-muted"
+                            : "left-0 border-r-8 border-r-muted",
+                        ]}
+                      />
+                    </span>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </>
       ))}
-    </ul>
+    </div>
+  </section>
+
+  <div class="mx-auto mt-12 max-w-2xl px-4" data-messages-list>
+    {groups.map((g) => (
+      <section aria-labelledby={`group-${g.group}`} class="mt-8 first:mt-0">
+        <h2 id={`group-${g.group}`} class="text-2xl font-bold">
+          {t(`messages.group.${g.group}`, locale)}
+        </h2>
+        <ul class="mt-3 grid gap-3">
+          {g.messages.map((m) => (
+            <li class="rounded border border-line p-3" data-message={m.id}>
+              <h3 class="text-lg font-semibold">
+                <a href={`${pages}messages/${m.id}/`}>
+                  {m.data.plainTitle[locale]}
+                </a>
+              </h3>
+              <p class="flex flex-wrap gap-x-3 font-mono text-sm break-all text-muted">
+                <span lang={en}>{m.data.name}</span>
+                <span>{m.id}</span>
+              </p>
+              <p class="mt-1 text-sm" lang={en}>
+                {m.data.purpose}
+              </p>
+              {m.data.mtEquivalent && (
+                <p class="mt-1 text-sm text-muted">
+                  {t("messages.mt", locale).replace(
+                    "{mt}",
+                    m.data.mtEquivalent,
+                  )}
+                </p>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
   </div>
 </Base>
+
+<style>
+  /* lifelines: one line down the middle of each of the four lanes */
+  @media (width >= 48rem) {
+    .lanes {
+      background-image:
+        linear-gradient(var(--line), var(--line)),
+        linear-gradient(var(--line), var(--line)),
+        linear-gradient(var(--line), var(--line)),
+        linear-gradient(var(--line), var(--line));
+      background-repeat: no-repeat;
+      background-size: 1px 100%;
+      background-position:
+        12.5% 0,
+        37.5% 0,
+        62.5% 0,
+        87.5% 0;
+    }
+  }
+</style>
