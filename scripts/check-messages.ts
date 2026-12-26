@@ -7,6 +7,7 @@ import { chromium } from "playwright";
 import { serveDist, BASE } from "./serve-dist.ts";
 import { throttle, verifying } from "./ui-wait.ts";
 import { parseXml } from "../src/lib/xml-tree.ts";
+import { MODULES, type ModuleId } from "../src/lib/content-schemas.ts";
 
 const { server, url } = await serveDist();
 const yamls = (dir: string) =>
@@ -50,18 +51,9 @@ const prefix = (l: Lang) => (l === "en" ? "" : "pl/");
 const byId = (id: string) => messages.find((m) => m.id === id)!;
 
 // What a message page must link, read from the flow YAML and the lesson front matter.
-const MODULES = [
-  "money",
-  "why",
-  "payment",
-  "settlement",
-  "exceptions",
-  "reading",
-  "mt",
-];
 type Lesson = {
   slug: string;
-  module: string;
+  module: ModuleId;
   order: number;
   message?: string;
   tool?: { kind: string; id: string };
@@ -336,6 +328,7 @@ try {
       document.querySelector(q)?.textContent?.trim() ?? "";
     return {
       title: text("[data-message-title]"),
+      summary: text("[data-message-uses] summary"),
       purpose: text("[data-message-purpose]"),
       purposeLang:
         document
@@ -350,6 +343,7 @@ try {
     const en = l === "en" ? "" : "en";
     return {
       title: byId(id).plainTitle[l],
+      summary: strings(l)["messages.uses"],
       purpose: byId(id).purpose,
       purposeLang: en,
       lessons: links(
@@ -387,6 +381,35 @@ try {
       (s) => JSON.stringify(s) === JSON.stringify(wantAbout(id, l)),
     );
   }
+
+  // 9. the links wait in a closed <details> that the keyboard opens
+  const uses = await open(`${url}messages/${PACS008}/`);
+  const state = () => {
+    const d = document.querySelector("[data-message-uses]");
+    const links = [...(d?.querySelectorAll("a") ?? [])];
+    return {
+      open: d?.hasAttribute("open"),
+      links: links.length,
+      visible: links.filter((a) => a.checkVisibility()).length,
+      focus: links.indexOf(document.activeElement as HTMLAnchorElement),
+    };
+  };
+  const total = lessonsOf(PACS008).length + flowsOf(PACS008).length;
+  await settle(
+    uses,
+    `9. the ${total} links are in a closed <details>`,
+    state,
+    (s) => s.open === false && s.links === total && s.visible === 0,
+  );
+  await uses.locator("[data-message-uses] summary").focus();
+  await uses.keyboard.press("Enter");
+  await uses.keyboard.press("Tab");
+  await settle(
+    uses,
+    "9a. Enter on the summary shows the links, and Tab reaches the first one",
+    state,
+    (s) => s.open === true && s.visible === total && s.focus === 0,
+  );
 
   // 3. the pacs.002 link leads to its workspace page; a click opens the details panel
   await en
