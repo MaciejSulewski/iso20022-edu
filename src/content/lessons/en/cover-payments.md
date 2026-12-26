@@ -82,7 +82,7 @@ With cover, the news and the money take different routes. So one can arrive with
 
 Suppose TESTDEFFXXX has the pacs.008, but the cover is stopped at TESTUS33XXX, for example because of a check on the payment. TESTDEFFXXX knows about USD 3100.00 that it does not have. The CPMI report describes the danger: a bank may feel pressed to pay its customer before the money is there, and must then be able to take the payment back.
 
-The report also says that the receiving bank has to match two flows of messages, the payment details and the cover. In our example TESTDEFFXXX gets no pacs.009, so it matches the pacs.008 with the money that arrives on its account. Matching is how the report describes the work of banks. It is not a rule of ISO 20022.
+The report also says that the receiving bank has to match two flows of messages, the payment details and the cover. In our example TESTDEFFXXX gets no pacs.009, so it would have to match the pacs.008 with the money that arrives on its account. Matching is how the report describes the work of banks. It is not a rule of ISO 20022.
 
 This is the first lesson of the module again: a message arrived, but that does not mean the money has moved.
 
