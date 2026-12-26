@@ -35,13 +35,13 @@ ISO 20022 groups messages into **business areas**. This course calls them famili
 | `pacs`  | Payments Clearing and Settlement  | Banks and other financial institutions pass payments on       |
 | `camt`  | Cash Management                   | Reports on accounts and money, and questions about them       |
 
-ISO's definitions of the three areas are:
+ISO defines `pain` and `pacs` like this, and says of `camt` that it includes the items in the third line:
 
 - `pain`: "Messages that support the initiation of a payment from the ordering customer to a financial institution that services a cash account and reporting its status."
 - `pacs`: "Messages that support the clearing and settlement processes for payment transactions between financial institutions."
-- `camt`: its messages cover "cash movements, transactions and balances, plus any exceptions and investigations related to cash transactions".
+- `camt`: "cash movements, transactions and balances, plus any exceptions and investigations related to cash transactions".
 
-"Clearing and settlement" here means, roughly, the steps by which banks process payments between them and pay each other. Module 3 looks closely at settlement. An "exception or investigation" is what happens when something needs a second look, for example when a bank asks to cancel a payment it sent.
+"Clearing and settlement" here means, roughly, the steps by which banks process payments between them and pay each other. This course does not need more than that yet. An "exception or investigation" is what happens when something needs a second look, for example when a bank asks to cancel a payment it sent.
 
 ## How to read a name
 

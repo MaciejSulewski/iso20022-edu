@@ -13,8 +13,14 @@ sources:
   - title: ISO 20022 learning guide, module 4 (BNY, February 2021)
     url: https://www.bny.com/content/dam/bnymellon/documents/pdf/iso-20022/learning-guide-module4.pdf
     retrieved: "2026-11-23"
-  - title: "ISO 20022 and Swift Dates: What Changes When, 2025 to 2027 (Tan Gravam, October 2026)"
-    url: https://gravam.com/blog/iso-20022-swift-dates-2025-2027
+  - title: "ISO 20022 Migration: Client Resources (J.P. Morgan)"
+    url: https://www.jpmorgan.com/insights/payments/fx-cross-border/iso-20022-migration
+    retrieved: "2026-12-26"
+  - title: "ISO 20022: First 120 days live (J.P. Morgan)"
+    url: https://www.jpmorgan.com/insights/payments/fx-cross-border/iso-20022-format-guidance-swift-cbpr
+    retrieved: "2026-12-26"
+  - title: "ISO 20022: A common payments language (U.S. Bank)"
+    url: https://www.usbank.com/corporate-and-commercial-banking/treasury-payment-solutions/iso-20022.html
     retrieved: "2026-12-26"
 lastReviewed:
   date: "2026-12-26"
@@ -42,7 +48,7 @@ In 2020 the Reserve Bank of Australia described two drawbacks of MT messages:
 - They have room for only a limited amount of information.
 - Much of it is a string of characters, one after another, which is hard for software to take apart.
 
-Here is a made-up address to show the second point. Written as one string, it might be `12HarbourStreetExampletown`. A person can guess where the street name ends. A program has a harder time. With separate, named places it looks like this:
+Here is a made-up address to show the second point. Written as one string, it might be `12 Harbour Street Exampletown`. A person can guess where the street name ends. A program has a harder time. With separate, named places it looks like this:
 
 | Named place     | Content       |
 | --------------- | ------------- |
@@ -50,13 +56,13 @@ Here is a made-up address to show the second point. Written as one string, it mi
 | Street name     | Harbour Street |
 | Town            | Exampletown   |
 
-Now software can find the town without guessing. ISO 20022 gives information named places like these, and has room for more of it, for example details of the invoice being paid.
+Now software can find the town without guessing. ISO 20022 has named places like these, though an address can still be sent as plain lines of text. It also has room for more information, for example details of the invoice being paid.
 
 ## MT and MX
 
 You will often hear **MT** and **MX** side by side. MT is the older family above. **MX** is a name used for messages in the ISO 20022 format; the Bank of England writes "ISO 20022 (MX) format".
 
-For payments sent from one country to another, Swift's network carried both kinds for several years while banks changed over. BNY wrote in 2021 that this overlap would run until November 2025. It ended on 22 November 2025 for payment instructions, the messages that tell another bank to make or pass on a payment. That date is about one network and one kind of message. Other messages and other payment systems have their own timetables.
+For payments sent from one country to another, Swift's network carried both kinds for more than two years while banks changed over. BNY wrote in 2021 that this overlap would run until November 2025. In that month it ended for the main messages banks use to pass payments to each other. Some other messages, such as account statements, may still travel as MT. This is the timetable of one network; other payment systems have their own.
 
 ## What a standard does not do
 
@@ -66,4 +72,4 @@ A standard fixes how information is written. It does not move money. As in modul
 
 - Why must two banks agree on a standard before a computer can read their messages?
 - What makes one long string of characters hard for software?
-- Which of the two names, MT or MX, goes with ISO 20022?
+- When Swift's overlap ended for payments, did every MT message stop?

@@ -20,18 +20,18 @@ questions:
     options:
       - "It can pick out the town without guessing where it starts and ends."
       - "It no longer needs to know what any other piece of the message means."
-      - "It can change the balance in the other bank's books."
+      - "It can check that the address really exists."
     answer: 0
     explanation: "Named places let software find each piece directly. In a run of characters it has to work out where one piece stops and the next starts."
     lesson: why-iso-20022
-  - id: overlap-end
-    prompt: "What happened on 22 November 2025 on Swift's network?"
+  - id: mx
+    prompt: "What do people usually mean by MX?"
     options:
-      - "ISO 20022 was introduced for the first time."
-      - "Every payment system in the world switched to one format."
-      - "The period of carrying both MT and MX payment instructions between countries ended."
-    answer: 2
-    explanation: "The date concerns one network and payment instructions sent between countries. Other messages and systems follow their own timetables."
+      - "Swift's older family of messages."
+      - "Messages in the ISO 20022 format."
+      - "A network that moves money between banks."
+    answer: 1
+    explanation: "MX is a name used for messages in the ISO 20022 format. The older family is MT."
     lesson: why-iso-20022
   - id: initiation-family
     prompt: "Example Debtor Ltd sends its bank a request to pay, as an ISO 20022 message. Which family is it from?"
@@ -43,7 +43,7 @@ questions:
     explanation: "pain is Payments Initiation: a customer starting a payment and hearing about its status. pacs is between financial institutions, camt is Cash Management."
     lesson: message-families
   - id: statement-family
-    prompt: "A bank sends its customer a statement of what was booked on the account. Which family is it from?"
+    prompt: "A bank sends its customer an ISO 20022 message listing what was booked on the account. Which family is it from?"
     options:
       - "camt"
       - "pacs"
