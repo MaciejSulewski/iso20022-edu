@@ -49,7 +49,7 @@ iso20022-edu/
       mappings/*.yaml           # MT 103 -> pacs.008
       glossary/*.yaml           # one term per file, [[ADR-018 Glossary as YAML content]]
       quizzes/*.yaml            # [[ADR-019 Quiz as YAML content]]
-    lib/                        # unit-tested: resolver, schema-tree, xml-tree, xml-view, tree-view, workspace, palette,
+    lib/                        # unit-tested: resolver, schema-tree, xml-tree, xml-view, tree-view, workspace, palette, messages,
                                 # flow, glossary, quiz (score), content-schemas, lessons (locale resolver with English fallback);
                                 # also course (modules and what comes next, build time only), progress (finished lessons in localStorage),
                                 # nav (header section of a path), lesson-tools (a lesson's tool link), reveal (DOM)
