@@ -35,9 +35,9 @@ byPath:
       - COVE
   GrpHdr/SttlmInf/InstgRmbrsmntAgt:
     explanation:
-      en: The bank through which the sender of this message will pay back its receiver. It is optional. In the cover sample both banks have an account with it, and it is where the cover payment moves the money.
+      en: The sending bank does not pay the receiving bank directly here. It names another bank, and the receiving bank gets its money by way of that one. It is optional. In the cover sample both banks have an account with that bank, and the cover payment moves the money there.
     notes:
-      en: When the two banks use the same reimbursement agent, the schema's usage note asks for this element only, not also the one for the instructed side.
+      en: If one bank is the reimbursement agent for both sides, name it here only. The schema's usage note does not allow the element for the instructed side as well.
   GrpHdr/SttlmInf/InstgRmbrsmntAgt/FinInstnId:
     explanation:
       en: The block that identifies the reimbursement bank. It has the same shape as for the other banks in the payment. The cover sample uses only a BIC.
@@ -108,6 +108,7 @@ byPath:
       en: The BIC (ISO 9362) of the bank that receives this message. In the intermediary sample it is the intermediary agent, so the same BIC also appears in the intermediary agent block. In the cover sample it is the creditor's agent. The sample's BIC is fictional.
     examples:
       - TESTUS33XXX
+      - TESTDEFFXXX
   CdtTrfTxInf/IntrmyAgt1/FinInstnId:
     explanation:
       en: The block that identifies the intermediary bank. It has the same shape as for the other banks in the payment. This sample uses only a BIC.

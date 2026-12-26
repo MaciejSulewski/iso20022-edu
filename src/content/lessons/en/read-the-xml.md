@@ -25,7 +25,7 @@ sources:
     retrieved: "2026-11-22"
 lastReviewed:
   date: "2026-12-26"
-  by: Claude (AI review, delegated by the owner, T-093)
+  by: "Claude (AI review, delegated by the owner, T-093); three samples: AI review in T-135"
 ---
 
 ## XML in two minutes
@@ -55,16 +55,17 @@ The page notes that required and optional are judged inside the parent. A requir
 
 ## Beginner view
 
-The **Beginner view** button hides optional elements and everything inside them. In both samples it leaves 17 elements, so you see the minimum skeleton first. Switch it off to see everything. The page remembers your choice in this browser.
+The **Beginner view** button hides optional elements and everything inside them. In each of the three samples it leaves 17 elements, so you see the minimum skeleton first. Switch it off to see everything. The page remembers your choice in this browser.
 
 ## Code values
 
-Some elements take a fixed list of codes. Select `SttlmMtd` and the pane lists them. In both samples it is `INDA`, where the bank receiving the message does the settling. Select `ChrgBr` for the charge bearer: the basic sample uses `SHAR` (the debtor pays the charges on the sending side, the creditor those on the receiving side) and the second uses `DEBT` (the debtor pays all of them).
+Some elements take a fixed list of codes. Select `SttlmMtd` and the pane lists them. In the first two samples it is `INDA`, where the bank receiving the message does the settling. The third uses `COVE`: a separate payment moves the funds. Select `ChrgBr` for the charge bearer: the basic sample uses `SHAR` (the debtor pays the charges on the sending side, the creditor those on the receiving side) and the second uses `DEBT` (the debtor pays all of them).
 
-## The two samples
+## The three samples
 
 - **Basic single credit transfer** (the default page) is one EUR payment of 1000.00.
 - **Intermediary agent and structured remittance** is the second link under "Example messages". Compared with the basic sample it pays USD 2450.50, with charges `DEBT`. It adds the instructing and instructed agents (`InstgAgt`, `InstdAgt`), an intermediary agent (`IntrmyAgt1`) and structured remittance information (`RmtInf/Strd`), which splits the reason for the payment into separate fields: here an invoice number and a creditor reference.
+- **Customer payment with a separate cover** is the third link. It pays USD 3100.00 with charges `SHAR`. Its settlement method is `COVE`, it names a reimbursement agent (`InstgRmbrsmntAgt`), and its remittance information is free text (`RmtInf/Ustrd`).
 
 All names, accounts and BICs are made up.
 
