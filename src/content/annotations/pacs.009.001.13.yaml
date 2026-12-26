@@ -50,14 +50,14 @@ byPath:
       - E2E-COV-0044
   CdtTrfTxInf/PmtId/UETR:
     explanation:
-      en: A version 4 UUID, a randomly generated identifier, that serves as a reference for the transfer from one end to the other. It is optional.
+      en: A randomly generated identifier (UUID version 4). It lets anyone handling the transfer look it up by one value. It is optional.
     notes:
       en: The basic sample has one. The cover sample has none for its own transfer; the one you see further down, inside UndrlygCstmrCdtTrf, belongs to the customer payment.
     examples:
       - e1e7342f-ddae-4064-9e1c-da2e193bcd9d
   CdtTrfTxInf/IntrBkSttlmAmt:
     explanation:
-      en: How much money goes from the instructing bank to the instructed bank for this transfer. The Ccy attribute names the currency with its three-letter ISO 4217 code.
+      en: The amount the instructing and the instructed bank settle between them for this transfer. The Ccy attribute names its currency with a three-letter ISO 4217 code.
     examples:
       - Ccy="EUR", value 500000.00
       - Ccy="USD", value 3100.00
@@ -69,7 +69,7 @@ byPath:
       - "2026-11-25"
   CdtTrfTxInf/InstgAgt:
     explanation:
-      en: The instructing agent, the institution that gives this instruction to the next one. It is optional here; it can be named in the group header instead, but not in both places.
+      en: "The instructing agent: the bank whose instruction this message carries. It is optional here; it can be named in the group header instead, but not in both places."
   CdtTrfTxInf/InstgAgt/FinInstnId:
     explanation:
       en: Holds the identifiers of the instructing bank. The basic sample and the cover sample give only a BIC.
@@ -118,7 +118,7 @@ byPath:
       - TESTDEFFXXX
   CdtTrfTxInf/UndrlygCstmrCdtTrf:
     explanation:
-      en: "Repeats, inside the cover, the customer payment that this transfer covers: who pays whom, through which banks and for what. It is optional. Only the cover sample has it."
+      en: "Describes, inside the cover, the customer payment that this transfer covers: who pays whom, through which banks and for what. It is optional. Only the cover sample has it."
     notes:
       en: The details here match the pacs.008 sample "Customer payment with a separate cover" because the two samples were written that way. Do not read a general matching rule into it.
   CdtTrfTxInf/UndrlygCstmrCdtTrf/PmtId:
@@ -136,12 +136,12 @@ byPath:
       - E2E-INV-0458
   CdtTrfTxInf/UndrlygCstmrCdtTrf/PmtId/UETR:
     explanation:
-      en: The version 4 UUID that references the customer payment from end to end. It is optional.
+      en: A randomly generated identifier (UUID version 4). It lets anyone handling the customer payment look it up by one value. It is optional.
     examples:
       - 50d56ec4-cef1-4c00-9821-8152a4838f87
   CdtTrfTxInf/UndrlygCstmrCdtTrf/Dbtr:
     explanation:
-      en: The payer in the customer payment. This is the customer, not the debtor of the cover transfer. The block can describe a person or an organisation.
+      en: The payer in the customer payment. This is the customer, not the debtor of the cover transfer. The block can describe a person or an organisation. Required once UndrlygCstmrCdtTrf is used.
   CdtTrfTxInf/UndrlygCstmrCdtTrf/Dbtr/Nm:
     explanation:
       en: The paying customer's name. It is optional.
@@ -160,7 +160,7 @@ byPath:
       - GB29NWBK60161331926819
   CdtTrfTxInf/UndrlygCstmrCdtTrf/DbtrAgt:
     explanation:
-      en: The bank that keeps the paying customer's account. In the cover sample it is also the debtor of the cover transfer.
+      en: The bank that keeps the paying customer's account. In the cover sample it is also the debtor of the cover transfer. Required once UndrlygCstmrCdtTrf is used.
   CdtTrfTxInf/UndrlygCstmrCdtTrf/DbtrAgt/FinInstnId:
     explanation:
       en: Holds the identifiers of the paying customer's bank. The cover sample gives only a BIC.
@@ -171,7 +171,7 @@ byPath:
       - TESTGB2LXXX
   CdtTrfTxInf/UndrlygCstmrCdtTrf/CdtrAgt:
     explanation:
-      en: The bank that keeps the account of the customer being paid. In the cover sample it is also the creditor of the cover transfer.
+      en: The bank that keeps the account of the customer being paid. In the cover sample it is also the creditor of the cover transfer. Required once UndrlygCstmrCdtTrf is used.
   CdtTrfTxInf/UndrlygCstmrCdtTrf/CdtrAgt/FinInstnId:
     explanation:
       en: Holds the identifiers of the paid customer's bank. The cover sample gives only a BIC.
@@ -182,7 +182,7 @@ byPath:
       - TESTDEFFXXX
   CdtTrfTxInf/UndrlygCstmrCdtTrf/Cdtr:
     explanation:
-      en: The payee in the customer payment, the customer the money is meant for. The block can describe a person or an organisation.
+      en: The payee in the customer payment, the customer the money is meant for. The block can describe a person or an organisation. Required once UndrlygCstmrCdtTrf is used.
   CdtTrfTxInf/UndrlygCstmrCdtTrf/Cdtr/Nm:
     explanation:
       en: The paid customer's name. It is optional.
@@ -249,7 +249,7 @@ codes:
     INDA:
       en: The bank that receives the instruction does the settling.
     INGA:
-      en: The bank that sends the instruction does the settling, then passes the payment on to the next bank.
+      en: The bank that sends the instruction and forwards the payment does the settling.
     COVE:
       en: The banks settle with a separate cover payment instead of through this message.
     CLRG:

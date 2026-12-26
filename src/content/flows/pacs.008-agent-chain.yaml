@@ -90,7 +90,7 @@ variants:
       message moves the funds through the banks in between. This variant shows a
       payment of its own, with its own samples: USD 3100.00 for invoice
       INV-2026-0458.
-    notice: This outline follows the ISO definition of pacs.008. The matching in the last step rests on a bank software manual.
+    notice: This outline follows the ISO definition of pacs.008. The matching in the last step comes from one bank software manual, which describes the older MT messages. It is not an ISO 20022 rule.
     steps:
       - from: debtor
         to: debtorAgent
@@ -140,11 +140,17 @@ variants:
         to: creditorAgent
         title: The funds arrive through the banks in between
         text: >-
-          The intermediary, acting as reimbursement agent, credits the account
-          the creditor agent holds with it. We show no more detail than that.
+          The intermediary, acting as reimbursement agent, debits the debtor
+          agent's account with it and credits the creditor agent's account with
+          it. We show no more detail than that.
       - from: creditorAgent
         to: creditor
-        title: The creditor agent matches the two messages and credits
+        title: The creditor agent links the funds to the payment and credits
         text: >-
-          The creditor agent matches the two messages, for example by reference,
-          amount, currency and date. Then it credits the creditor.
+          The creditor agent has the customer payment from the pacs.008. The
+          pacs.009 in this variant went to the intermediary, not to the creditor
+          agent, so it has to link the funds credited to its account with that
+          payment. One bank software manual does this by comparing reference,
+          amount, currency and date with a cover message or credit advice the
+          bank receives. Then the creditor agent credits the creditor. We show
+          no message for that advice.

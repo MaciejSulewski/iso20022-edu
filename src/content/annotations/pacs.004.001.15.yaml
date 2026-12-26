@@ -147,7 +147,7 @@ codes:
     INDA:
       en: The bank that receives the instruction does the settling.
     INGA:
-      en: The bank that sends the instruction does the settling, then passes the payment on to the next bank.
+      en: The bank that sends the instruction and forwards the payment does the settling.
     COVE:
       en: The banks settle with a separate cover payment instead of through this message.
     CLRG:
