@@ -1,0 +1,7 @@
+id: 2026-12-26-messages-map
+date: "2026-12-26"
+title: A map of one payment
+summary: >-
+  The Messages page now shows where each message fits in one payment and lists the messages by role, with plain titles.
+  Each message page says what the message is for and links the lessons and flows that use it.
+messages: []
