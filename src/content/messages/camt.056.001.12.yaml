@@ -5,7 +5,7 @@ plainTitle:
   en: Request to cancel a payment
   pl: Prośba o anulowanie płatności
 group: exceptions
-order: 3
+order: 2
 route:
   from: debtorAgent
   to: creditorAgent
@@ -20,4 +20,4 @@ sources:
     retrieved: "2026-12-06"
 lastReviewed:
   date: "2026-12-26"
-  by: Claude (AI review, delegated by the owner, T-119)
+  by: "Claude (AI review, delegated by the owner, T-119); plain title, group and route: AI review in T-134, owner review open (T-148)"
