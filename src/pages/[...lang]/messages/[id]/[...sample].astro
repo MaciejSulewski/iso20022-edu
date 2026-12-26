@@ -198,39 +198,48 @@ const labels = {
       <p class="font-mono text-sm text-muted">{message.id}</p>
       <p data-message-title>{message.data.plainTitle[locale]}</p>
     </div>
-    <p class="mt-1 text-sm" lang={en} data-message-purpose>
-      {message.data.purpose}
-    </p>
-    {usedBy.length > 0 && (
-      <details class="mt-2 rounded border border-line" data-message-uses>
-        <summary class="cursor-pointer px-4 py-1 font-semibold">
-          {t("messages.uses", locale)}
-        </summary>
-        <div class="grid gap-2 border-t border-line px-4 py-3 text-sm">
-          {usedBy.map((u) => (
-            <div
-              class="flex flex-wrap items-baseline gap-x-4 gap-y-1"
-              {...{ [`data-message-${u.kind}`]: true }}
-            >
-              <h2 class="font-semibold">{t(`messages.${u.kind}`, locale)}</h2>
-              <ul class="contents">
-                {u.links.map((l) => (
-                  <li>
-                    <a href={l.href} lang={l.lang}>
-                      {l.title}
-                    </a>
-                  </li>
-                ))}
-              </ul>
+    {/* side by side on wide screens: every line here pushes the workspace panes down */}
+    <div class="mb-3 grid gap-x-6 text-sm lg:grid-cols-2">
+      <div>
+        <p class="mt-1" lang={en} data-message-purpose>
+          {message.data.purpose}
+        </p>
+        {usedBy.length > 0 && (
+          <details class="mt-2 rounded border border-line" data-message-uses>
+            <summary class="cursor-pointer px-4 py-1 font-semibold">
+              {t("messages.uses", locale)}
+            </summary>
+            <div class="grid gap-2 border-t border-line px-4 py-3 text-sm">
+              {usedBy.map((u) => (
+                <div
+                  class="flex flex-wrap items-baseline gap-x-4 gap-y-1"
+                  {...{ [`data-message-${u.kind}`]: true }}
+                >
+                  <h2 class="font-semibold">
+                    {t(`messages.${u.kind}`, locale)}
+                  </h2>
+                  <ul class="contents">
+                    {u.links.map((l) => (
+                      <li>
+                        <a href={l.href} lang={l.lang}>
+                          {l.title}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
-      </details>
-    )}
-    <p class="mt-2" lang={en}>
-      {sample.data.scenario}
-    </p>
-    <p class="mt-1 mb-3 text-muted">{t("xml.lead", locale)}</p>
+          </details>
+        )}
+      </div>
+      <div>
+        <p class="mt-2 lg:mt-1" lang={en}>
+          {sample.data.scenario}
+        </p>
+        <p class="mt-1 text-muted">{t("xml.lead", locale)}</p>
+      </div>
+    </div>
     {samples.length > 1 && (
       <nav aria-label={t("xml.samples", locale)} class="mb-3">
         <p class="mb-2 text-sm font-semibold">{t("xml.samples", locale)}</p>
@@ -240,11 +249,11 @@ const labels = {
               <a
                 href={`${pages}messages/${message.id}/${i ? `${s.id}/` : ""}`}
                 aria-current={s.id === sample.id ? "page" : undefined}
-                class="block h-full rounded border border-line px-3 py-2 hover:bg-line/30 aria-[current=page]:border-l-4 aria-[current=page]:font-semibold"
+                class="flex h-full flex-wrap items-baseline gap-x-3 rounded border border-line px-3 py-2 hover:bg-line/30 aria-[current=page]:border-l-4 aria-[current=page]:font-semibold"
               >
-                <span class="block">{s.data.title}</span>
+                <span>{s.data.title}</span>
                 {s.id === sample.id && (
-                  <span class="block text-sm font-normal text-muted">
+                  <span class="text-sm font-normal text-muted">
                     {t("xml.samples.current", locale)}
                   </span>
                 )}
