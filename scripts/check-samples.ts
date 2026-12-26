@@ -38,13 +38,15 @@ try {
     );
     await settle(
       p,
-      `${width}px: switcher lists both samples, first is current`,
+      `${width}px: switcher lists the three samples, first is current`,
       links,
       (v) =>
-        v.length === 2 &&
+        v.length === 3 &&
         v[0]!.current === "page" &&
         v[1]!.current === null &&
-        v[1]!.text.includes("Intermediary agent"),
+        v[1]!.text.includes("Intermediary agent") &&
+        v[2]!.current === null &&
+        v[2]!.text.includes("separate cover"),
     );
     check(
       (await p.evaluate(
