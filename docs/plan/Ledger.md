@@ -21,7 +21,6 @@ Rules:
 ### Phase 7: mapping
 ### Phase 8: glossary and quiz
 ### Phase 9: hardening
-- [ ] T-149 Shorten CI: run `check:a11y` pages in parallel, same coverage. Done when: the CI `build` job runs clearly faster and still scans every view #agent #phase/9
 ### Stage 2: more messages
 Order: T-112 first, then one message per task with the `add-message` skill (each with a `#me` review task), then the multi-message flows. pacs.002.001.16 and pacs.004.001.15 XSDs are already in `schemas/`.
 
@@ -44,6 +43,7 @@ Order: one PR per task, top to bottom ([[2026-12-26-course-design]]). T-133 merg
 - [ ] T-148 Review the plain message titles and the payment map (after T-134) #me #stage/3
 
 ## Done
+- [x] T-149 Shorten CI: run `check:a11y` pages in parallel, same coverage. Done when: the CI `build` job runs clearly faster and still scans every view #agent #phase/9 ✅ 2026-12-26 [PR #103](https://github.com/MaciejSulewski/iso20022-edu/pull/103): a local check:a11y run went from about 20 minutes to about 5.
 - [x] T-133 Modules 0 and 1 (how money moves, why ISO 20022): four lessons and a quiz for each module. Done when: a reader starting at the home page meets no message id before `message-families` #agent #stage/3 ✅ 2026-12-26 [PR #102](https://github.com/MaciejSulewski/iso20022-edu/pull/102): four lessons and two quizzes; the course starts from zero.
 - [x] T-132 Course skeleton: modules instead of the six steps, home page as the course, header navigation, lesson progress, checks, ADR-023. Done when: the five kept lessons sit in their modules, "Done, next lesson" saves progress and `verify` passes. Plan ready and approved: [[2026-12-26-t-132-course-skeleton-plan]] #agent #stage/3 ✅ 2026-12-26 [PR #101](https://github.com/MaciejSulewski/iso20022-edu/pull/101): the site is a course in modules with saved progress and header navigation.
 - [x] T-128 Review the Polish UI strings and the Polish lesson what-is-pacs008 (AI review by Claude, delegated by the owner; not a human expert review) #me #stage/2 ✅ 2026-12-26 [PR #98](https://github.com/MaciejSulewski/iso20022-edu/pull/98)
