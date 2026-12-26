@@ -28,7 +28,7 @@ sources:
     retrieved: "2026-11-22"
 lastReviewed:
   date: "2026-12-26"
-  by: Claude (AI review, delegated by the owner, T-093)
+  by: "Claude (AI review, delegated by the owner, T-093); cover matching wording: AI review in T-135"
 ---
 
 ## The cast
@@ -64,7 +64,7 @@ The ISO definition of pacs.008 names two ways to use the message when a payment 
 
 In the **serial** method the pacs.008 goes from each bank to the next one in the chain, and the money follows the same route.
 
-In the **cover** method the pacs.008 carries only the payment details, and its settlement method is `COVE`. The sending bank moves the money separately: it sends a second message, a financial institution credit transfer (`pacs.009`), to a **reimbursement agent**, a bank that passes the funds on to the receiving side. The older Swift form of that second message is the MT 202 COV, and for CHAPS the Bank of England's handbook lists it against a `pacs.009` usage. A bank software manual shows the receiving bank matching the two messages by reference, amount, currency and date.
+In the **cover** method the pacs.008 carries only the payment details, and its settlement method is `COVE`. The sending bank moves the money separately: it sends a second message, a financial institution credit transfer (`pacs.009`), to a **reimbursement agent**, a bank that passes the funds on to the receiving side. The older Swift form of that second message is the MT 202 COV, and for CHAPS the Bank of England's handbook lists it against a `pacs.009` usage. The second message goes to the reimbursement agent, not straight to the receiving bank, so the receiving bank has to link the money credited to its account with the payment. One bank software manual does this by comparing reference, amount, currency and date with a cover message or credit advice the bank receives. It describes the older MT messages and is not an ISO 20022 rule.
 
 ## See it step by step
 

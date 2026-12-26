@@ -1,0 +1,30 @@
+id: pacs.009.001.13
+family: pacs
+name: FinancialInstitutionCreditTransfer
+plainTitle:
+  en: A bank pays another bank
+  pl: Bank płaci innemu bankowi
+group: between-banks
+order: 2
+route:
+  from: debtorAgent
+  to: creditorAgent
+purpose: >-
+  A bank sends it to move money when both the payer and the payee are financial
+  institutions. It can also carry the cover for a customer payment: the customer
+  payment travels in a pacs.008 with the settlement method COVE, and this message
+  moves the funds.
+mtEquivalent: MT 202, MT 202 COV
+sources:
+  - title: ISO 20022 message definitions (pacs.009.001.13)
+    url: https://www.iso20022.org/iso-20022-message-definitions
+    retrieved: "2026-12-26"
+  - title: ISO 20022 message definitions (pacs.008.001.14)
+    url: https://www.iso20022.org/iso-20022-message-definitions
+    retrieved: "2026-11-21"
+  - title: ISO 20022 Handbook (Bank of England)
+    url: https://www.bankofengland.co.uk/payments/rtgs-renewal-programme/iso-20022-handbook
+    retrieved: "2026-12-26"
+lastReviewed:
+  date: "2026-12-26"
+  by: "Claude (AI-drafted, AI review in T-135; human review pending, T-142)"

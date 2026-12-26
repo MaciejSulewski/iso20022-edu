@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Fictional teaching sample: all BICs, references and amounts are synthetic. -->
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.009.001.13">
+  <FICdtTrf>
+    <GrpHdr>
+      <MsgId>MSG-2026-0050</MsgId>
+      <CreDtTm>2026-11-23T08:00:00Z</CreDtTm>
+      <NbOfTxs>1</NbOfTxs>
+      <SttlmInf>
+        <SttlmMtd>INDA</SttlmMtd>
+      </SttlmInf>
+    </GrpHdr>
+    <CdtTrfTxInf>
+      <PmtId>
+        <InstrId>INSTR-0050</InstrId>
+        <EndToEndId>E2E-LOAN-0007</EndToEndId>
+        <UETR>e1e7342f-ddae-4064-9e1c-da2e193bcd9d</UETR>
+      </PmtId>
+      <IntrBkSttlmAmt Ccy="EUR">500000.00</IntrBkSttlmAmt>
+      <IntrBkSttlmDt>2026-11-23</IntrBkSttlmDt>
+      <InstgAgt>
+        <FinInstnId>
+          <BICFI>TESTGB2LXXX</BICFI>
+        </FinInstnId>
+      </InstgAgt>
+      <InstdAgt>
+        <FinInstnId>
+          <BICFI>TESTDEFFXXX</BICFI>
+        </FinInstnId>
+      </InstdAgt>
+      <Dbtr>
+        <FinInstnId>
+          <BICFI>TESTGB2LXXX</BICFI>
+        </FinInstnId>
+      </Dbtr>
+      <Cdtr>
+        <FinInstnId>
+          <BICFI>TESTDEFFXXX</BICFI>
+        </FinInstnId>
+      </Cdtr>
+    </CdtTrfTxInf>
+  </FICdtTrf>
+</Document>

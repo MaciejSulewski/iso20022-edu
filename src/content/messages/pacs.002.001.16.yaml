@@ -5,7 +5,7 @@ plainTitle:
   en: Status of a payment
   pl: Status płatności
 group: between-banks
-order: 2
+order: 3
 route:
   from: creditorAgent
   to: debtorAgent

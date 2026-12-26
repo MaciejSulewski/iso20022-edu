@@ -1,0 +1,8 @@
+id: 2026-12-26-pacs009
+date: "2026-12-26"
+title: A new message, pacs.009 financial institution credit transfer
+summary: >-
+  pacs.009.001.13 joins the Messages page, with a sample of one bank paying another and a sample of the cover for a customer payment.
+  A matching pacs.008 cover sample was added, and the Cover variant of the agent chain flow now links both.
+messages:
+  - pacs.009.001.13

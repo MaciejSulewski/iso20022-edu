@@ -41,7 +41,7 @@ export default function FlowPlayer({
   labels: FlowLabels;
   /** SettlementMethod1Code wording from the overlay, code to text. */
   codes: Record<string, string>;
-  /** Element links are `${messagesBase}${step.messageId ?? message}/#<path>`. */
+  /** Element links of a step without a sample are `${messagesBase}${step.messageId ?? message}/#<path>`. */
   messagesBase: string;
   /** The flow's lead message, the default of a step's `messageId`. */
   message: string;
@@ -84,6 +84,9 @@ export default function FlowPlayer({
     typeof current.sample === "string"
       ? sampleHrefs[current.sample]
       : current.sample && sampleHref;
+  // element links open the step's own sample, where the values the step talks about are
+  const elementPage =
+    sampleLink || `${messagesBase}${current.messageId ?? message}/`;
   const from = col(current.from);
   const to = col(current.to);
   const role = (i: number) =>
@@ -320,7 +323,7 @@ export default function FlowPlayer({
                     {current.elements.map((path) => (
                       <li key={path}>
                         <a
-                          href={`${messagesBase}${current.messageId ?? message}/#${path}`}
+                          href={`${elementPage}#${path}`}
                           class="inline-block rounded border border-line bg-bg px-2 py-1 font-mono break-all"
                         >
                           {path}

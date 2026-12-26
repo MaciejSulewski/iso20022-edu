@@ -12,7 +12,6 @@ Rules:
 
 ## Now
 (max 3 open tasks)
-- [ ] T-135 Add pacs.009.001.13 with the `add-message` skill, the samples `pacs.009-basic`, `pacs.008-cover` and `pacs.009-cover`, and link the cover flow to them #agent #stage/3
 - [ ] T-136 Module 3 (how banks settle): nostro, vostro and loro, `INDA`/`INGA`/`CLRG`/`COVE`, pacs.009, cover payments; quiz and glossary terms. Needs T-135 and a public source for the account terms #agent #stage/3
 
 ## Waiting on me
@@ -42,6 +41,7 @@ Order: one PR per task, top to bottom ([[2026-12-26-course-design]]). T-133 merg
 - [ ] T-148 Review the plain message titles and the payment map (after T-134) #me #stage/3
 
 ## Done
+- [x] T-135 Add pacs.009.001.13 with the `add-message` skill, the samples `pacs.009-basic`, `pacs.008-cover` and `pacs.009-cover`, and link the cover flow to them #agent #stage/3 ✅ 2026-12-26 [PR #106](https://github.com/MaciejSulewski/iso20022-edu/pull/106): pacs.009.001.13 with three samples; the cover flow links a matching pacs.008 and pacs.009, and flow links open the step's own sample.
 - [x] T-134 Messages page: payment map, groups by role, plain titles; message pages show the purpose and link their lessons and flows. Done when: every message with a page is on the map and the map fits 375 px #agent #stage/3 ✅ 2026-12-26 [PR #105](https://github.com/MaciejSulewski/iso20022-edu/pull/105): the Messages page opens with a map of one payment and lists messages by role; message pages show the purpose and link lessons and flows.
 - [x] T-149 Shorten CI: run `check:a11y` pages in parallel, same coverage. Done when: the CI `build` job runs clearly faster and still scans every view #agent #phase/9 ✅ 2026-12-26 [PR #103](https://github.com/MaciejSulewski/iso20022-edu/pull/103): a local check:a11y run went from about 20 minutes to about 5.
 - [x] T-133 Modules 0 and 1 (how money moves, why ISO 20022): four lessons and a quiz for each module. Done when: a reader starting at the home page meets no message id before `message-families` #agent #stage/3 ✅ 2026-12-26 [PR #102](https://github.com/MaciejSulewski/iso20022-edu/pull/102): four lessons and two quizzes; the course starts from zero.
