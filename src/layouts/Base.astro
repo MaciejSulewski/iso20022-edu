@@ -4,7 +4,13 @@ import { getCollection } from "astro:content";
 import ThemeToggle from "../components/ui/ThemeToggle";
 import Palette from "../components/Palette";
 import { t } from "../i18n/t";
-import { pageBase, switchHref, type Locale } from "../i18n/locale";
+import {
+  LOCALE_NAMES,
+  LOCALES,
+  pageBase,
+  switchHref,
+  type Locale,
+} from "../i18n/locale";
 import { ownFirst } from "../lib/palette";
 import { navSection } from "../lib/nav";
 
@@ -30,12 +36,9 @@ const fullTitle = title
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const base = import.meta.env.BASE_URL;
 const pages = pageBase(locale);
-const other: Locale = locale === "en" ? "pl" : "en";
-const alternates = twin
-  ? (["en", "pl"] as const).map((l) => ({
-      hreflang: l,
-      href: new URL(switchHref(Astro.url.pathname, l), Astro.site),
-    }))
+// this page in every language, English first
+const twins = twin
+  ? LOCALES.map((l) => ({ lang: l, path: switchHref(Astro.url.pathname, l) }))
   : [];
 // messages that have a page (the ones with a sample); each also has a tree index.
 // On a message page that message comes first, so the palette lists its elements before the others'.
@@ -112,11 +115,19 @@ const ogImage = new URL(`${import.meta.env.BASE_URL}og.png`, Astro.site);
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {alternates.map((a) => (
-      <link rel="alternate" hreflang={a.hreflang} href={a.href} />
+    {twins.map((a) => (
+      <link
+        rel="alternate"
+        hreflang={a.lang}
+        href={new URL(a.path, Astro.site)}
+      />
     ))}
     {twin && (
-      <link rel="alternate" hreflang="x-default" href={alternates[0]!.href} />
+      <link
+        rel="alternate"
+        hreflang="x-default"
+        href={new URL(twins[0]!.path, Astro.site)}
+      />
     )}
     <link
       rel="icon"
@@ -166,20 +177,78 @@ const ogImage = new URL(`${import.meta.env.BASE_URL}og.png`, Astro.site);
           pagefindUrl={`${base}pagefind/pagefind.js`}
           labels={labels}
         />
+        {/* links in a <details>: it works without JavaScript, and the script below only closes it */}
         {twin && (
-          <a
-            class="rounded border border-line px-3 py-1 text-sm text-fg"
-            href={switchHref(Astro.url.pathname, other)}
-            hreflang={other}
-          >
+          <details class="relative" data-lang>
             {/* the hint stays hidden text, not aria-label: the accessible name must contain the visible word */}
-            <span lang={other}>{t("lang.switch", locale)}</span>
-            <span class="sr-only"> ({t("lang.switch.label", locale)})</span>
-          </a>
+            <summary class="flex h-8 cursor-pointer list-none items-center gap-1.5 rounded border border-line px-2 text-sm [&::-webkit-details-marker]:hidden">
+              <svg
+                class="size-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="9" />
+                <path d="M3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18" />
+              </svg>
+              <span>{LOCALE_NAMES[locale]}</span>
+              <span class="sr-only"> ({t("lang.list", locale)})</span>
+            </summary>
+            <ul class="absolute top-full right-0 z-30 mt-1 w-max min-w-full rounded border border-line bg-bg py-1 text-sm shadow-lg">
+              {twins.map((a) => (
+                <li>
+                  <a
+                    class="flex items-center justify-between gap-3 px-3 py-1 text-fg no-underline hover:bg-surface aria-[current]:font-semibold"
+                    href={a.path}
+                    hreflang={a.lang}
+                    lang={a.lang}
+                    aria-current={a.lang === locale ? "true" : undefined}
+                  >
+                    {LOCALE_NAMES[a.lang]}
+                    {/* every row keeps the mark's room, so the names line up */}
+                    <svg
+                      class:list={["size-4", { invisible: a.lang !== locale }]}
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 12l5 5 9-10" />
+                    </svg>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
         )}
         <ThemeToggle client:load label={t("theme.toggle", locale)} />
       </div>
     </header>
+    <script>
+      const list = document.querySelector<HTMLDetailsElement>("[data-lang]");
+      if (list) {
+        const close = () => (list.open = false);
+        // on the document: Safari does not focus a clicked summary
+        document.addEventListener("keydown", (e) => {
+          if (e.key !== "Escape" || !list.open) return;
+          e.preventDefault(); // the Workspace must not also clear its selection
+          close();
+          list.querySelector("summary")!.focus();
+        });
+        document.addEventListener("pointerdown", (e) => {
+          if (!list.contains(e.target as Node)) close();
+        });
+        list.addEventListener("focusout", (e) => {
+          // no target: Safari blurs on a click on a link, which must still be followed
+          const to = e.relatedTarget as Node | null;
+          if (to && !list.contains(to)) close();
+        });
+        addEventListener("pagehide", close); // or Back shows the list still open
+      }
+    </script>
     <main
       {...(pagefind
         ? { "data-pagefind-body": "" }

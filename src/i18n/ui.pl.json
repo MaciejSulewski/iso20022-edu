@@ -239,7 +239,6 @@
   "quiz.next": "Następna lekcja: {title}",
   "quiz.course": "Wróć do kursu",
   "quiz.lesson": "Lekcja: {title}",
-  "lang.switch": "English",
-  "lang.switch.label": "Przeczytaj tę stronę po angielsku",
+  "lang.list": "Wybierz język",
   "lang.fallback": "Ta treść nie jest jeszcze dostępna po polsku, dlatego wyświetlamy ją po angielsku."
 }
