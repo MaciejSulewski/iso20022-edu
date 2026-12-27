@@ -12,6 +12,7 @@ Rules:
 
 ## Now
 (max 3 open tasks)
+- [ ] T-153 Clear the `npm audit` findings (11 on 2026-12-27, one critical in `cross-spawn`): apply the non-breaking fixes and write down why each remaining one waits. Done when: `npm audit` reports only findings with a written reason and `verify` passes #agent #phase/9
 
 ## Waiting on me
 
