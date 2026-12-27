@@ -1,10 +1,11 @@
-// Browser check for the Polish mirror: every page has a twin, the right lang, Polish links, a switch to its
-// twin; every lesson and quiz in Polish when it has a translation, else in English with the notice; the score
+// Browser check for the Polish mirror: every page has a twin, the right lang, Polish links, a language list
+// and alternates that lead to its twin; every lesson and quiz in Polish when it has a translation, else in English with the notice; the score
 // of each translated quiz; a glossary page (still English); the Polish home page; search in Polish. Expected values come from
 // the content files. Needs a built dist.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { parse as parseYaml } from "yaml";
 import { chromium, type Page } from "playwright";
+import { LOCALE_NAMES, LOCALES, switchHref } from "../src/i18n/locale.ts";
 import { BASE, DIST, serveDist } from "./serve-dist.ts";
 import { throttle, verifying } from "./ui-wait.ts";
 
@@ -109,9 +110,22 @@ try {
             ),
         )
         .map((u) => u.pathname),
-      switchTo: [...document.querySelectorAll("header a[hreflang]")].map(
-        (a) => new URL(a.getAttribute("href")!, location.href).pathname,
-      ),
+      list: [...document.querySelectorAll("header details a")].map((a) => [
+        a.textContent?.trim(),
+        a.getAttribute("hreflang"),
+        a.getAttribute("lang"),
+        new URL(a.getAttribute("href")!, location.href).pathname,
+        a.getAttribute("aria-current"),
+        !!a.querySelector("svg[aria-hidden=true]:not(.invisible)"),
+      ]),
+      current:
+        document.querySelector("header summary span")?.textContent ?? null,
+      alternates: [
+        ...document.querySelectorAll("link[rel=alternate][hreflang]"),
+      ].map((a) => [
+        a.getAttribute("hreflang"),
+        new URL(a.getAttribute("href")!).pathname,
+      ]),
     }));
     const isPl = p.startsWith(PL);
     if (s.lang !== (isPl ? "pl" : "en"))
@@ -119,9 +133,30 @@ try {
     if (isPl)
       for (const l of s.links.filter((l) => !l.startsWith(PL)))
         leaks.push(`${p} -> ${l}`);
-    if (s.switchTo.length !== 1 || s.switchTo[0] !== twin(p))
-      switches.push(`${p} -> ${s.switchTo.join(" ") || "none"}`);
+    const here = isPl ? "pl" : "en";
+    const to = LOCALES.map((l) => [l, switchHref(p, l, BASE)] as const);
+    const want = {
+      list: to.map(([l, href]) => [
+        LOCALE_NAMES[l],
+        l,
+        l,
+        href,
+        l === here ? "true" : null,
+        l === here,
+      ]),
+      current: LOCALE_NAMES[here],
+      alternates: [...to, ["x-default", switchHref(p, "en", BASE)]],
+    };
+    const got = {
+      list: s.list,
+      current: s.current,
+      alternates: s.alternates,
+    };
+    if (JSON.stringify(got) !== JSON.stringify(want))
+      switches.push(`${p} -> ${JSON.stringify(got)}`);
   }
+  await page.goto(`${origin}${BASE}404.html`);
+  const lists404 = await page.locator("header details, header summary").count();
   await ctx.close();
   check(
     wrongLang.length === 0,
@@ -133,8 +168,9 @@ try {
   );
   check(
     switches.length === 0,
-    `4. every page's language switch leads to its twin${switches.length ? `: ${switches.join(", ")}` : ""}`,
+    `4. every page's language list (${LOCALES.join(", ")}; the current one marked) and alternates lead to it in each language${switches.length ? `: ${switches.slice(0, 3).join(", ")} (${switches.length} pages)` : ""}`,
   );
+  check(lists404 === 0, `4b. the 404 page has no language list (${lists404})`);
 
   const open = async (to: string) => {
     const p = await (await browser.newContext()).newPage();
