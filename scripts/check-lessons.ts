@@ -120,10 +120,14 @@ try {
           const num = li.querySelector("span");
           const box = li.querySelector("input")!.getBoundingClientRect();
           const a = li.querySelector("a")!;
-          const range = document.createRange();
-          range.selectNodeContents(a);
-          const line = range.getClientRects()[0]!;
-          const n = num?.getBoundingClientRect();
+          // the text's own first rect for both: a box can hide spilling text, and its top varies by font
+          const text = (el: Element) => {
+            const range = document.createRange();
+            range.selectNodeContents(el);
+            return range.getClientRects()[0]!;
+          };
+          const line = text(a);
+          const n = num && text(num);
           return {
             path: a.pathname,
             number: num?.textContent ?? null,

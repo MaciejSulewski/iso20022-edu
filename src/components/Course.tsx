@@ -131,7 +131,7 @@ export default function Course({
             </span>
           </div>
           <p class="mt-2 text-muted">{m.question}</p>
-          {/* not ::marker: iOS Safari draws it over the flex row on first load. role: Safari drops list semantics without it */}
+          {/* a real number, not ::marker: a phone drew the marker over the checkbox on first load (probably iOS Safari). role: Safari drops list semantics without a marker */}
           <ol role="list" class="mt-4 list-none space-y-2">
             {m.lessons.map((l, i) => (
               <li key={l.slug} class="flex items-start gap-1">
