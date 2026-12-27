@@ -12,7 +12,6 @@ Rules:
 
 ## Now
 (max 3 open tasks)
-- [ ] T-139 Modules 5 and 6: revise the kept lessons for a reader who arrives through the course #agent #stage/3
 
 ## Waiting on me
 
@@ -38,6 +37,7 @@ Order: one PR per task, top to bottom ([[2026-12-26-course-design]]). T-133 merg
 - [ ] T-148 Review the plain message titles and the payment map (after T-134) #me #stage/3
 
 ## Done
+- [x] T-139 Modules 5 and 6: revise the kept lessons for a reader who arrives through the course #agent #stage/3 ✅ 2026-12-27 [PR #112](https://github.com/MaciejSulewski/iso20022-edu/pull/112): modules 5 and 6 rewritten for a reader who comes from the course and has never seen XML; the reading quiz follows them.
 - [x] T-150 Run the independent gates of `npm run verify` side by side (one build, then the `check:ui` scripts a few at a time, then `check:a11y`), same coverage. Done when: `verify` still runs every gate, prints each exit code, fails when one fails, and is clearly faster; `check:a11y` can scan named pages only, for use while building #agent #phase/9 ✅ 2026-12-27 [PR #111](https://github.com/MaciejSulewski/iso20022-edu/pull/111): `verify` runs independent gates side by side and takes about 8.5 minutes instead of 14; `check:a11y` can scan named pages.
 - [x] T-138 Module 4 (when something goes wrong): pacs.002, pacs.004, camt.056 with camt.029, quiz #agent #stage/3 ✅ 2026-12-27 [PR #110](https://github.com/MaciejSulewski/iso20022-edu/pull/110): module 4, When something goes wrong: lessons on payment status, returns and cancellation, and a quiz.
 - [x] T-137 Module 2 (a payment that works): pain.001 and account reporting lessons, the two kept lessons revised, quiz #agent #stage/3 ✅ 2026-12-27 [PR #109](https://github.com/MaciejSulewski/iso20022-edu/pull/109): module 2, A payment that works: lessons on pain.001 and account reporting, the two kept lessons revised, and a quiz.

@@ -175,5 +175,7 @@ try {
   await browser.close();
   server.close();
 }
-console.log(`${scans} scans, ${bad} violation(s)`);
+console.log(
+  `${scans} scans on ${pages.length} of ${built.length} pages, ${bad} violation(s)`,
+);
 if (bad || !scans) process.exit(1);

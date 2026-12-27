@@ -1,6 +1,6 @@
 ---
-title: Reading the annotated XML
-summary: How to read the sample message on the workspace page, from its markers to its code values.
+title: What a payment message looks like
+summary: The pacs.008 of our story as a computer sees it. How to read its lines, and how this site's workspace helps you.
 module: reading
 order: 1
 message: pacs.008.001.14
@@ -8,12 +8,16 @@ tool:
   kind: message
   id: pacs.008.001.14
 relatedElements:
-  - GrpHdr
+  - GrpHdr/MsgId
   - GrpHdr/SttlmInf/SttlmMtd
+  - CdtTrfTxInf/PmtId/EndToEndId
+  - CdtTrfTxInf/IntrBkSttlmAmt
   - CdtTrfTxInf/ChrgBr
-  - CdtTrfTxInf/IntrmyAgt1
-  - CdtTrfTxInf/RmtInf/Strd
+  - CdtTrfTxInf/DbtrAgt
 sources:
+  - title: "ISO 20022 eRepository, edition 2026-09-04 (element definitions and code lists of pacs.008.001.14)"
+    url: https://www.iso20022.org/iso-20022-message-definitions
+    retrieved: "2026-12-27"
   - title: Namespaces in XML 1.0, third edition (W3C)
     url: https://www.w3.org/TR/xml-names/
     retrieved: "2026-11-22"
@@ -24,53 +28,109 @@ sources:
     url: https://developer.mozilla.org/en-US/docs/Web/XML/Guides/XML_introduction
     retrieved: "2026-11-22"
 lastReviewed:
-  date: "2026-12-26"
-  by: "Claude (AI review, delegated by the owner, T-093); three samples: AI review in T-135"
+  date: "2026-12-27"
+  by: Claude (AI-drafted, AI review in T-139; human review pending, T-146)
 ---
 
-## XML in two minutes
+## What does a payment message really look like?
 
-A pacs.008 message is an XML document. XML is built from **elements**. Each element has a start tag such as `<MsgId>` and a matching end tag `</MsgId>`, and elements can sit inside other elements. Between the tags is either a value or more elements.
+It is a text written for a computer. So far this course has described messages in ordinary sentences. A program needs every piece of information in a fixed place, with a label that says what it is.
 
-An element can also carry an **attribute**, a name and value pair written inside its start tag. In `<IntrBkSttlmAmt Ccy="EUR">1000.00</IntrBkSttlmAmt>` the attribute `Ccy` gives the currency of the amount.
+The messages on this site are written in **XML**, a widely used way to put labels around pieces of text. You will learn enough of it here by reading a message whose content you already know.
 
-## What the page leaves out
+## The payment you know, in XML
 
-The sample file starts with a `Document` element. Its `xmlns` attribute declares a **namespace**, a name that says which vocabulary the element names belong to. Because it has no prefix, it applies to the plain element names inside. In the samples that name ends with `pacs.008.001.14`. Inside `Document` sits one element, `FIToFICstmrCdtTrf`, which holds the message.
+These lines come from the pacs.008 that TESTGB2LXXX sends to TESTDEFFXXX. Only the indentation is shorter than in the file:
 
-The workspace page does not draw `Document` or `FIToFICstmrCdtTrf`. Its XML pane starts at `GrpHdr`, and the paths you see in links, such as `#GrpHdr/MsgId`, start there too.
+```xml
+<PmtId>
+  <InstrId>INSTR-0001</InstrId>
+  <EndToEndId>E2E-0001</EndToEndId>
+  <UETR>8a562c67-ca16-48ba-b074-65581be6f011</UETR>
+</PmtId>
+<IntrBkSttlmAmt Ccy="EUR">1000.00</IntrBkSttlmAmt>
+<IntrBkSttlmDt>2026-11-23</IntrBkSttlmDt>
+```
+
+The labels are shortened English words:
+
+- `PmtId`, payment identification: here come the references.
+- `InstrId`, instruction identification, is new to you. ISO defines it as "Unique identification, as assigned by an instructing party for an instructed party, to unambiguously identify the instruction." So it is for the two banks that exchange this message.
+- `EndToEndId`: the end-to-end reference, chosen by Example Debtor Ltd.
+- `UETR`: the long code that points to this one payment.
+- `IntrBkSttlmAmt`, interbank settlement amount: EUR 1000.00 is to move between the two banks.
+- `IntrBkSttlmDt`, interbank settlement date: it is to move on 2026-11-23.
+
+A little further down come the debtor agent and the creditor agent, each with its BIC:
+
+```xml
+<DbtrAgt>
+  <FinInstnId>
+    <BICFI>TESTGB2LXXX</BICFI>
+  </FinInstnId>
+</DbtrAgt>
+<CdtrAgt>
+  <FinInstnId>
+    <BICFI>TESTDEFFXXX</BICFI>
+  </FinInstnId>
+</CdtrAgt>
+```
+
+## Four words for what you just read
+
+- A **tag** is a label in angle brackets. `<EndToEndId>` is a start tag, and `</EndToEndId>`, with a slash, is its end tag.
+- An **element** is the whole piece: the start tag, the end tag and everything between them.
+- **Nesting** means that elements sit inside other elements. `BICFI` sits inside `FinInstnId`, and that sits inside `DbtrAgt`. The element around another one is called its **parent**.
+- An **attribute** is extra information inside a start tag. In `<IntrBkSttlmAmt Ccy="EUR">` the attribute `Ccy` says that the currency is EUR.
+
+Both banks have a `BICFI`. Only the parents tell you which bank is which. So this site often writes the way to an element as a path, from the outside in: `CdtTrfTxInf/DbtrAgt/FinInstnId/BICFI`. Here `CdtTrfTxInf` is the block around all the lines you have just read.
 
 ## The two blocks
 
-- `GrpHdr` is the group header, shown once. It holds the message reference, the creation time, the number of transactions and the settlement information.
-- `CdtTrfTxInf` holds one payment. It can repeat, so one message can carry several payments.
+You already know the idea: what belongs to the whole message is written once, and each payment has a block of its own.
+
+- `GrpHdr` is the **group header**. ISO's definition: "Set of characteristics shared by all individual transactions included in the message." Ours holds the message's own reference, its time, the number of payments and the settlement method.
+- `CdtTrfTxInf` is the block for one payment. ISO's definition: "Set of elements providing information specific to the individual credit transfer(s)." A message with three payments has three of them.
+
+## See the whole message
+
+This site has a page for each message it explains, called the **workspace**. The link at the end of this lesson opens the one for pacs.008, with our payment in it. It has three parts: the message, a tree of everything a pacs.008 may contain (the subject of the next lesson), and the details of the element you select. On a narrow screen they are three tabs, **XML**, **Tree** and **Details**.
+
+Select an element, and the details show ISO's definition of it. For many elements there is also an explanation in plain English.
+
+The page leaves out the outermost lines of the file. There, an element called `Document` says which **namespace** the file uses, that is, which set of element names. It does so in an attribute, with a long name that ends in `pacs.008.001.14`.
 
 ## The markers
 
-Every row has a symbol at its left, and the key above the three panes explains them:
+Each element has a symbol at the left of its line. A key above the message explains them:
 
-- ● Required. ○ Optional. ◆ Choice, one of several alternatives. ↻ Repeats.
+- ● **Required**: must be present. `GrpHdr` is required.
+- ○ **Optional**: can be left out. `UETR` is optional.
+- ◆ **Choice**: one of several alternatives. The debtor's account is given as an `IBAN` here, but there is another way to give it.
+- ↻ **Repeats**: can appear more than once. `CdtTrfTxInf` has this symbol next to ●.
 
-The page notes that required and optional are judged inside the parent. A required element is only needed when its parent is present. Hover over a row, or focus it with the keyboard, for a short preview, or select it to fill the Details pane with a plain-English explanation, the official definition, its type and how often it may appear.
+"Required" is meant inside the parent: if an optional parent is left out, so is everything in it.
 
 ## Beginner view
 
-The **Beginner view** button hides optional elements and everything inside them. In each of the three samples it leaves 17 elements, so you see the minimum skeleton first. Switch it off to see everything. The page remembers your choice in this browser.
+The **Beginner view** button hides the optional elements and everything inside them. In our message 17 elements remain. Press it again to bring everything back.
 
-## Code values
+Hidden does not mean unimportant. Company names, BICs and the settlement date are all marked as optional, so they disappear too. Yet our message could not do without the date: a separate rule asks for it. The next lesson comes back to that.
 
-Some elements take a fixed list of codes. Select `SttlmMtd` and the pane lists them. In the first two samples it is `INDA`, where the bank receiving the message does the settling. The third uses `COVE`: a separate payment moves the funds. Select `ChrgBr` for the charge bearer: the basic sample uses `SHAR` (the debtor pays the charges on the sending side, the creditor those on the receiving side) and the second uses `DEBT` (the debtor pays all of them).
+## Codes instead of sentences
 
-## The three samples
+Some elements take only a code from a fixed list. Select such an element, and the details show the list under "Allowed codes". ISO publishes some other lists separately, and the page does not show those.
 
-- **Basic single credit transfer** (the default page) is one EUR payment of 1000.00.
-- **Intermediary agent and structured remittance** is the second link under "Example messages". Compared with the basic sample it pays USD 2450.50, with charges `DEBT`. It adds the instructing and instructed agents (`InstgAgt`, `InstdAgt`), an intermediary agent (`IntrmyAgt1`) and structured remittance information (`RmtInf/Strd`), which splits the reason for the payment into separate fields: here an invoice number and a creditor reference.
-- **Customer payment with a separate cover** is the third link. It pays USD 3100.00 with charges `SHAR`. Its settlement method is `COVE`, it names a reimbursement agent (`InstgRmbrsmntAgt`), and its remittance information is free text (`RmtInf/Ustrd`).
+You know one of these elements already: `SttlmMtd`, the settlement method. In our message it says `INDA`, one of [the four settlement methods](../settlement-methods/).
 
-All names, accounts and BICs are made up.
+`ChrgBr` is new. It is the **charge bearer**, and it says who pays the banks' fees. ISO's definition: "Specifies which party/parties will bear the charges associated with the processing of the payment transaction." In our message it says `SHAR`, for shared: the debtor pays the fees on the sending side and the creditor pays those on the receiving side. Select it to see ISO's definition of each code.
+
+## Two more examples
+
+Under "Example messages" the page links to two other payments you know: the one through TESTUS33XXX and the one with a cover. In the second, look at `SttlmMtd`: it says `COVE`.
 
 ## Check your understanding
 
-- Which element would you look in for the message reference?
+- In `<IntrBkSttlmAmt Ccy="EUR">1000.00</IntrBkSttlmAmt>`, which part is the attribute and what does it say?
+- Both banks have a `BICFI`. How do you know which one is the payer's bank?
 - What does the ○ symbol tell you about an element?
-- Name three things the second sample has that the basic one lacks.

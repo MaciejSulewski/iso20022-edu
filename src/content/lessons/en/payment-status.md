@@ -18,7 +18,7 @@ sources:
     retrieved: "2026-12-27"
 lastReviewed:
   date: "2026-12-27"
-  by: Claude (AI-drafted, AI review in T-138; human review pending, T-145)
+  by: Claude (AI-drafted, AI review in T-138 and T-139; human review pending, T-145)
 ---
 
 ## The payment was sent. Did the other bank accept it?
@@ -53,7 +53,7 @@ In our story the report says ACCP. TESTGB2LXXX now knows that the payment has pa
 
 It does not know that the money has settled. You met the difference in the previous module: a message gives information, and settlement changes the balances. ACCP speaks only about checks. It also does not say that Example Creditor GmbH has the money.
 
-There are other codes that say more. One of them, ACSC, does speak of completed settlement, but ISO says it can only be used if the two sides have agreed on that. ISO also warns that this status is given "for transaction status reasons, not for financial information". So even ACSC is not proof that the money is there.
+There are other codes that say more. One of them, ACSC, does speak of completed settlement, but ISO says it can only be used if the two sides have agreed on that. ISO also warns that this status is given "for transaction status reasons, not for financial information". We read this as: even ACSC is not proof that the money is there.
 
 ## When the answer is no
 
