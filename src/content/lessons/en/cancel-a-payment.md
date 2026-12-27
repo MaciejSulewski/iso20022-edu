@@ -63,7 +63,7 @@ The payee can matter too. ISO's list of reasons for a "no" has a code for a deci
 
 A "yes" is still only a message. ISO says that a bank that carries out a cancellation must return the money to the bank that asked. The camt.029 can give details of that return, but it does not move the money.
 
-If the payment had already settled, the money goes back separately, for example with a pacs.004, the payment return from the last lesson. If nothing has settled yet, there is nothing to send back. That second sentence is our own reading. Our story stops at the "yes". It does not show what happens to the money.
+If the payment had already settled, the money goes back separately, for example with a pacs.004, the payment return from the last lesson. If nothing has settled yet, there is nothing to send back. (That is our own reading; ISO does not say it.) Our story stops at the "yes". It does not show what happens to the money.
 
 ## The case: one number for question and answer
 

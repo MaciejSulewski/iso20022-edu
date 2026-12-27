@@ -9,11 +9,11 @@ questions:
   - id: what-accp-leaves-open
     prompt: "TESTGB2LXXX receives a pacs.002 with the status ACCP for its payment. What does it still not know?"
     options:
-      - "Whether the payment passed the technical checks."
+      - "Whether the payment passed the technical check."
       - "Which of its payments the report is about."
       - "Whether the payment has settled."
     answer: 2
-    explanation: "ACCP says that the technical checks and the check of the customer profile were successful. It says nothing about settlement. The report names the payment by repeating its references."
+    explanation: "ACCP says that the technical check and the check of the customer profile were successful. It says nothing about settlement. The report names the payment by repeating its references."
     lesson: payment-status
   - id: rejection-or-return
     prompt: "A bank has received a payment, and the money has settled. Now it finds that the payee's account is closed. What is the right step?"
