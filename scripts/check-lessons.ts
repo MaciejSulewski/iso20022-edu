@@ -109,6 +109,46 @@ try {
     (s) => s === skip,
   );
 
+  // 1b. on a phone, each row reads number, checkbox, title, with the number on the title's first line
+  const phone = await page(390, url);
+  await settle(
+    phone,
+    "home page at 390 px: every lesson row is its number, checkbox and title, in that order",
+    () =>
+      [...document.querySelectorAll("main section[id^=module-] li")].map(
+        (li) => {
+          const num = li.querySelector("span");
+          const box = li.querySelector("input")!.getBoundingClientRect();
+          const a = li.querySelector("a")!;
+          const range = document.createRange();
+          range.selectNodeContents(a);
+          const line = range.getClientRects()[0]!;
+          const n = num?.getBoundingClientRect();
+          return {
+            path: a.pathname,
+            number: num?.textContent ?? null,
+            numberFirst: !!n && n.right <= box.left,
+            boxFirst: box.right <= line.left,
+            sameLine: !!n && Math.abs(n.top - line.top) <= 2,
+          };
+        },
+      ),
+    (rows) =>
+      JSON.stringify(rows) ===
+      JSON.stringify(
+        course.flatMap((m) =>
+          m.lessons.map((l, i) => ({
+            path: lessonPath(l.slug),
+            number: `${i + 1}.`,
+            numberFirst: true,
+            boxFirst: true,
+            sameLine: true,
+          })),
+        ),
+      ),
+  );
+  await phone.context().close();
+
   for (const l of LESSONS) {
     const { slug } = l;
     const { title, tool, message, relatedElements } = l.entry.data;
