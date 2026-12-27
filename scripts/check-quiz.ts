@@ -1,5 +1,6 @@
 // Browser check for the quiz: scoring and verdicts against the YAML's answers, Try again, keyboard only,
-// no sideways scroll at 390px, axe on the results state, the lesson and home page links.
+// no sideways scroll at 390px, axe on the results state, the lesson and home page links, and the best
+// result shown on the home page.
 // Expected values come from the YAML, never from the page. Needs a built dist (npm run build).
 import { readdirSync, readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
@@ -334,6 +335,218 @@ try {
       (hrefs) => hrefs.length === 1 && hrefs[0] === `${BASE}#module-${MODULE}`,
       `#module-${MODULE}`,
     );
+  }
+  // (h) the home page shows the best result next to the quiz link
+  {
+    const ui = (locale: string) =>
+      JSON.parse(readFileSync(`src/i18n/ui.${locale}.json`, "utf8")) as Record<
+        string,
+        string
+      >;
+    // any second quiz, so that a passed and an unpassed result can show side by side
+    const other = parseYaml(
+      readFileSync("src/content/quizzes/money.yaml", "utf8"),
+    ) as { id: string; module: string; questions: Q[] };
+    const PASS = `${N} of ${N}`;
+    // the most right answers that stay under 80%
+    const under = Math.ceil(N * 0.8) - 1;
+    const firstRight = (k: number) =>
+      qs.map((q, i) => (i < k ? q.answer : (q.answer + 1) % q.options.length));
+    // `ready`: the checkboxes are enabled only once the island has read the storage
+    const home = () => {
+      const boxes = [
+        ...document.querySelectorAll<HTMLInputElement>(
+          "main input[type=checkbox]",
+        ),
+      ];
+      return {
+        ready: boxes.length > 0 && boxes.every((b) => !b.disabled),
+        shown: [...document.querySelectorAll("[data-quiz-best]")].map((e) => ({
+          module: e.closest("section")!.id,
+          after: (e.previousElementSibling as HTMLAnchorElement | null)
+            ?.pathname,
+          kind: e.getAttribute("data-quiz-best"),
+          text: e.textContent,
+          mark: e.querySelector("svg")?.getAttribute("aria-hidden") ?? "none",
+        })),
+      };
+    };
+    const badge = (
+      kind: "passed" | "best",
+      n: number,
+      locale = "en",
+      of = { id: quiz.id, module: MODULE, total: N },
+    ) => ({
+      module: `module-${of.module}`,
+      after: `${BASE}${locale === "en" ? "" : `${locale}/`}quiz/${of.id}/`,
+      kind,
+      text: ui(locale)
+        [kind === "passed" ? "course.quizPassed" : "course.quizBest"]!.replace(
+          "{n}",
+          String(n),
+        )
+        .replace("{total}", String(of.total)),
+      mark: kind === "passed" ? "true" : "none",
+    });
+    const shows = (p: Page, what: string, want: ReturnType<typeof badge>[]) =>
+      settle(
+        p,
+        what,
+        home,
+        (s) => s.ready && JSON.stringify(s.shown) === JSON.stringify(want),
+      );
+    // takes the quiz in this page, and waits for the score so that the next page load cannot overtake it
+    const take = async (p: Page, picks: (number | undefined)[]) => {
+      await p.goto(PAGE, { waitUntil: "networkidle" });
+      await settled0(p);
+      await answerAndCheck(p, picks);
+      await settle(
+        p,
+        `(h) a quiz attempt scores ${sum(picks)} of ${N}`,
+        readResults,
+        (s) => s.status === `You scored ${sum(picks)} of ${N}`,
+      );
+    };
+
+    {
+      const p = await open(1280, url);
+      await shows(p, "(h) no quiz taken: the home page shows no result", []);
+      const tab = await p.context().newPage();
+      await take(tab, allRight);
+      await shows(p, `(h) an open home page picks up "${PASS}"`, [
+        badge("passed", N),
+      ]);
+      await p.reload({ waitUntil: "networkidle" });
+      await shows(
+        p,
+        `(h) after ${PASS}: the passed badge in module ${MODULE} only`,
+        [badge("passed", N)],
+      );
+      await take(tab, firstRight(1));
+      await p.reload({ waitUntil: "networkidle" });
+      await shows(p, "(h) a worse attempt: the badge keeps the best", [
+        badge("passed", N),
+      ]);
+      await p.goto(`${url}pl/`, { waitUntil: "networkidle" });
+      await shows(p, "(h) /pl/ shows the English quiz's result in Polish", [
+        badge("passed", N, "pl"),
+      ]);
+      await p.context().close();
+    }
+
+    {
+      const p = await open(1280, PAGE);
+      await take(p, firstRight(under));
+      await p.goto(url, { waitUntil: "networkidle" });
+      await shows(p, `(h) ${under} of ${N}: a plain result, no badge`, [
+        badge("best", under),
+      ]);
+      await p.context().close();
+    }
+
+    {
+      const p = await open(1280, PAGE);
+      await answerAndCheck(
+        p,
+        qs.map(() => undefined),
+      );
+      await settle(
+        p,
+        "(h) nothing picked: checked",
+        readResults,
+        (s) => s.status === `You scored 0 of ${N}`,
+      );
+      await p.goto(url, { waitUntil: "networkidle" });
+      await shows(p, "(h) nothing picked: no result on the home page", []);
+      await p.context().close();
+    }
+
+    {
+      const p = await open(1280, url);
+      const errors: string[] = [];
+      p.on("pageerror", (e) => errors.push(String(e)));
+      for (const [what, value] of [
+        [
+          "a result with another total",
+          JSON.stringify({ [quiz.id]: { correct: N, total: N + 1 } }),
+        ],
+        ["broken JSON", "{oops"],
+      ] as const) {
+        await p.evaluate(
+          (v) => localStorage.setItem("progress.quiz", v),
+          value,
+        );
+        await p.reload({ waitUntil: "networkidle" });
+        await shows(p, `(h) ${what}: nothing shown`, []);
+      }
+      check(
+        errors.length === 0,
+        `(h) bad stored results: no page error (${errors.join("; ")})`,
+      );
+      await p.context().close();
+    }
+
+    // one passed and one unpassed result showing: width and axe
+    const otherOf = {
+      id: other.id,
+      module: other.module,
+      total: other.questions.length,
+    };
+    const stored = JSON.stringify({
+      [quiz.id]: { correct: N, total: N },
+      [other.id]: { correct: 0, total: otherOf.total },
+    });
+    for (const locale of ["en", "pl"]) {
+      const to = locale === "en" ? url : `${url}${locale}/`;
+      // in the course's order
+      const want = [
+        badge("best", 0, locale, otherOf),
+        badge("passed", N, locale),
+      ];
+      for (const [width, scheme] of [
+        [1280, "light"],
+        [1280, "dark"],
+        [390, "light"],
+        [390, "dark"],
+      ] as const) {
+        const p = await open(width, to);
+        await p.evaluate(
+          (v) => localStorage.setItem("progress.quiz", v),
+          stored,
+        );
+        await p.reload({ waitUntil: "networkidle" });
+        await p.evaluate(
+          (t) =>
+            document.documentElement.classList.toggle("dark", t === "dark"),
+          scheme,
+        );
+        const where = `(h) ${locale} home ${width} ${scheme}`;
+        if (await shows(p, `${where}: both results showing`, want)) {
+          await settle(
+            p,
+            `${where}: no sideways scroll`,
+            () => ({
+              w: document.documentElement.scrollWidth,
+              i: innerWidth,
+            }),
+            (x) => x.w <= x.i,
+          );
+          const { violations } = await new AxeBuilder({ page: p })
+            .setLegacyMode(true)
+            .analyze();
+          check(
+            violations.length === 0,
+            `${where}: ${violations.length} axe violation(s) ${violations
+              .map(
+                (v) =>
+                  `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`,
+              )
+              .join("; ")}`,
+          );
+        }
+        await p.context().close();
+      }
+    }
   }
 } finally {
   await browser.close();
