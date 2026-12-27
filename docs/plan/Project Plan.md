@@ -235,7 +235,7 @@ Initial tasks:
   - Phases 1–9 broken into tasks of about half a session each.
 
 ## Test and CI strategy
-- Every PR runs every gate in one CI job, `build` (lint, format, tests, ledger check, xmllint, build with check-content and `astro check`, JS size, axe, browser checks); T-026 makes it required. Locally `npm run verify` runs the same gates.
+- Every PR runs every gate in one CI job, `build` (lint, format, tests, ledger check, xmllint, build with check-content and `astro check`, JS size, axe, browser checks); T-026 makes it required. Locally `npm run verify` runs the same gates. A change to files in `docs/` only skips the browser steps (axe and browser checks) in CI, because the site is not built from them.
 - xmllint on samples (T-040), axe and a JS-size check (T-037) run in CI from Phase 1. Unit tests (`npm test`) cover every `lib/` module and the import, extract, diff, ledger and guard scripts.
 - The browser checks run in Chromium only. A Safari bug can pass every gate (the lesson numbers over the checkboxes, [PR #122](https://github.com/MaciejSulewski/iso20022-edu/pull/122)), so the owner tries layout and header changes on an iPhone after deployment.
 - Phase 9 is a final pass, not the first check.
