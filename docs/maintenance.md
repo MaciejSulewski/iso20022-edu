@@ -14,7 +14,7 @@ Steps marked "not built yet" name the ledger task that will build them ([[Ledger
 6. [ ] **Write explanations** for new elements in your own wording, with the official ISO definition shown beside them.
 7. [ ] **Update metadata.** Set `sources.retrieved` and `lastReviewed` for the new version. Mark the old version `deprecated`, but keep it while it is still in use.
 8. [ ] **Add a changelog entry** on the site: a new file `src/content/changelog/YYYY-MM-DD-slug.yaml` (`id` = the file name, `date`, a one-line `title`, a plain one-to-three-sentence `summary`, and the message ids it concerns in `messages`). It shows on `/changelog/`, newest first; `check-content` checks the id, the date and the message ids.
-9. [ ] **Run the checks before a PR.** `npm run verify` must pass (every gate: tests, lint, format, ledger, xmllint, build with check-content, JS size, accessibility, browser checks).
+9. [ ] **Run the checks before a PR.** `npm run verify` must pass (every gate: tests, lint, format, ledger, xmllint, build with check-content, JS size, accessibility, browser checks). Run `npm audit` too, and bring [[#Known npm audit findings]] up to date.
 
 ## Rules for every run
 
