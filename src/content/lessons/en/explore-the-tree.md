@@ -29,20 +29,26 @@ lastReviewed:
 
 You look at its schema. A **schema** is a definition written for computers. It lists every element a message may contain, where each one goes and how often it may appear.
 
-The pacs.008 of our story says who pays whom and how much. It does not say what the payment is for. Could it? One message cannot answer that, because it shows only what its sender filled in. The schema can.
+Here is an example. You have read that a pacs.008 can say what the payment is for. The one in our story does not. Where would that information go, and in what form? Our message cannot tell you, because it shows only what its sender filled in. The schema can.
 
 In the workspace the schema is drawn as a tree, under the heading "Full schema tree". On a narrow screen it is the **Tree** tab. Every message this site explains has such a tree, and all of them are read in the same way.
 
-## The answer for our question
+## Open a branch
+
+At first the tree shows only the outermost elements, such as `GrpHdr` and `CdtTrfTxInf`. An element that has others inside it has a small arrow, ▸, in front of its name. Click or tap the arrow to open it. With a keyboard, use the right arrow key.
+
+Click the name instead, and you select the element: its details appear, but the branch stays as it is. On a narrow screen this takes you to the **Details** tab. Go back to **Tree** to continue.
+
+## The answer to our question
 
 The payment block, `CdtTrfTxInf`, may hold 48 different elements directly inside it. Our message uses 10 of them.
 
-One of the others is `RmtInf`, the **remittance information**. ISO's definition: "Information supplied to enable the matching of an entry with the items that the transfer is intended to settle, such as commercial invoices in an accounts' receivable system." In plain words: it tells the payee what the payment is for. Open `RmtInf` and you find two forms:
+One of the others is `RmtInf`, the **remittance information**. ISO's definition: "Information supplied to enable the matching of an entry with the items that the transfer is intended to settle, such as commercial invoices in an accounts' receivable system." In plain words: it tells the payee what the payment is for. Open `CdtTrfTxInf` with its arrow, then `RmtInf` inside it, and you find two forms:
 
 - `Ustrd`, unstructured: free text, for example `INV-2026-0458`.
 - `Strd`, structured: the same kind of information split into elements of its own, for example one for the creditor's reference.
 
-So yes, our message could say what it is for. In our example this part was simply left out.
+In our example this part was simply left out.
 
 ## The numbers in brackets
 
@@ -55,11 +61,11 @@ The markers are the same as in the message: ●, ○, ◆ and ↻. At the right 
 | `[1..n]` | Required, can repeat   | `CdtTrfTxInf` |
 | `[0..n]` | Optional, can repeat   | `Ustrd`       |
 
-The first number tells you whether you can leave the element out. If it is 0, you can.
+The first number tells you whether the element is optional. 0 means that it is. A separate rule can still ask for it, as you will see below.
 
 ## One of several
 
-A debtor can be a company or a person, and ISO has a different set of elements for each. Open `Dbtr`, then the `Id` inside it, and you find both: `OrgId` for an organisation and `PrvtId` for a person. Both have the ◆ symbol, so a message uses only one of them.
+A debtor can be a company or a person, and ISO has a different set of elements for each. Open `CdtTrfTxInf`, then `Dbtr`, then the `Id` inside it, and you find both: `OrgId` for an organisation and `PrvtId` for a person. Both have the ◆ symbol, so a message uses only one of them.
 
 The numbers can look odd here, because both lines say `[1..1]`. Read them as: if you pick this one, it appears once.
 
@@ -71,15 +77,21 @@ This is good news for a learner. The schema of pacs.008 uses this one type in 17
 
 ## Only what is required
 
-The **Required only** button does for the tree what Beginner view does for the message, with one difference: it keeps both sides of a choice, since one of them is needed.
+The **Required only** button does for the tree what Beginner view does for the message.
 
 With the button on, only seven elements are left directly inside `CdtTrfTxInf`: `PmtId`, `IntrBkSttlmAmt`, `ChrgBr`, `Dbtr`, `DbtrAgt`, `CdtrAgt` and `Cdtr`. In our words: a reference, an amount, who pays the fees, and the payer and the payee with their banks.
 
-The schema is not the only set of rules. Below the tree there is a list called "Business rules", with rules that connect elements to each other. Banks and payment systems can also agree on stricter rules of their own.
+## Rules the tree does not show
+
+The tree looks at one element at a time. Some rules connect two of them. ISO publishes these as part of the message definition, and the workspace lists them below the tree, under "Business rules".
+
+The settlement date, `IntrBkSttlmDt`, is a good example. It has a place in the group header and a place in each payment block, and the tree shows both as optional. But two rules connect them. If the date is in the group header, it must not be in the payment blocks. If it is not in the group header, every payment block must have it. Our message has no date in the group header, so the payment block has to give one.
+
+Banks and payment systems can also agree on stricter rules of their own.
 
 ## Find an element, share a link
 
-- **Find an element**, the box above the tree, searches by tag, name or path. Try `Debtor` or `Dbtr`. Pick a result and the tree opens at that place.
+- **Find an element**, the box above the tree, searches by tag, name or path. Try `Debtor` or `Dbtr`. Pick a result, and the tree opens at that place. On a narrow screen you see the details first, and the place is under the **Tree** tab.
 - **Search**, at the top of every page, finds elements and pages. On a keyboard, press Ctrl+K, or ⌘K on a Mac.
 - When you select an element, its path is added to the address of the page, for example `#CdtTrfTxInf/Dbtr/Id/OrgId`. Copy that address, and it opens at the same element for someone else.
 
@@ -91,4 +103,4 @@ It can be. You can now follow a payment, and you can read the message that carri
 
 - What does `[0..n]` tell you about an element?
 - `OrgId` and `PrvtId` both say `[1..1]`. Why does a message still hold only one of them?
-- Our message does not say what the payment is for. How can you find out whether it could?
+- The tree shows the settlement date as optional. Why must our payment block still have one?

@@ -16,6 +16,9 @@ sources:
   - title: "ISO 20022 eRepository, edition 2026-09-04 (element definitions and code lists of pacs.008.001.14)"
     url: https://www.iso20022.org/iso-20022-message-definitions
     retrieved: "2026-12-27"
+  - title: "Modernising Payments Messaging: The ISO 20022 Standard (Reserve Bank of Australia Bulletin, September 2020)"
+    url: https://www.rba.gov.au/publications/bulletin/2020/sep/pdf/modernising-payments-messaging-the-iso-20022-standard.pdf
+    retrieved: "2026-12-26"
   - title: SWIFT message types (Wikipedia)
     url: https://en.wikipedia.org/wiki/SWIFT_message_types
     retrieved: "2026-11-22"
@@ -24,6 +27,9 @@ sources:
     retrieved: "2026-12-27"
   - title: "ISO 20022: Implementing the global payments messaging standard within CHAPS and RTGS (Bank of England)"
     url: https://www.bankofengland.co.uk/payments/rtgs-renewal-programme/iso-20022
+    retrieved: "2026-12-27"
+  - title: "RTGS Standards Release, November 2027: planned changes for CHAPS Direct Participants, as at 21 December 2026 (Bank of England)"
+    url: https://www.bankofengland.co.uk/-/media/boe/files/payments/rtgs-renewal-programme/iso-20022/iso20022-change-request-dec26-for-nov27-chaps-direct-participants.pdf
     retrieved: "2026-12-27"
 lastReviewed:
   date: "2026-12-27"
@@ -34,11 +40,11 @@ lastReviewed:
 
 This module is optional. It is for you if you have worked with MT messages, the older family from Swift that you met in [Why banks need a shared standard](../why-iso-20022/). If you have not, you can leave it out. Only the last section, "Where to go from here", is for everybody.
 
-The short answer: the job is the same, but the information has more places of its own. An MT 103 tells the next bank about a customer's payment, and so does a pacs.008. What once stood together in a few lines of text can now be split into named elements.
+The short answer: the job is the same, but the information has more places of its own. An MT 103 tells the next bank about a customer's payment, and so does a pacs.008. As you read in that lesson, much of an MT message is one character after another, which is hard for software to take apart. In a pacs.008 the same kind of information can be split into named elements.
 
 ## Which message takes the place of which?
 
-The Bank of England has published a table for CHAPS, the UK's system for high-value payments. It sets the old and the new messages side by side. These are the lines for messages you know from this course:
+The Bank of England has published a table for CHAPS, a payment system in the UK. It sets the old and the new messages side by side. Here are three of its lines:
 
 | MT message | ISO 20022 | In this course          |
 | ---------- | --------- | ----------------------- |
@@ -46,7 +52,9 @@ The Bank of England has published a table for CHAPS, the UK's system for high-va
 | MT 202     | pacs.009  | The loan paid back      |
 | MT 202 COV | pacs.009  | The cover payment       |
 
-In this table two old messages share one new one. A pacs.009 can be used for a bank's own payment and for a cover. As you saw in [Cover payments](../cover-payments/), a cover can name the customer payment behind it in a part of its own.
+MT 202 and MT 202 COV share one new message. A pacs.009 can be used for a bank's own payment and for a cover. As you saw in [Cover payments](../cover-payments/), a cover can name the customer payment behind it in a part of its own.
+
+An MT 202 had one more use in CHAPS: a payment could be returned with it. For that the table names another message you know, the payment return, pacs.004.
 
 The table belongs to one payment system. It pairs whole messages and does not say that every field has a partner.
 
@@ -74,7 +82,12 @@ and then with a place for each piece:
 
 A program can find the town in the second form without guessing. ISO 20022 allows both forms, and also a mix of them. `AdrLine` can appear up to seven times.
 
-**A rule of one system.** A payment system can be stricter than ISO 20022. CHAPS plans to stop accepting addresses that are only free text. This was planned for November 2026. In August 2026 the Bank of England put it off, and it now expects November 2027, still to be confirmed. Other systems have their own rules and dates, and dates move. Check the current rules of the system you work with.
+**A rule of one system.** A payment system can be stricter than ISO 20022. CHAPS plans to limit addresses that are only free text. This was meant to happen in November 2026, but in August 2026 the Bank of England put it off. Its plan of December 2026 names November 2027:
+
+- Whoever creates a CHAPS payment and gives an address must use separate elements, or a mix of these and free text.
+- Free text alone may be used only to relay a payment, that is, when a bank in between passes it on.
+
+Other systems have their own rules and dates, and dates move. Check the current rules of the system you work with.
 
 ## Example 2: what the payment is for
 

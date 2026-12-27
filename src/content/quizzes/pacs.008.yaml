@@ -23,7 +23,7 @@ questions:
       - "Debtor agent: TESTDEFFXXX. Creditor agent: TESTGB2LXXX."
       - "Debtor agent: TESTGB2LXXX. Creditor agent: another bank between the two."
     answer: 0
-    explanation: "The debtor agent services the payer's account and the creditor agent services the payee's account. Example Debtor Ltd pays, so its bank is the debtor agent. A bank between the two would be an intermediary agent. A pacs.008 must name both the debtor agent and the creditor agent."
+    explanation: "The debtor agent services the payer's account and the creditor agent services the payee's account. Example Debtor Ltd pays, so its bank is the debtor agent."
     lesson: who-is-who
     elements:
       - CdtTrfTxInf/DbtrAgt
@@ -48,7 +48,7 @@ questions:
       - "Yes, but if you include it, it can repeat any number of times."
       - "No. The second number is the minimum, and here it is 1."
     answer: 1
-    explanation: "The two numbers are the fewest and the most times the element can appear inside its parent. The first number decides whether you can leave it out. 0 means optional, and the 1 after it means at most once."
+    explanation: "The two numbers are the fewest and the most times the element can appear inside its parent. The first number decides whether you can leave it out. 0 means optional, and the 1 after it means at most once. A separate business rule can still ask for the element in some cases."
     lesson: explore-the-tree
   - id: choice
     prompt: "What does the ◆ symbol tell you about OrgId and PrvtId?"

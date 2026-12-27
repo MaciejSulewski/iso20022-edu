@@ -18,7 +18,7 @@ sources:
     retrieved: "2026-12-27"
 lastReviewed:
   date: "2026-12-27"
-  by: Claude (AI-drafted, AI review in T-138; human review pending, T-145)
+  by: Claude (AI-drafted, AI review in T-138 and T-139; human review pending, T-145)
 ---
 
 ## The payment was sent. Did the other bank accept it?
