@@ -42,7 +42,7 @@ The word "settled" is what sets it apart from the rejection in the last lesson:
 | Which message?              | pacs.002, status report         | pacs.004                  |
 | Does money move because of it? | No                           | Yes                       |
 
-This is how this course uses the two words. In everyday talk people often mix them up.
+ISO says "settled" only of the return. Using "rejection" for a payment that has not settled is how this course keeps the two apart. In everyday talk people often mix them up.
 
 ## What the return says
 
@@ -53,7 +53,7 @@ On 2026-11-24, one day after the settlement date of the payment, TESTDEFFXXX sen
 - **when the return settles**: 2026-11-24;
 - **why**: the reason code AC04.
 
-ISO's list of return reasons defines AC04 as "Account number specified has been closed on the bank of account's books". In plain words: the account is closed. There are other codes for other reasons. The message can also leave the reason out.
+ISO's list of return reasons defines AC04 as "Account number specified has been closed on the bank of account's books". In plain words: the account is closed. There are other codes for other reasons. For a single payment like ours, the message can also leave the reason out.
 
 ## How the money goes back
 

@@ -49,7 +49,7 @@ questions:
       - "TESTGB2LXXX gets it back at once, because it sent the payment."
       - "It is taken from the payee's account and held until the banks agree."
     answer: 0
-    explanation: "A camt.056 is a request. TESTDEFFXXX can say yes or no. After a yes, the money goes back in a separate step."
+    explanation: "A camt.056 is a request. TESTDEFFXXX can say yes or no. After a yes, if the payment had already settled, the money goes back in a separate step."
     lesson: cancel-a-payment
   - id: what-camt029-is-for
     prompt: "TESTDEFFXXX has agreed to cancel a payment that had already settled. It sends a camt.029. What does this message do?"
@@ -76,5 +76,5 @@ questions:
       - "pacs.004, to return the payment."
       - "camt.056, to ask for the payment to be cancelled."
     answer: 2
-    explanation: "The bank that sent the payment asks to undo it with a camt.056. The pacs.002 and the pacs.004 come from the bank that received the payment."
+    explanation: "The bank that sent the payment asks to undo it with a camt.056. In our story the pacs.002 and the pacs.004 come from the bank that received the payment."
     lesson: cancel-a-payment

@@ -13,7 +13,7 @@ relatedElements:
   - TxInfAndSts/TxSts
   - TxInfAndSts/StsRsnInf
 sources:
-  - title: "ISO 20022 eRepository, edition 2026-09-04 (message definition and element definitions of pacs.002.001.16, external payment transaction status codes)"
+  - title: "ISO 20022 eRepository, edition 2026-09-04 (message definition and element definitions of pacs.002.001.16, external payment transaction status and status reason codes)"
     url: https://www.iso20022.org/iso-20022-message-definitions
     retrieved: "2026-12-27"
 lastReviewed:
@@ -33,7 +33,7 @@ This module starts from the same payment three times and shows three ways it cou
 
 The status report is **pacs.002**. ISO's full name for it is `FIToFIPaymentStatusReport`. ISO says it is sent "by an instructed agent to the previous party in the payment chain".
 
-You know the instructed agent: it is the bank that was asked to carry out the payment. So the report goes back one step, to the bank that sent the instruction. In our story TESTDEFFXXX sends it to TESTGB2LXXX.
+You know the instructed agent: it is the bank that was asked to carry out the payment. So the report goes back one step, to the bank that sent the instruction. In our story TESTDEFFXXX sends it to TESTGB2LXXX. (In real-time payments, ISO says, the report may also go to the receiver of the payment.)
 
 ## Good, bad or not yet
 
@@ -53,7 +53,7 @@ In our story the report says ACCP. TESTGB2LXXX now knows that the payment has pa
 
 It does not know that the money has settled. You met the difference in the previous module: a message gives information, and settlement changes the balances. ACCP speaks only about checks. It also does not say that Example Creditor GmbH has the money.
 
-There are other codes that say more. One of them, ACSC, does speak of completed settlement, but ISO says it can only be used if the two sides have agreed on that.
+There are other codes that say more. One of them, ACSC, does speak of completed settlement, but ISO says it can only be used if the two sides have agreed on that. ISO also warns that this status is given "for transaction status reasons, not for financial information". So even ACSC is not proof that the money is there.
 
 ## When the answer is no
 

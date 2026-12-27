@@ -12,7 +12,7 @@ relatedElements:
   - Undrlyg/TxInf/OrgnlEndToEndId
   - Undrlyg/TxInf/CxlRsnInf/Rsn/Cd
 sources:
-  - title: "ISO 20022 eRepository, edition 2026-09-04 (message definitions and element definitions of camt.056.001.12 and camt.029.001.14, external cancellation reason and investigation confirmation codes)"
+  - title: "ISO 20022 eRepository, edition 2026-09-04 (message definitions and element definitions of camt.056.001.12 and camt.029.001.14, external cancellation reason, investigation confirmation and payment cancellation rejection codes)"
     url: https://www.iso20022.org/iso-20022-message-definitions
     retrieved: "2026-12-27"
 lastReviewed:
@@ -32,6 +32,8 @@ This is different from the return in the last lesson. There, the receiving bank 
 
 Asking to undo a payment is called a **cancellation request**. The message between banks is **camt.056**. ISO's name for it is `FIToFIPaymentCancellationRequest`. It goes the same way as the payment did, from TESTGB2LXXX to TESTDEFFXXX.
 
+The wish to cancel can also come from a customer, such as Example Debtor Ltd. Between the banks the request is still a camt.056.
+
 The request says which payment it means by repeating its references, such as `E2E-0001`. It can also say why. In our story the reason is the code DUPL. ISO defines it as "Payment is a duplicate of another payment."
 
 A camt.056 moves no money. ISO allows it both before the other bank has processed the payment and after. In the second case it is really a request to give the money back.
@@ -40,7 +42,7 @@ A camt.056 moves no money. ISO allows it both before the other bank has processe
 
 The other bank must not leave the request without an answer. ISO says a camt.056 "must be answered". The answer is **camt.029**, `ResolutionOfInvestigation`. "Resolution" here means the outcome.
 
-The final outcome is yes or no. Two codes can say it:
+The answer carries a code. These two give the simple yes and no. ISO's list has more, for example for a request that is still pending:
 
 | Code | Answer | ISO's definition                                           |
 | ---- | ------ | ---------------------------------------------------------- |
@@ -61,7 +63,7 @@ The payee can matter too. ISO's list of reasons for a "no" has a code for a deci
 
 A "yes" is still only a message. ISO says that a bank that carries out a cancellation must return the money to the bank that asked. The camt.029 can give details of that return, but it does not move the money.
 
-The money goes back separately, for example with a pacs.004, the payment return from the last lesson. Our story stops at the "yes" and does not show that step.
+If the payment had already settled, the money goes back separately, for example with a pacs.004, the payment return from the last lesson. If nothing has settled yet, there is nothing to send back. That second sentence is our own reading. Our story stops at the "yes". It does not show what happens to the money.
 
 ## The case: one number for question and answer
 
