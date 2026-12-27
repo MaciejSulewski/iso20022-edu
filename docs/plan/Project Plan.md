@@ -173,7 +173,7 @@ Status on 2026-12-27: all agent tasks of Phases 0 to 9, Stage 2 and Stage 3 are 
 8. **Glossary and quiz** for pacs.008.
 9. **Hardening.** Accessibility pass, mobile QA, Lighthouse and bundle-size check.
 
-**Stage 2 (later):** tasks are in the [[Ledger]] Stage 2 section; each new message follows the `add-message` skill after the multi-message foundations task (T-112).
+**Stage 2 (done):** tasks are in the [[Ledger]] under Done (`#stage/2`); each new message follows the `add-message` skill after the multi-message foundations task (T-112).
 - Add messages: pacs.002, pacs.004, camt.056 (+ camt.029), pain.001, camt.053, camt.054. Each one is new XSD import + overlay + sample.
 - Multi-message flows: rejection, return, cancellation, statements.
 - Polish locale.
