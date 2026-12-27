@@ -40,7 +40,7 @@ lastReviewed:
 
 This module is optional. It is for you if you have worked with MT messages, the older family from Swift that you met in [Why banks need a shared standard](../why-iso-20022/). If you have not, you can leave it out. Only the last section, "Where to go from here", is for everybody.
 
-The short answer: the job is the same, but the information has more places of its own. An MT 103 tells the next bank about a customer's payment, and so does a pacs.008. As you read in that lesson, much of an MT message is one character after another, which is hard for software to take apart. In a pacs.008 the same kind of information can be split into named elements.
+The short answer: the job is the same, but the information has more places of its own. An MT 103 tells the next bank about a customer's payment, and so does a pacs.008. As you read in the lesson on the shared standard, much of an MT message is one character after another, which is hard for software to take apart. In a pacs.008 the same kind of information can be split into named elements.
 
 ## Which message takes the place of which?
 
@@ -82,9 +82,9 @@ and then with a place for each piece:
 
 A program can find the town in the second form without guessing. ISO 20022 allows both forms, and also a mix of them. `AdrLine` can appear up to seven times.
 
-**A rule of one system.** A payment system can be stricter than ISO 20022. CHAPS plans to limit addresses that are only free text. This was meant to happen in November 2026, but in August 2026 the Bank of England put it off. Its plan of December 2026 names November 2027:
+**A rule of one system.** A payment system can be stricter than ISO 20022. CHAPS plans to limit addresses that are only free text. This was meant to happen in November 2026, but in August 2026 the Bank of England put it off. Its plan of December 2026 names November 2027, still to be confirmed:
 
-- Whoever creates a CHAPS payment and gives an address must use separate elements, or a mix of these and free text.
+- Whoever creates a CHAPS payment and gives an address must use separate elements or what the Bank calls the hybrid form. We read that as separate elements with some free text.
 - Free text alone may be used only to relay a payment, that is, when a bank in between passes it on.
 
 Other systems have their own rules and dates, and dates move. Check the current rules of the system you work with.
