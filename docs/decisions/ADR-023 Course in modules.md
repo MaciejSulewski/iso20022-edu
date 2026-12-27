@@ -21,4 +21,6 @@ The lesson `check-yourself` is removed, so `/lessons/check-yourself/` stops work
 - **[call]** Module numbers are positions among the shown modules, from 0, so there are no gaps while content is missing.
 - **[call]** `quiz/pacs.008` belongs to `reading`, though two questions cover settlement and MT. T-139 revises it.
 
+Added later: the best quiz result next to each module's quiz link ([[ADR-024 Quiz results in the browser]]).
+
 See [[Project Plan]].

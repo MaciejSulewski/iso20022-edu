@@ -19,6 +19,7 @@ Status: accepted 2026-11-28.
 - Known limit: islands and link texts that mix Polish labels with English content titles (workspace, flow player, the title of a lesson without a translation inside Polish link text) get no `lang` override, so a screen reader reads those English titles with Polish pronunciation.
 - English only, with the notice: glossary, flows, mapping, changelog, sample scenarios and workspace annotations. All lessons and quizzes are in Polish (T-140); one added later in English only falls back with the notice. ISO definitions stay in English, because they are official text. The dev primitives page is English only.
 - No redirect by browser language and no remembered choice.
+- A third language needs no change in the header: `Locale` and `LOCALE_NAMES` give the list, `hreflang` and the URL prefixes. Elsewhere Polish is still named directly: `astro.config.mjs`, `i18n/t.ts` with a `ui.<locale>.json`, `getStaticPaths` of the pages in `src/pages/[...lang]/`, the quiz texts (`content.config.ts`, `quiz/[id].astro`), the localized fields in `content-schemas.ts`, the string `lang.fallback`, and the checks `check-content.ts` and `check-i18n.ts`.
 - A new UI key needs both a `ui.en.json` and a `ui.pl.json` entry. A translated lesson keeps its English twin's slug, `module`, `order`, `message`, `tool` and `relatedElements`.
 - The Polish wording is AI-drafted; T-128 is the owner's review.
 

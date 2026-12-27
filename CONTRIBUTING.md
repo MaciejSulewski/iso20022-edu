@@ -1,6 +1,6 @@
 # Contributing
 
-This is an educational, public site that teaches ISO 20022 (pacs.008 first). It is not affiliated with ISO or Swift. Thanks for helping.
+This is an educational, public site that teaches ISO 20022 to someone starting from zero. It is not affiliated with ISO or Swift. Thanks for helping.
 
 The project plan, task ledger and decisions live in the `docs/` folder (an Obsidian vault). Start with [docs/Home.md](docs/Home.md) and [docs/plan/Ledger.md](docs/plan/Ledger.md).
 
