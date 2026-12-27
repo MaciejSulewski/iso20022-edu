@@ -360,11 +360,12 @@ try {
   const PACS008 = "pacs.008.001.14";
   const CAMT029 = "camt.029.001.14";
   check(
-    !lessonsOf(PACS002).length &&
+    !lessonsOf(CAMT029).length &&
+      lessonsOf(PACS002).length === 1 &&
       !!flowsOf(PACS002).length &&
       lessonsOf(PACS008).length > 1 &&
       flowsOf(CAMT029).some((f) => f.id === "camt.056-cancellation"),
-    `8. the content gives the cases: ${PACS002} flows and no lesson, ${PACS008} lessons, ${CAMT029} in camt.056-cancellation`,
+    `8. the content gives the cases: ${PACS002} flows and one lesson, ${PACS008} lessons, ${CAMT029} in camt.056-cancellation and no lesson`,
   );
   for (const [id, l, path] of [
     [PACS002, "en", `${PACS002}/`],

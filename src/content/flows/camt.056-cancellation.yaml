@@ -2,7 +2,7 @@ id: camt.056-cancellation
 message: camt.056.001.12
 title: Asking to cancel a credit transfer
 summary: Follow a credit transfer, the camt.056 request to cancel it and the camt.029 answer to that request.
-lesson: follow-the-flow
+lesson: cancel-a-payment
 sources:
   - title: ISO 20022 message definitions (pacs.008.001.14)
     url: https://www.iso20022.org/iso-20022-message-definitions
@@ -74,9 +74,9 @@ variants:
           same payment. In this sample the answer accepts the request for this
           payment: TxCxlSts is ACCR, which the schema's own code list names as
           an accepted cancellation. The case as a whole gets CNCL, which means
-          the requested cancellation was successful. The funds go back
-          separately, for example with a pacs.004; this flow does not show that
-          step.
+          the requested cancellation was successful. If the payment
+          had already settled, the funds go back separately, for example with a
+          pacs.004; this flow does not show that step.
         message: camt.029
         messageId: camt.029.001.14
         sample: camt.029-basic

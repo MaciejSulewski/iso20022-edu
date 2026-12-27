@@ -7,6 +7,7 @@ elements:
   - RslvdCase
 related:
   - cancellation-reason
+lesson: cancel-a-payment
 lastReviewed:
   date: "2026-12-26"
   by: Claude (AI review, delegated by the owner, T-119)
