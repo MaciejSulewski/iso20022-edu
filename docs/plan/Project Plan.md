@@ -73,7 +73,7 @@ iso20022-edu/
     check-ledger.ts             # ledger format; --prs checks merged task branches
     check-*.ts (UI)             # Playwright browser checks in check:ui; settled() in ui-wait.ts
     check-a11y.ts, check-js-size.ts, serve-dist.ts
-    verify.ts                   # every gate in sequence (npm run verify)
+    verify.ts                   # every gate, independent ones side by side (npm run verify)
   .claude/                      # settings + guard hook, agents (implementer, task-reviewer, content-reviewer),
                                 # skills (next-phase, session-wrap, add-message)
   .github/workflows/            # ci.yml (all gates on every PR, required `build` check), deploy.yml (Pages)

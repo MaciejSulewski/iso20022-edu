@@ -32,8 +32,9 @@ Rules for Claude Code in this repository. Project description, design and status
 
 ## Gates
 
-- `npm run verify` runs every gate (test, lint, format:check, check:ledger, check:xml when xmllint exists, build, check:size, check:a11y, check:ui) one after another and prints each exit code. It must pass on the branch head before a PR and before a merge. A docs-only commit on top (ledger tick, session note) needs `npm run check:ledger` and a green CI `build`, not a second `verify`.
+- `npm run verify` runs every gate (test, lint, format:check, check:ledger, check:xml when xmllint exists, build, check:size, check:a11y, check:ui), independent ones side by side, and prints a row with the exit code for each gate and each `check:ui` script. It must pass on the branch head before a PR and before a merge. A docs-only commit on top (ledger tick, session note) needs `npm run check:ledger` and a green CI `build`, not a second `verify`.
 - Run it yourself and quote the exit codes; do not trust only a subagent's report. Never run two builds at once (they share `dist/`).
+- While building, `npm run check:a11y -- <page path>` (for example `lessons/payment-return pl/lessons`) scans only the built pages whose path starts with a given one. A plain run scans all.
 
 ## Writing checks
 
