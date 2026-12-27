@@ -2,7 +2,7 @@ id: pain.001-to-camt.053
 message: pain.001.001.13
 title: From the customer's instruction to the account report
 summary: Follow one payment from the debtor's pain.001 through the interbank pacs.008 to the creditor's bank, which reports the credit with a camt.054 or a camt.053.
-lesson: follow-the-flow
+lesson: account-reporting
 sources:
   - title: ISO 20022 message definitions (pain.001.001.13)
     url: https://www.iso20022.org/iso-20022-message-definitions

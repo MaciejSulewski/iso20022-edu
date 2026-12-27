@@ -1,0 +1,80 @@
+id: payment
+title: "A payment that works: quiz"
+summary: "Eight multiple-choice questions on one payment from the customer's instruction to the bank statement, scored when you press one button."
+module: payment
+lastReviewed:
+  date: "2026-12-27"
+  by: Claude (AI-drafted, AI review in T-137; human review pending, T-144)
+questions:
+  - id: what-pain001-does
+    prompt: "Example Debtor Ltd has just sent its bank a pain.001 for EUR 1000.00. What is true at this moment?"
+    options:
+      - "The payee's bank has received the message too."
+      - "The bank has been asked to pay, and the sending itself has changed no balance."
+      - "The EUR 1000.00 has left the account, because the message carries the money."
+    answer: 1
+    explanation: "A pain.001 is a request from a customer to its bank. Balances change when a bank changes its books. The payee's bank hears about the payment later, in a different message."
+    lesson: customer-instruction
+  - id: who-may-send
+    prompt: "In a large group, one company sends the payment instructions for all the others. Can it use pain.001 for a payment from another company's account?"
+    options:
+      - "No. Only the company whose account is debited may send it."
+      - "No. Only a bank may send a pain.001."
+      - "Yes, if it has the authority to act for that company."
+    answer: 2
+    explanation: "The sender is called the initiating party. It can be the debtor, or someone with the authority to send the message on the debtor's behalf."
+    lesson: customer-instruction
+  - id: what-goes-on
+    prompt: "TESTGB2LXXX has received the pain.001. The payee has its account at TESTDEFFXXX. What does TESTGB2LXXX send to TESTDEFFXXX?"
+    options:
+      - "A new message of its own, a pacs.008."
+      - "The customer's pain.001, unchanged."
+      - "A camt.053 with the payment as an entry."
+    answer: 0
+    explanation: "The pain.001 is not used to carry the payment out between banks. For that the payer's bank makes a pacs.008. A camt.053 is a statement from a bank to its customer."
+    lesson: what-is-pacs008
+  - id: what-pacs008-names
+    prompt: "TESTDEFFXXX reads the pacs.008 of our story. What can it learn from it?"
+    options:
+      - "The balance of Example Debtor Ltd's account after the payment."
+      - "Only the names of the two banks, because the customers' names stay with the payer's bank."
+      - "Who pays, who is to be paid, which banks look after their accounts, and how much."
+    answer: 2
+    explanation: "A pacs.008 names the debtor and the creditor, their two banks and the amount to move between the banks. TESTDEFFXXX needs this to add the money to the right account. The payer's balance is not in it."
+    lesson: what-is-pacs008
+  - id: three-banks
+    prompt: "A payment goes from the payer's bank through one intermediary agent to the payee's bank. Each bank sends its message to the next one. How many pacs.008 messages are there?"
+    options:
+      - "One, which the intermediary agent forwards as it is."
+      - "Two, one for each step between two banks."
+      - "Three, one for each bank."
+    answer: 1
+    explanation: "Three banks in a row have two steps between them. Each step has its own pacs.008, written by the bank that sends it. The payee's bank is the last, so it does not send one on."
+    lesson: follow-the-flow
+  - id: same-or-new
+    prompt: "In that payment, the intermediary agent writes the second pacs.008. What does it do with the references?"
+    options:
+      - "It sets a new MsgId and keeps the EndToEndId."
+      - "It keeps the MsgId and sets a new EndToEndId."
+      - "It sets both anew, because the message is new."
+    answer: 0
+    explanation: "MsgId belongs to one message, so the new message gets a new one. EndToEndId belongs to the payment. The party that started the payment sets it, and it is passed on unchanged."
+    lesson: follow-the-flow
+  - id: notice-or-statement
+    prompt: "At the end of the day a company wants to check that its own books and the bank's agree, down to the balance. Which report helps, and why?"
+    options:
+      - "The notice, camt.054, because it also lists pending items."
+      - "The notice, camt.054, because it gives the balance after each entry."
+      - "The statement, camt.053, because it gives the booked entries and the balances."
+    answer: 2
+    explanation: "Only the statement has balance information. A camt.054 reports entries, booked or pending, but holds no balances."
+    lesson: account-reporting
+  - id: closing-balance
+    prompt: "The statement in our story opens with EUR 5000.00 and has one entry, a credit of EUR 1000.00. Why does it close with EUR 6000.00?"
+    options:
+      - "Because a credit is money the company owes to the bank, so the bank lists it on top."
+      - "Because the credit adds EUR 1000.00 to the opening balance, and nothing else was booked."
+      - "Because the bank adds pending payments to the balance in advance."
+    answer: 1
+    explanation: "For the owner of the account, a credit adds money: 5000.00 + 1000.00 = 6000.00. A camt.053 holds booked entries only, so pending payments are not in it."
+    lesson: account-reporting

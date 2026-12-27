@@ -1,8 +1,8 @@
 ---
-title: Following a payment from bank to bank
-summary: How one customer payment crosses several banks, which references change at each step and which one stays, and what settlement means.
+title: When a payment passes through more than two banks
+summary: How one customer payment crosses three banks with two pacs.008 messages, who sends each one, and which references change or stay the same.
 module: payment
-order: 2
+order: 3
 message: pacs.008.001.14
 tool:
   kind: flow
@@ -11,69 +11,89 @@ relatedElements:
   - GrpHdr/MsgId
   - CdtTrfTxInf/PmtId/EndToEndId
   - CdtTrfTxInf/PmtId/UETR
-  - GrpHdr/SttlmInf/SttlmMtd
   - CdtTrfTxInf/IntrmyAgt1
 sources:
-  - title: ISO 20022 eRepository, edition 2026-09-04 (message definitions of pacs.008.001.14 and pacs.009)
+  - title: "ISO 20022 eRepository, edition 2026-09-04 (message definition and element definitions of pacs.008.001.14)"
     url: https://www.iso20022.org/iso-20022-message-definitions
-    retrieved: "2026-12-26"
-  - title: ISO 20022 Handbook (Bank of England)
-    url: https://www.bankofengland.co.uk/payments/rtgs-renewal-programme/iso-20022-handbook
-    retrieved: "2026-11-22"
-  - title: MT202 COV (Wikipedia)
-    url: https://en.wikipedia.org/wiki/MT202_COV
-    retrieved: "2026-11-22"
-  - title: Cover Matching (Oracle Banking Payments documentation)
-    url: https://docs.oracle.com/en/industries/financial-services/banking-payments/14.7.0.0.0/crbug/cover-matching.html
-    retrieved: "2026-11-22"
+    retrieved: "2026-12-27"
 lastReviewed:
-  date: "2026-12-26"
-  by: "Claude (AI review, delegated by the owner, T-093); cover matching wording: AI review in T-135"
+  date: "2026-12-27"
+  by: Claude (AI-drafted, AI review in T-137; human review pending, T-144)
 ---
 
-## The cast
+## What if the two banks do not deal with each other directly?
 
-Say Ana banks with a small bank in one country and pays Ben, who banks somewhere else. Ana is the **debtor** and Ben the **creditor**. Ana's bank is the debtor agent and Ben's bank is the creditor agent. If the two banks have no direct link, one or more **intermediary agents** sit between them. The schema describes `IntrmyAgt1` as the agent between the two end banks, and numbers any further ones.
+Then the payment can go through a bank in between. You met such a bank in the first module. ISO calls it an **intermediary agent**.
 
-## One message per step (serial method)
+In our main story the two banks deal with each other directly. So this lesson uses a second made-up payment. Sample Importer Ltd, in the UK, pays USD 2450.50 to its supplier in Germany, Sample Supplier GmbH:
 
-In the serial method, Ana does not send a pacs.008. Her bank does, to the next bank in the chain. That bank sends a pacs.008 of its own to the one after it, and so on. So a payment crossing three banks is carried by more than one message.
+| Role               | Who                  |
+| ------------------ | -------------------- |
+| Debtor             | Sample Importer Ltd  |
+| Debtor agent       | TESTGB2LXXX          |
+| Intermediary agent | TESTUS33XXX          |
+| Creditor agent     | TESTDEFFXXX          |
+| Creditor           | Sample Supplier GmbH |
 
-This is why the message has more than one reference:
+The payment is in US dollars, and the payer's bank and the payee's bank have no US dollar account with each other. So the payment goes through TESTUS33XXX, a bank in the US.
 
-- `GrpHdr/MsgId` names this one message. The schema says the sender of the message assigns it and sends it to the next party. The next message in the chain gets a new one.
-- `CdtTrfTxInf/PmtId/EndToEndId` is set by whoever started the payment. The schema says it is passed on unchanged through the whole chain, so Ana's bank and Ben's bank see the same value.
-- `CdtTrfTxInf/PmtId/UETR` is also meant as an end-to-end reference. It is optional here.
+## One message for each step
 
-Each message also names who is sending (`InstgAgt`, the instructing agent) and who receives (`InstdAgt`, the instructed agent).
+A pacs.008 goes from one bank to the next bank. Here there are two such steps, so there are two messages:
 
-## Settlement
+1. TESTGB2LXXX sends a pacs.008 to TESTUS33XXX.
+2. TESTUS33XXX sends a new pacs.008 to TESTDEFFXXX.
 
-Passing the instruction is not the same as moving the money. **Settlement** is the transfer of the funds between two banks. The group header says how this is done between the sender and the receiver of that one message, in `GrpHdr/SttlmInf/SttlmMtd`. The schema lists four codes, shown here in our words:
+TESTUS33XXX does not simply forward the message it received. It writes its own. ISO calls this way of working, from one bank to the next, the **serial method**. With one more bank in between there would be one more message.
 
-- `INDA`: the receiving bank settles.
-- `INGA`: the sending bank, which also forwards the payment, settles.
-- `COVE`: settlement happens through a separate cover payment.
-- `CLRG`: settlement happens through a payment clearing system.
+There is also another way to use pacs.008 when the two banks have no account with each other. You will meet it at the end of the next module.
 
-[The four settlement methods](../settlement-methods/), in the next module, shows, with examples, whose books change.
+## Who is asking whom?
 
-The group header can also name reimbursement agents (`InstgRmbrsmntAgt` and others), banks through which one party repays the other.
+ISO has two names for the banks at the two ends of one step:
 
-## Serial and cover
+- The **instructing agent** asks the next bank to carry out the payment. ISO's definition: "Agent that instructs the next party in the chain to carry out the (set of) instruction(s)."
+- The **instructed agent** is the bank that is asked. ISO's definition: "Agent that is instructed by the previous party in the chain to carry out the (set of) instruction(s)."
 
-The ISO definition of pacs.008 names two ways to use the message when a payment needs more than two banks, or when the two banks do not settle over an account they hold with each other.
+These roles belong to one message, not to the whole payment:
 
-In the **serial** method the pacs.008 goes from each bank to the next one in the chain, and the money follows the same route.
+| Role in the message | First pacs.008 | Second pacs.008 |
+| ------------------- | -------------- | --------------- |
+| Instructing agent   | TESTGB2LXXX    | TESTUS33XXX     |
+| Instructed agent    | TESTUS33XXX    | TESTDEFFXXX     |
 
-In the **cover** method the pacs.008 carries only the payment details, and its settlement method is `COVE`. The sending bank has the money moved separately: it sends a second message, a financial institution credit transfer (`pacs.009`), to a **reimbursement agent**, a bank that passes the funds on to the receiving side. The older Swift form of that second message is the MT 202 COV, and for CHAPS the Bank of England's handbook lists it against a `pacs.009` usage. The second message goes to the reimbursement agent, not straight to the receiving bank, so the receiving bank has to link the money credited to its account with the payment. One bank software manual does this by comparing reference, amount, currency and date with a cover message or credit advice the bank receives. It describes the older MT messages and is not an ISO 20022 rule.
+TESTUS33XXX is in both columns. It is asked in the first message, and it asks in the second.
 
-## See it step by step
+The other roles do not change. In both messages the debtor is Sample Importer Ltd, the creditor is Sample Supplier GmbH, and their banks are the debtor agent and the creditor agent.
 
-[Walk through this flow, one step at a time](../../flows/pacs.008-agent-chain/).
+## Which reference is which?
+
+A payment that crosses several banks needs a reference that everybody can use. Each message also needs one of its own. So a pacs.008 has room for both kinds.
+
+**`MsgId`** is the reference of one message. The bank that sends the message sets it, for the bank that receives it. The second message is a new message, so TESTUS33XXX gives it a new `MsgId`.
+
+**`EndToEndId`** is the end-to-end reference you know from the customer's instruction. The party that started the payment sets it. In ISO's words, it "is passed on, unchanged, throughout the entire end-to-end chain".
+
+**`UETR`** stands for unique end-to-end transaction reference. It is a long code that is made to be unique, so that it points to this one payment and no other. ISO describes it as "an end-to-end reference of a payment transaction". We read that as: it too stays the same. A pacs.008 can leave it out.
+
+In our two messages it looks like this:
+
+| Reference    | First pacs.008               | Second pacs.008 |
+| ------------ | ---------------------------- | --------------- |
+| `MsgId`      | New: `MSG-2026-0042`         | New             |
+| `EndToEndId` | `E2E-INV-0457`               | The same        |
+| `UETR`       | A code beginning `3f1d7c52`  | The same        |
+
+Suppose Sample Supplier GmbH asks where its money is. The `MsgId` of the first message does not help TESTDEFFXXX, because TESTDEFFXXX never received that message. The end-to-end reference is in both messages. So once TESTDEFFXXX has received the second message, it can find the payment by that reference. Until then, no pacs.008 has told it about this payment.
+
+## And the money?
+
+This lesson followed the messages. How the money itself moves between the banks at each step is the subject of the next module, which starts with [The message is not the money](../message-is-not-money/).
+
+You can also [walk through this payment one step at a time](../../flows/pacs.008-agent-chain/). It shows some details this course has not explained yet, so it is optional here.
 
 ## Check your understanding
 
-- Which reference stays the same from Ana's bank to Ben's bank?
-- Does `COVE` mean the sending bank, the receiving bank or a separate payment settles?
-- Why can one payment need more than one pacs.008?
+- Why are there two pacs.008 messages in this payment?
+- Which bank is the instructing agent in the second message?
+- Which reference is new in every message, and which one must stay the same?

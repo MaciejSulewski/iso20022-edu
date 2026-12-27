@@ -2,7 +2,7 @@
 title: What is pacs.008?
 summary: pacs.008 is the message one bank sends to the next bank to carry a customer's payment on.
 module: payment
-order: 1
+order: 2
 message: pacs.008.001.14
 relatedElements:
   - GrpHdr/MsgId
@@ -11,64 +11,76 @@ relatedElements:
   - CdtTrfTxInf/DbtrAgt
   - CdtTrfTxInf/CdtrAgt
 sources:
-  - title: SEPA Credit Transfer Inter-PSP Implementation Guidelines, 2025 version 1.0 (European Payments Council)
-    url: https://www.europeanpaymentscouncil.eu/sites/default/files/kb/file/2025-10/EPC115-06%20SCT%20Inter-PSP%20IG%202025%20V1.0.pdf
-    retrieved: "2026-11-22"
-  - title: SEPA Credit Transfer Customer-to-PSP Implementation Guidelines, 2025 version 1.0 (European Payments Council)
-    url: https://www.europeanpaymentscouncil.eu/sites/default/files/kb/file/2025-10/EPC132-08%20SCT%20C2PSP%20IG%202025%20V1.0.pdf
-    retrieved: "2026-11-22"
-  - title: "ISO 20022: Citi Mini Series & Reference Guide Part 2 (Citi)"
-    url: https://www.citibank.com/tts/sa/flippingbook/2021/ISO-20022-Citi-Mini-Series-and-Reference-Guide-Part-2/6/
-    retrieved: "2026-11-22"
-  - title: ISO 20022 Handbook (Bank of England)
-    url: https://www.bankofengland.co.uk/payments/rtgs-renewal-programme/iso-20022-handbook
-    retrieved: "2026-11-22"
+  - title: "ISO 20022 eRepository, edition 2026-09-04 (message definitions of pacs.008.001.14 and pain.001.001.13, element definitions)"
+    url: https://www.iso20022.org/iso-20022-message-definitions
+    retrieved: "2026-12-27"
 lastReviewed:
-  date: "2026-12-26"
-  by: Claude (AI review, delegated by the owner, T-093)
+  date: "2026-12-27"
+  by: Claude (AI-drafted, AI review in T-137; human review pending, T-144)
 ---
 
-## The short version
+## What does the payer's bank do with the instruction?
 
-pacs.008 is a message that banks send to each other. When a customer asks their bank to pay someone, the banks involved need a way to pass that payment along. pacs.008 is that message.
+TESTGB2LXXX now has the instruction from Example Debtor Ltd: pay EUR 1000.00 to Example Creditor GmbH at TESTDEFFXXX. The payee's account is at another bank, so TESTGB2LXXX has to tell that bank about the payment.
 
-Its full ISO name is FIToFICustomerCreditTransfer. "FI to FI" means financial institution to financial institution. The ISO definition says the message "is used to move funds from a debtor account to a creditor". The **debtor** is the payer and the **creditor** is the payee.
+It does not send the customer's message on. It writes a new message of its own, made for use between banks. That message is **pacs.008**. Its full ISO name is `FIToFICustomerCreditTransfer`, where "FI to FI" means from financial institution to financial institution.
 
-The name has parts. `pacs` is the message family, `008` is this message within it, and `001.14` is the variant and version this site uses.
+In ISO 20022 the payer is the **debtor** and the payee is the **creditor**. ISO says a pacs.008 "is used to move funds from a debtor account to a creditor". That is its purpose. The message itself carries information, and the balances change in the banks' books.
 
 ## Who sends it, and to whom
 
-Each side of the payment has a bank, called an **agent** in ISO 20022:
+A quick reminder: the **debtor agent** is the payer's bank, and the **creditor agent** is the payee's bank.
 
-- The **debtor agent** services the debtor's account.
-- The **creditor agent** services the creditor's account.
-- An **intermediary agent** is a bank placed between the debtor agent and the creditor agent.
+ISO says the message is sent "by the debtor agent to the creditor agent, directly or through other agents and/or a payment clearing and settlement system". (An agent is a bank that handles a payment for others.) In our story it goes directly, from TESTGB2LXXX to TESTDEFFXXX. The next lesson shows a payment with another bank in between.
 
-The ISO definition says the message is sent "by the debtor agent to the creditor agent, directly or through other agents and/or a payment clearing and settlement system".
+A customer does not send a pacs.008, and does not receive one. It stays between the banks.
+
+## Same payment, new message
+
+Compare the two messages of our story:
+
+| Point of comparison  | The customer's pain.001 | The bank's pacs.008   |
+| -------------------- | ----------------------- | --------------------- |
+| From                 | Example Debtor Ltd      | TESTGB2LXXX           |
+| To                   | TESTGB2LXXX             | TESTDEFFXXX           |
+| Own reference        | `PAIN-2026-0001`        | `MSG-2026-0001`       |
+| Payer                | Example Debtor Ltd      | Example Debtor Ltd    |
+| Payee                | Example Creditor GmbH   | Example Creditor GmbH |
+| Amount               | EUR 1000.00             | EUR 1000.00           |
+| End-to-end reference | `E2E-0001`              | `E2E-0001`            |
+
+The first three lines are different, because this is a new message with a new sender and a new receiver. The payer, the payee and the end-to-end reference are the same, because both messages describe the same payment. TESTGB2LXXX has copied the end-to-end reference from the instruction, and every later bank should find it just as the payer's side wrote it.
+
+The amount is also the same in our story, but it does not have to be. The pain.001 gives the amount the customer ordered. The pacs.008 gives the amount that moves between the two banks. A currency exchange or charges can make the second one different.
 
 ## What it carries
 
-A message has two main parts. The group header (`GrpHdr`) appears once and holds details shared by every payment in the message. Below it, one or more transaction blocks (`CdtTrfTxInf`) each describe one payment. There is no grouping: every payment gets its own block.
+In plain words, a pacs.008 tells the receiving bank:
 
-| Element                          | What it tells the receiving bank                                             |
-| -------------------------------- | ---------------------------------------------------------------------------- |
-| `GrpHdr/MsgId`                   | A reference the sending bank gives this message                              |
-| `CdtTrfTxInf/PmtId/EndToEndId`   | A reference set by the party that started the payment, passed on unchanged   |
-| `CdtTrfTxInf/IntrBkSttlmAmt`     | The amount moved between the two banks exchanging this message               |
-| `CdtTrfTxInf/DbtrAgt`, `CdtrAgt` | The two banks that hold the payer's and the payee's accounts (both required) |
+- who pays and who is paid;
+- which banks look after their accounts;
+- how much money is to move between the two banks that exchange the message, and on which day;
+- the references of the payment.
 
-Beyond these, the message names the debtor and the creditor, and can add account numbers, remittance information (what the payment is for) and more. Every element is listed in the workspace.
+It can also carry more, such as account numbers and what the payment is for.
 
-## How it differs from the customer's instruction
+One pacs.008 can hold several payments. Each payment then gets a block of its own, with its own payer, payee and amount. Details that belong to the whole message, such as the message's own reference, are written once at the top.
 
-A customer does not normally send pacs.008. They give their instruction to their own bank, and a different message family, `pain` (payment initiation), exists for that. In the SEPA guidelines, the `pain.001` customer credit transfer initiation is sent by the payer to the payer's bank. The pacs.008 is the message used between banks.
+## Optional detail: the element names
 
-## Where MT 103 fits
+You do not need these names to follow the course. They help if you want to look at a real layout later. Each piece of a message has a short name, called an element. `GrpHdr` is the part at the top, and `CdtTrfTxInf` is the block for one payment.
 
-MT 103 is a Swift MT message for a customer payment. Citi calls pacs.008 the equivalent of the MT 103, and the Bank of England's handbook lists the MT 103 "Customer Transfer" next to pacs.008. [From MT 103 to pacs.008](../from-mt103/) compares the two in more detail.
+| Element                          | What it tells the receiving bank                                           |
+| -------------------------------- | -------------------------------------------------------------------------- |
+| `GrpHdr/MsgId`                   | A reference the sending bank gives this message                            |
+| `CdtTrfTxInf/PmtId/EndToEndId`   | A reference set by the party that started the payment, passed on unchanged |
+| `CdtTrfTxInf/IntrBkSttlmAmt`     | The amount moved between the two banks exchanging this message             |
+| `CdtTrfTxInf/DbtrAgt`, `CdtrAgt` | The payer's bank and the payee's bank (both required)                      |
+
+If you know the older MT messages, a later lesson, [From MT 103 to pacs.008](../from-mt103/), compares pacs.008 with one of them.
 
 ## Check your understanding
 
-- Who is the debtor agent in a payment from you to a friend at another bank?
-- Which message does a customer send, and which does a bank send?
-- Why can one payment pass through more than two banks?
+- Which message does the customer send, and which one does the customer's bank send?
+- What is the same in the two messages of our story, and what is new?
+- A pacs.008 holds three payments. How many payment blocks does it have?
