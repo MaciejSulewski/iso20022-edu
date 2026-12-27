@@ -3,6 +3,7 @@ import FallbackNotice from "../../../components/FallbackNotice.astro";
 import { getCollection } from "astro:content";
 import { resolveLessons } from "../../../lib/lessons";
 import { afterQuiz, buildCourse } from "../../../lib/course";
+import { localizeQuiz } from "../../../lib/quiz";
 import Base from "../../../layouts/Base.astro";
 import Quiz from "../../../components/Quiz";
 import { t } from "../../../i18n/t";
@@ -16,11 +17,17 @@ export async function getStaticPaths() {
 }
 
 const { quiz } = Astro.props;
-const { title, summary, message, module } = quiz.data;
 const locale = localeFromParam(Astro.params.lang);
 const pages = pageBase(locale);
+const text =
+  locale === "pl"
+    ? (await getCollection("quizTexts")).find((e) => e.id === quiz.id)?.data
+    : undefined;
+const localized = localizeQuiz(quiz.data, text);
+const { title, summary, message, module, fallback } = localized;
 // English-only content on a Polish page
 const en = locale === "en" ? undefined : "en";
+const quizLang = fallback ? en : undefined;
 const lessons = resolveLessons(await getCollection("lessons"), locale);
 const lessonBySlug = (slug: string) =>
   lessons.find((l) => l.slug === slug)?.entry;
@@ -41,7 +48,7 @@ const nextLesson =
     ? lessons.find((l) => l.slug === next.slug)
     : undefined;
 const [nextBefore, nextAfter] = t("quiz.next", locale).split("{title}");
-const questions = quiz.data.questions.map((q) => ({
+const questions = localized.questions.map((q) => ({
   id: q.id,
   prompt: q.prompt,
   options: q.options,
@@ -65,11 +72,11 @@ const labels = {
 
 <Base locale={locale} title={title} description={summary}>
   <article class="mx-auto max-w-5xl px-4">
-    <FallbackNotice locale={locale} />
-    <h1 class="text-3xl leading-tight font-bold" lang={en}>
+    {fallback && <FallbackNotice locale={locale} />}
+    <h1 class="text-3xl leading-tight font-bold" lang={quizLang}>
       {title}
     </h1>
-    <p class="mt-3 max-w-[65ch] text-lg text-muted" lang={en}>
+    <p class="mt-3 max-w-[65ch] text-lg text-muted" lang={quizLang}>
       {summary}
     </p>
     <p class="mt-5 max-w-[65ch] rounded border border-line border-l-4 border-l-accent bg-surface p-3 text-sm">

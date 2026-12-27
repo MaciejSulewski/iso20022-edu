@@ -237,6 +237,22 @@ export const QuizSchema = z
     message: "elements need a message",
   });
 
+/** A quiz in another language: text only. The answer, lesson and elements come from the English quiz. */
+export const QuizTextSchema = z.strictObject({
+  id: z.string().min(1),
+  title: z.string().min(1),
+  summary: z.string().min(1),
+  lastReviewed: Reviewed,
+  questions: z.array(
+    z.strictObject({
+      id: z.string().min(1),
+      prompt: z.string().min(1),
+      options: z.array(z.string().min(1)),
+      explanation: z.string().min(1),
+    }),
+  ),
+});
+
 export const ChangelogSchema = z.strictObject({
   id: z.string().regex(/^\d{4}-\d{2}-\d{2}-[a-z0-9-]+$/, "YYYY-MM-DD-slug"),
   date: day,

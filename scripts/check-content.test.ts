@@ -861,6 +861,83 @@ test("quiz right answers must not all sit at one index", () => {
   );
 });
 
+const withPlQuiz = (
+  edit?: (q: {
+    title: string;
+    questions: { id: string; options: string[] }[];
+  }) => void,
+) => {
+  const i = withQuiz();
+  const data = {
+    id: "z",
+    title: "T",
+    summary: "S",
+    lastReviewed: { date: "2026-12-27", by: "u" },
+    questions: i.quizzes[0]!.data.questions.map(
+      ({ id, prompt, options, explanation }) => ({
+        id,
+        prompt,
+        options: [...options],
+        explanation,
+      }),
+    ),
+  };
+  edit?.(data);
+  return { ...i, plQuizzes: [{ name: "z.yaml", data }] };
+};
+
+test("a Polish quiz that matches its twin passes", () => {
+  assert.deepEqual(checkContent(withPlQuiz()).errors, []);
+});
+
+test("a Polish quiz needs an English twin and its own file name as id", () => {
+  const i = withPlQuiz();
+  i.plQuizzes[0]!.name = "y.yaml";
+  assert.deepEqual(checkContent(i).errors, [
+    "Polish quiz y has no English twin",
+  ]);
+  const j = withPlQuiz();
+  j.plQuizzes[0]!.data.id = "y";
+  assert.deepEqual(checkContent(j).errors, [
+    'pl/z.yaml: id "y" does not match the file name',
+  ]);
+});
+
+for (const [what, edit, found] of [
+  ["a missing question", (q) => q.pop(), "q1, q2, q3"],
+  ["another order", (q) => q.reverse(), "q4, q3, q2, q1"],
+] as [string, (q: { id: string }[]) => void, string][])
+  test(`a Polish quiz with ${what} gives one error`, () => {
+    assert.deepEqual(
+      checkContent(withPlQuiz((q) => edit(q.questions))).errors,
+      [
+        `Polish quiz z: question ids must be q1, q2, q3, q4 in this order, found ${found}`,
+      ],
+    );
+  });
+
+test("a Polish question must have as many options as its twin", () => {
+  assert.deepEqual(
+    checkContent(withPlQuiz((q) => q.questions[1]!.options.pop())).errors,
+    ['Polish quiz z: question "q2" has 2 options, the English one 3'],
+  );
+});
+
+test("a Polish quiz must not hold an answer", () => {
+  const { errors } = checkContent(
+    withPlQuiz((q) => Object.assign(q.questions[0]!, { answer: 1 })),
+  );
+  assert.equal(errors.length, 1);
+  assert.match(errors[0]!, /^pl\/z\.yaml: .*"answer"/s);
+});
+
+test("a Polish quiz of module money names no message", () => {
+  assert.deepEqual(
+    checkContent(withPlQuiz((q) => (q.title = "Czym jest MT 103?"))).errors,
+    ["pl/z.yaml: names a message before message-families"],
+  );
+});
+
 test("no message id before message-families", () => {
   const named = (module: string, order: number, text: string) => {
     const l = lessonFile("a.md", module, order);

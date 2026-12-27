@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { score } from "./quiz.ts";
+import { localizeQuiz, score } from "./quiz.ts";
 
 const qs = [
   { options: ["a", "b", "c"], answer: 1 },
@@ -43,4 +43,61 @@ test("picks shorter than the questions leaves the rest skipped", () => {
   const r = score(qs, [1]);
   assert.equal(r.correct, 1);
   assert.deepEqual(r.results, ["right", "skipped", "skipped"]);
+});
+
+const reviewed = { date: "2026-12-27", by: "me" };
+const english = {
+  id: "z",
+  title: "T",
+  summary: "S",
+  module: "money" as const,
+  lastReviewed: reviewed,
+  questions: [
+    {
+      id: "q1",
+      prompt: "P",
+      options: ["a", "b", "c"],
+      answer: 2,
+      explanation: "E",
+      lesson: "l",
+      elements: ["GrpHdr/MsgId"],
+    },
+  ],
+};
+
+test("a translation replaces the text and keeps answer, lesson and elements", () => {
+  const text = {
+    id: "z",
+    title: "Tytuł",
+    summary: "Opis",
+    lastReviewed: { date: "2026-12-28", by: "pl" },
+    questions: [
+      {
+        id: "q1",
+        prompt: "Pytanie",
+        options: ["x", "y", "z"],
+        explanation: "Bo tak",
+      },
+    ],
+  };
+  assert.deepEqual(localizeQuiz(english, text), {
+    ...text,
+    module: "money",
+    questions: [
+      {
+        ...text.questions[0],
+        answer: 2,
+        lesson: "l",
+        elements: ["GrpHdr/MsgId"],
+      },
+    ],
+    fallback: false,
+  });
+});
+
+test("a quiz without a translation falls back to English", () => {
+  assert.deepEqual(localizeQuiz(english, undefined), {
+    ...english,
+    fallback: true,
+  });
 });

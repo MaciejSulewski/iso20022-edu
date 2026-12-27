@@ -11,6 +11,7 @@ import {
   MappingSchema,
   MessageSchema,
   QuizSchema,
+  QuizTextSchema,
   SampleSchema,
   type ModuleId,
 } from "../src/lib/content-schemas.ts";
@@ -37,6 +38,8 @@ export type Input = {
   mappings?: File[];
   glossary?: File[];
   quizzes?: File[];
+  /** Polish text of quizzes; each must have an English twin in `quizzes`. */
+  plQuizzes?: File[];
   changelog?: File[];
 };
 
@@ -51,6 +54,7 @@ export function checkContent({
   mappings = [],
   glossary = [],
   quizzes = [],
+  plQuizzes = [],
   changelog = [],
 }: Input) {
   const errors: string[] = [];
@@ -78,7 +82,7 @@ export function checkContent({
   const setIn = (m: Map<string, Set<string>>, k: string) =>
     m.get(k) ?? m.set(k, new Set()).get(k)!;
   const idMatches = (f: File, id: string) => {
-    if (id !== f.name.replace(/\.yaml$/, ""))
+    if (id !== f.name.replace(/^pl\/|\.yaml$/g, ""))
       errors.push(`${f.name}: id "${id}" does not match the file name`);
   };
 
@@ -433,24 +437,22 @@ export function checkContent({
     }
   }
 
+  const quizText = (q: {
+    title: string;
+    summary: string;
+    questions: { prompt: string; options: string[]; explanation: string }[];
+  }) =>
+    [
+      q.title,
+      q.summary,
+      ...q.questions.flatMap((x) => [x.prompt, ...x.options, x.explanation]),
+    ].join("\n");
   const quizByModule = new Map<ModuleId, string>();
   for (const f of quizzes) {
     const q = parsed(f, QuizSchema);
     if (!q) continue;
     idMatches(f, q.id);
-    if (q.module === "money")
-      noIds(
-        f.name,
-        [
-          q.title,
-          q.summary,
-          ...q.questions.flatMap((x) => [
-            x.prompt,
-            ...x.options,
-            x.explanation,
-          ]),
-        ].join("\n"),
-      );
+    if (q.module === "money") noIds(f.name, quizText(q));
     const schema = q.message ? schemaFor(f, q.message) : undefined;
     const other = quizByModule.get(q.module);
     if (other)
@@ -487,6 +489,36 @@ export function checkContent({
       errors.push(
         `${f.name}: every right answer is option ${q.questions[0]!.answer + 1}`,
       );
+  }
+
+  for (const f of plQuizzes) {
+    const slug = f.name.replace(/\.yaml$/, "");
+    const twin = quizzes.find((e) => e.name === f.name);
+    if (!twin) {
+      errors.push(`Polish quiz ${slug} has no English twin`);
+      continue;
+    }
+    const file = { ...f, name: `pl/${f.name}` };
+    const pl = parsed(file, QuizTextSchema);
+    const en = QuizSchema.safeParse(twin.data).data;
+    if (!pl || !en) continue;
+    idMatches(file, pl.id);
+    if (en.module === "money") noIds(file.name, quizText(pl));
+    const want = en.questions.map((q) => q.id).join(", ");
+    const found = pl.questions.map((q) => q.id).join(", ");
+    if (found !== want) {
+      errors.push(
+        `Polish quiz ${slug}: question ids must be ${want} in this order, found ${found}`,
+      );
+      continue;
+    }
+    pl.questions.forEach((q, n) => {
+      const count = en.questions[n]!.options.length;
+      if (q.options.length !== count)
+        errors.push(
+          `Polish quiz ${slug}: question "${q.id}" has ${q.options.length} options, the English one ${count}`,
+        );
+    });
   }
 
   for (const f of changelog) {
@@ -562,7 +594,7 @@ if (import.meta.main) {
           const data = parseYaml(readFileSync(new URL(name, dir(d)), "utf8"));
           return [{ name, data }];
         } catch (e) {
-          loadErrors.push(`${name}: parse error: ${(e as Error).message}`);
+          loadErrors.push(`${d}/${name}: parse error: ${(e as Error).message}`);
           return [];
         }
       });
@@ -617,6 +649,7 @@ if (import.meta.main) {
     mappings: load("mappings"),
     glossary: load("glossary"),
     quizzes: load("quizzes"),
+    plQuizzes: load("quizzes/pl"),
     changelog: load("changelog"),
   });
   for (const c of coverage)

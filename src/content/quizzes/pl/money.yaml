@@ -1,0 +1,49 @@
+id: money
+title: "Jak płyną pieniądze: quiz"
+summary: "Sześć pytań jednokrotnego wyboru o to, kto bierze udział w płatności i jak pieniądze trafiają z banku do banku. Wynik pojawia się po naciśnięciu jednego przycisku."
+lastReviewed:
+  date: "2026-12-27"
+  by: Claude (AI-drafted translation, AI review in T-140; human review pending, T-147)
+questions:
+  - id: debtor
+    prompt: "Marta płaci Jorisowi 50,00 EUR przelewem. Kto jest tu dłużnikiem (debtor)?"
+    options:
+      - "Joris, bo otrzymuje pieniądze."
+      - "Marta, bo jest winna pieniądze i je płaci."
+      - "Bank Marty, bo wysyła pieniądze."
+    explanation: "Dłużnik (debtor) to strona, która jest winna daną kwotę, czyli tutaj płatnik. Wierzyciel (creditor) to strona, której ta kwota się należy. Bank płatnika obsługuje płatność dla dłużnika, więc tutaj jest agentem (agent)."
+  - id: creditor-agent
+    prompt: "Co to jest creditor agent?"
+    options:
+      - "Bank, który prowadzi rachunek wierzyciela (creditor)."
+      - "Bank, który prowadzi rachunek dłużnika (debtor)."
+      - "Osoba, która ściąga długi dla wierzyciela (creditor)."
+    explanation: "Creditor agent, czyli bank odbiorcy, prowadzi rachunek wierzyciela (creditor). Debtor agent, czyli bank płatnika, prowadzi rachunek dłużnika (debtor)."
+  - id: balance
+    prompt: "Co to jest saldo rachunku bankowego?"
+    options:
+      - "Plik banknotów, które bank przechowuje osobno dla właściciela rachunku."
+      - "Zapis o pieniądzach, które bank trzyma w skarbcu i których nie może używać."
+      - "Zapis w księgach banku, który mówi, ile bank jest winien właścicielowi rachunku."
+    explanation: "Saldo to zapis w księgach banku. Pokazuje, ile bank jest winien właścicielowi rachunku, a nie banknoty odłożone dla niego."
+  - id: same-bank
+    prompt: "Płatnik i odbiorca płatności mają rachunki w tym samym banku. Jak dochodzi do płatności?"
+    options:
+      - "Bank zmienia dwa zapisy we własnych księgach: jedno saldo maleje, drugie rośnie."
+      - "Bank najpierw wysyła banknoty do banku centralnego."
+      - "Pośrodku musi stanąć jeszcze jeden bank."
+    explanation: "Oba rachunki są w tych samych księgach, więc bank zmniejsza jedno saldo i zwiększa drugie. Żaden inny bank nie jest potrzebny."
+  - id: two-banks
+    prompt: "Płatnik i odbiorca płatności korzystają z różnych banków. Co musi się stać?"
+    options:
+      - "Wystarczy powiadomić bank odbiorcy; między bankami nie muszą przejść żadne pieniądze."
+      - "Bank odbiorcy musi dowiedzieć się o płatności, a pieniądze muszą trafić z jednego banku do drugiego."
+      - "Bank płatnika wpisuje nowe saldo bezpośrednio do ksiąg banku odbiorcy."
+    explanation: "Jeden bank nie może dokonywać zapisów w księgach drugiego. Bank odbiorcy potrzebuje informacji, a pieniądze muszą przejść między bankami, na przykład gdy bank płatnika ma rachunek w banku odbiorcy albo przez rachunki, które oba banki mają w banku centralnym."
+  - id: intermediary
+    prompt: "Co to jest intermediary agent?"
+    options:
+      - "Bank płatnika."
+      - "Klient, który przekazuje płatność komuś innemu."
+      - "Bank między bankiem płatnika a bankiem odbiorcy."
+    explanation: "W drodze z banku płatnika do banku odbiorcy płatność może przejść przez inne banki. Każdy z nich to bank pośredniczący, w ISO intermediary agent."

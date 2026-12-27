@@ -26,12 +26,14 @@ const entries = readdirSync("src/content/lessons/en").map((f) => ({
     ),
   ),
 }));
-const quizzes = readdirSync("src/content/quizzes").map((f) => {
-  const data = QuizSchema.parse(
-    parseYaml(readFileSync(`src/content/quizzes/${f}`, "utf8")),
-  );
-  return { id: data.id, data };
-});
+const quizzes = readdirSync("src/content/quizzes")
+  .filter((f) => f.endsWith(".yaml")) // pl/ holds the translations
+  .map((f) => {
+    const data = QuizSchema.parse(
+      parseYaml(readFileSync(`src/content/quizzes/${f}`, "utf8")),
+    );
+    return { id: data.id, data };
+  });
 const LESSONS = resolveLessons(entries, "en");
 const course = buildCourse(LESSONS, quizzes);
 const lessonPath = (slug: string) => `${BASE}lessons/${slug}/`;
