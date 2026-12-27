@@ -15,10 +15,10 @@ questions:
   - id: creditor-agent
     prompt: "Co to jest creditor agent?"
     options:
-      - "Bank, który prowadzi rachunek wierzyciela (creditor)."
-      - "Bank, który prowadzi rachunek dłużnika (debtor)."
-      - "Osoba, która ściąga długi dla wierzyciela (creditor)."
-    explanation: "Creditor agent, czyli bank odbiorcy, prowadzi rachunek wierzyciela (creditor). Debtor agent, czyli bank płatnika, prowadzi rachunek dłużnika (debtor)."
+      - "Bank, który prowadzi rachunek odbiorcy płatności (creditor)."
+      - "Bank, który prowadzi rachunek płatnika (debtor)."
+      - "Osoba, która ściąga długi dla odbiorcy płatności (creditor)."
+    explanation: "Creditor agent, czyli bank odbiorcy, prowadzi rachunek odbiorcy płatności (creditor). Debtor agent, czyli bank płatnika, prowadzi rachunek płatnika (debtor)."
   - id: balance
     prompt: "Co to jest saldo rachunku bankowego?"
     options:
@@ -27,11 +27,11 @@ questions:
       - "Zapis w księgach banku, który mówi, ile bank jest winien właścicielowi rachunku."
     explanation: "Saldo to zapis w księgach banku. Pokazuje, ile bank jest winien właścicielowi rachunku, a nie banknoty odłożone dla niego."
   - id: same-bank
-    prompt: "Płatnik i odbiorca płatności mają rachunki w tym samym banku. Jak dochodzi do płatności?"
+    prompt: "Płatnik i odbiorca płatności mają rachunki w tym samym banku. Co się dzieje, żeby płatność doszła do skutku?"
     options:
       - "Bank zmienia dwa zapisy we własnych księgach: jedno saldo maleje, drugie rośnie."
       - "Bank najpierw wysyła banknoty do banku centralnego."
-      - "Pośrodku musi stanąć jeszcze jeden bank."
+      - "W płatności musi pośredniczyć jeszcze jeden bank."
     explanation: "Oba rachunki są w tych samych księgach, więc bank zmniejsza jedno saldo i zwiększa drugie. Żaden inny bank nie jest potrzebny."
   - id: two-banks
     prompt: "Płatnik i odbiorca płatności korzystają z różnych banków. Co musi się stać?"

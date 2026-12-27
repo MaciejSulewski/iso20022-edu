@@ -518,6 +518,10 @@ export function checkContent({
         errors.push(
           `Polish quiz ${slug}: question "${q.id}" has ${q.options.length} options, the English one ${count}`,
         );
+      if (new Set(q.options).size !== q.options.length)
+        errors.push(
+          `Polish quiz ${slug}: question "${q.id}": options are not all different`,
+        );
     });
   }
 

@@ -923,6 +923,14 @@ test("a Polish question must have as many options as its twin", () => {
   );
 });
 
+test("Polish options must differ within a question", () => {
+  assert.deepEqual(
+    checkContent(withPlQuiz((q) => (q.questions[1]!.options = ["a", "b", "a"])))
+      .errors,
+    ['Polish quiz z: question "q2": options are not all different'],
+  );
+});
+
 test("a Polish quiz must not hold an answer", () => {
   const { errors } = checkContent(
     withPlQuiz((q) => Object.assign(q.questions[0]!, { answer: 1 })),

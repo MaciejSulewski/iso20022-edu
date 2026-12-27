@@ -1,6 +1,6 @@
 // Browser check for the Polish mirror: every page has a twin, the right lang, Polish links, a switch to its
 // twin; every lesson and quiz in Polish when it has a translation, else in English with the notice; the score
-// of each translated quiz; a glossary page (still English); the Polish home page. Expected values come from
+// of each translated quiz; a glossary page (still English); the Polish home page; search in Polish. Expected values come from
 // the content files. Needs a built dist.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { parse as parseYaml } from "yaml";
@@ -16,6 +16,7 @@ const ui = JSON.parse(readFileSync("src/i18n/ui.pl.json", "utf8")) as Record<
   | "nav.messages"
   | "nav.flows"
   | "nav.glossary"
+  | "palette.group.pages"
   | "quiz.check"
   | "quiz.score",
   string
@@ -275,7 +276,25 @@ try {
     (h) => h === ui["home.title"],
   );
 
-  // 9. the header navigation on a phone: all four links on screen, no sideways scroll
+  // 9. search on a Polish page finds the Polish lessons, each by its own title
+  await c.keyboard.press("Control+K");
+  for (const slug of idsIn("lessons/pl", ".md")) {
+    const { title } = lesson(`pl/${slug}.md`);
+    await c.getByRole("combobox").fill(title);
+    await settle(
+      c,
+      `9. /pl/: searching "${title}" lists that lesson under ${ui["palette.group.pages"]}`,
+      (name) =>
+        [...document.querySelectorAll("dialog[data-palette] [role=group]")]
+          .filter((g) => g.firstElementChild?.textContent === name)
+          .flatMap((g) => [...g.querySelectorAll("[role=option]")])
+          .map((o) => o.textContent ?? ""),
+      (rows) => rows.some((r) => r.startsWith(title)),
+      ui["palette.group.pages"],
+    );
+  }
+
+  // 10. the header navigation on a phone: all four links on screen, no sideways scroll
   for (const [home, strings] of [
     [BASE, en_ui],
     [PL, ui],
@@ -291,7 +310,7 @@ try {
     await m.goto(origin + home, { waitUntil: "networkidle" });
     await settle(
       m,
-      `9. ${home} at 375 px: the header shows ${want.join(", ")}; no sideways scroll`,
+      `10. ${home} at 375 px: the header shows ${want.join(", ")}; no sideways scroll`,
       () => ({
         wide:
           document.documentElement.scrollWidth -
