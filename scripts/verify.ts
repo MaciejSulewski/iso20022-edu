@@ -60,7 +60,7 @@ const [built] = await Promise.all([
   hasXmllint && gate("npm run check:xml"),
 ]);
 
-// Phase 2: the gates that need dist/. Lanes plus a11y workers add up to the CPUs.
+// Phase 2: the gates that need dist/. Lanes plus a11y workers add up to the CPUs (at least one each); this overrides A11Y_WORKERS.
 if (built) {
   const lanes = Math.max(1, Math.floor(availableParallelism() / 3));
   const workers = Math.max(1, availableParallelism() - lanes);
