@@ -268,8 +268,20 @@ export default function Palette({
         type="button"
         onClick={open}
         aria-keyshortcuts="Control+K Meta+K"
-        class="flex items-center gap-2 rounded border border-line px-3 py-1 text-sm text-fg"
+        class="flex h-8 items-center gap-2 rounded border border-line px-3 text-sm text-fg"
       >
+        <svg
+          class="size-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="7" />
+          <path d="m16 16 5 5" />
+        </svg>
         {labels.open}
         <kbd class="hidden font-mono text-xs text-muted sm:inline">
           {mac ? labels.shortcutMac : labels.shortcut}

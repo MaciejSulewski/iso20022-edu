@@ -58,8 +58,8 @@ iso20022-edu/
                                 # FlowPlayer; Quiz; Course (home page modules and progress); FallbackNotice.astro (pl pages with English content).
                                 # ui/: Button, Badge (.astro), Tabs, Sheet, ThemeToggle
     i18n/ui.en.json, ui.pl.json # all UI text goes through t(key, locale); pl has every en key (t.test.ts)
-    i18n/t.ts, i18n/locale.ts   # t(); Locale, localeFromParam, pageBase (page-link prefix), switchHref
-    layouts/Base.astro          # header (navigation, language switch, hreflang), palette, footer with disclaimer and licences
+    i18n/t.ts, i18n/locale.ts   # t(); Locale, LOCALE_NAMES, LOCALES, localeFromParam, pageBase (page-link prefix), switchHref
+    layouts/Base.astro          # header (navigation, language list, hreflang), palette, footer with disclaimer and licences
     pages/[...lang]/            # every page twice, at / (en) and /pl/: index (the course), messages/ (index), messages/[id]/[...sample]
                                 # (the workspace), lessons/, flows/[id], mappings/[id] (static), glossary/ (static), quiz/[id],
                                 # changelog/, dev/ui (primitives showcase, English only)

@@ -239,7 +239,6 @@
   "quiz.next": "Next lesson: {title}",
   "quiz.course": "Back to the course",
   "quiz.lesson": "Read the lesson: {title}",
-  "lang.switch": "Polski",
-  "lang.switch.label": "Read this page in Polish",
+  "lang.list": "Choose language",
   "lang.fallback": "This content is not yet available in Polish; it is shown in English."
 }
