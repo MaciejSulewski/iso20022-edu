@@ -56,6 +56,7 @@ type Lesson = {
   module: ModuleId;
   order: number;
   message?: string;
+  alsoMessages?: string[];
   tool?: { kind: string; id: string };
 };
 const lessons = readdirSync("src/content/lessons/en")
@@ -77,7 +78,10 @@ const flows = (
 ).sort((x, y) => x.id.localeCompare(y.id));
 const lessonsOf = (id: string) =>
   lessons.filter(
-    (l) => l.message === id || (l.tool?.kind === "message" && l.tool.id === id),
+    (l) =>
+      l.message === id ||
+      l.alsoMessages?.includes(id) ||
+      (l.tool?.kind === "message" && l.tool.id === id),
   );
 const flowsOf = (id: string) =>
   flows.filter(
@@ -360,12 +364,12 @@ try {
   const PACS008 = "pacs.008.001.14";
   const CAMT029 = "camt.029.001.14";
   check(
-    !lessonsOf(CAMT029).length &&
+    lessonsOf(CAMT029).some((l) => l.message !== CAMT029) &&
       lessonsOf(PACS002).length === 1 &&
       !!flowsOf(PACS002).length &&
       lessonsOf(PACS008).length > 1 &&
       flowsOf(CAMT029).some((f) => f.id === "camt.056-cancellation"),
-    `8. the content gives the cases: ${PACS002} flows and one lesson, ${PACS008} lessons, ${CAMT029} in camt.056-cancellation and no lesson`,
+    `8. the content gives the cases: ${PACS002} flows and one lesson, ${PACS008} lessons, ${CAMT029} in camt.056-cancellation and a lesson through alsoMessages`,
   );
   for (const [id, l, path] of [
     [PACS002, "en", `${PACS002}/`],

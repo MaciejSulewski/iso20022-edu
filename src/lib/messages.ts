@@ -21,6 +21,7 @@ export function usesOf<
     entry: {
       data: {
         message?: string | undefined;
+        alsoMessages: string[];
         tool?: { kind: string; id: string } | undefined;
       };
     };
@@ -36,6 +37,7 @@ export function usesOf<
     lessons: lessons.filter(
       ({ entry: { data } }) =>
         data.message === id ||
+        data.alsoMessages.includes(id) ||
         (data.tool?.kind === "message" && data.tool.id === id),
     ),
     flows: flows.filter(

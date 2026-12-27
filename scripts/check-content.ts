@@ -209,6 +209,11 @@ export function checkContent({
       errors.push(
         `${f.name}: tool ${l.tool.kind} "${l.tool.id}" does not exist`,
       );
+    for (const id of l.alsoMessages)
+      if (!ids.has(id))
+        errors.push(
+          `${f.name}: alsoMessages "${id}" is not a known message id`,
+        );
     if (!l.message) continue;
     if (!ids.has(l.message)) {
       errors.push(
@@ -248,6 +253,7 @@ export function checkContent({
       "message",
       "tool",
       "relatedElements",
+      "alsoMessages",
     ] as const)
       if (JSON.stringify(pl[k]) !== JSON.stringify(en[k]))
         errors.push(`Polish lesson ${slug} differs from English in ${k}`);

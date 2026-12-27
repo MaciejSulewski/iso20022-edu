@@ -4,6 +4,7 @@ summary: Dwa komunikaty, którymi bank może informować klienta o rachunku, czy
 module: payment
 order: 4
 message: camt.053.001.14
+alsoMessages: [camt.054.001.14]
 tool:
   kind: flow
   id: pain.001-to-camt.053
