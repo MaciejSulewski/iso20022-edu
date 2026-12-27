@@ -12,6 +12,7 @@ Rules:
 
 ## Now
 (max 3 open tasks)
+- [ ] T-155 Show the best quiz result on the home page, with a badge from 80% right ([[ADR-024 Quiz results in the browser]]). Done when: a finished quiz shows its best result next to its link in both languages, kept in the browser, and `verify` passes #agent #stage/3
 
 ## Waiting on me
 
@@ -157,3 +158,4 @@ Order: one PR per task, top to bottom ([[2026-12-26-course-design]]). T-133 merg
 - [[ADR-021 Changelog as YAML content]]
 - [[ADR-022 Polish locale]]
 - [[ADR-023 Course in modules]]
+- [[ADR-024 Quiz results in the browser]]

@@ -8,4 +8,4 @@ Status: accepted 2026-11-23.
 
 **Consequences.** One right answer per question keeps scoring and the keyboard use simple; multi-answer questions would need a schema change. No saved progress: a fresh page is a fresh quiz. The questions are AI-drafted and marked as such until T-093. Design: [[2026-11-23-quiz-design]].
 
-Changed by [[ADR-023 Course in modules]].
+Changed by [[ADR-023 Course in modules]] and [[ADR-024 Quiz results in the browser]].
