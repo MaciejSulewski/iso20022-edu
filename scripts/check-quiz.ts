@@ -376,18 +376,19 @@ try {
       n: number,
       locale = "en",
       of = { id: quiz.id, module: MODULE, total: N },
-    ) => ({
-      module: `module-${of.module}`,
-      after: `${BASE}${locale === "en" ? "" : `${locale}/`}quiz/${of.id}/`,
-      kind,
-      text: ui(locale)
-        [kind === "passed" ? "course.quizPassed" : "course.quizBest"]!.replace(
-          "{n}",
-          String(n),
-        )
-        .replace("{total}", String(of.total)),
-      mark: kind === "passed" ? "true" : "none",
-    });
+    ) => {
+      const key = kind === "passed" ? "course.quizPassed" : "course.quizBest";
+      const label = ui(locale)[key]!;
+      return {
+        module: `module-${of.module}`,
+        after: `${BASE}${locale === "en" ? "" : `${locale}/`}quiz/${of.id}/`,
+        kind,
+        text: label
+          .replace("{n}", String(n))
+          .replace("{total}", String(of.total)),
+        mark: kind === "passed" ? "true" : "none",
+      };
+    };
     const shows = (p: Page, what: string, want: ReturnType<typeof badge>[]) =>
       settle(
         p,
