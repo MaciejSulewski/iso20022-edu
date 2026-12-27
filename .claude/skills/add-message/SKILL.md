@@ -32,7 +32,7 @@ npm run import-xsd -- schemas/<id>.xsd src/data/schema src/data/erepository/<id>
 - **Synthetic sample:** `src/content/samples/<sample>.xml` plus its YAML (fictional BICs, test IBANs), valid under `xmllint --schema schemas/<id>.xsd`. `npm run check:xml` picks `schemas/<id>.xsd` from the sample YAML's `message`; no map entry is needed.
 - **Overlay:** `src/content/annotations/<id>.yaml`. Cover every element of the sample: `byPath` first, then `byType` for shared types, then `codes`. Use your own wording; the official definition is shown by the site, never typed.
 - **Glossary terms:** new terms for elements only this message has, in `src/content/glossary/`. `scripts/check-glossary.ts` and the UI strings `glossary.official.note` and `glossary.draft` still assume pacs.008.001.14; generalise them in the first task that adds a term for another message.
-- **Links:** to and from related lessons or flows, where they exist. A new lesson needs `module` and `order` in its front matter, with `message: <id>` when it has related elements.
+- **Links:** to and from related lessons or flows, where they exist. A new lesson needs `module` and `order` in its front matter, with `message: <id>` when it has related elements, and `alsoMessages: [<id>]` for any further message it covers.
 - **Sources:** every new source goes in `docs/sources.md`.
 - **UI strings:** a new key in `src/i18n/ui.en.json` needs a `src/i18n/ui.pl.json` entry with the same `{placeholders}` (`npm test` fails otherwise). Content stays English and falls back on Polish pages ([[ADR-022 Polish locale]]).
 
