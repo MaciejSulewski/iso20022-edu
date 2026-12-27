@@ -2,7 +2,7 @@ id: pacs.004-return
 message: pacs.004.001.15
 title: A credit transfer and its return
 summary: Follow a credit transfer from one bank to another and the pacs.004 that sends the money back.
-lesson: follow-the-flow
+lesson: payment-return
 sources:
   - title: ISO 20022 message definitions (pacs.008.001.14)
     url: https://www.iso20022.org/iso-20022-message-definitions

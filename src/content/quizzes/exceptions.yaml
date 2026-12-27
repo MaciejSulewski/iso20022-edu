@@ -1,0 +1,80 @@
+id: exceptions
+title: "When something goes wrong: quiz"
+summary: "Eight multiple-choice questions on status reports, returns and cancellation requests, scored when you press one button."
+module: exceptions
+lastReviewed:
+  date: "2026-12-27"
+  by: Claude (AI-drafted, AI review in T-138; human review pending, T-145)
+questions:
+  - id: what-accp-leaves-open
+    prompt: "TESTGB2LXXX receives a pacs.002 with the status ACCP for its payment. What does it still not know?"
+    options:
+      - "Whether the payment passed the technical checks."
+      - "Which of its payments the report is about."
+      - "Whether the payment has settled."
+    answer: 2
+    explanation: "ACCP says that the technical checks and the check of the customer profile were successful. It says nothing about settlement. The report names the payment by repeating its references."
+    lesson: payment-status
+  - id: rejection-or-return
+    prompt: "A bank has received a payment, and the money has settled. Now it finds that the payee's account is closed. What is the right step?"
+    options:
+      - "A return, because the money has already moved between the banks."
+      - "A rejection, because the payment cannot be completed."
+      - "A cancellation request, because the payment should be undone."
+    answer: 0
+    explanation: "Once the payment has settled, the money has to move back, and that is a return (pacs.004). A rejection only says that the bank does not carry out the payment. A cancellation request comes from the bank that sent the payment."
+    lesson: payment-return
+  - id: return-route
+    prompt: "A payment went from Bank A through Bank B to Bank C. Bank C has to return the money. Where does it send its pacs.004?"
+    options:
+      - "To the payer, who is owed the money."
+      - "To Bank B, the bank the payment came from."
+      - "To Bank A, because the payment started there."
+    answer: 1
+    explanation: "A return goes to the previous bank in the chain. Bank B then returns the money to Bank A."
+    lesson: payment-return
+  - id: payer-hears
+    prompt: "The returned money is back on the account of Example Debtor Ltd. How can the company learn about it from a message?"
+    options:
+      - "The payee's bank sends the company a pacs.002."
+      - "Its own bank passes the pacs.004 on to the company."
+      - "Its own bank sends the company a notice (camt.054) or a statement (camt.053)."
+    answer: 2
+    explanation: "ISO says that a pacs.004 should not be used between banks and customers like this one. The customer's own bank reports the credit in a notice or a statement."
+    lesson: payment-return
+  - id: does-camt056-move-money
+    prompt: "TESTGB2LXXX sends TESTDEFFXXX a camt.056 for a payment of EUR 1000.00. What happens to the money because of this message alone?"
+    options:
+      - "Nothing. The message asks, and the other bank has to answer."
+      - "TESTGB2LXXX gets it back at once, because it sent the payment."
+      - "It is taken from the payee's account and held until the banks agree."
+    answer: 0
+    explanation: "A camt.056 is a request. TESTDEFFXXX can say yes or no. After a yes, the money goes back in a separate step."
+    lesson: cancel-a-payment
+  - id: what-camt029-is-for
+    prompt: "TESTDEFFXXX has agreed to cancel a payment that had already settled. It sends a camt.029. What does this message do?"
+    options:
+      - "It moves the money back to TESTGB2LXXX."
+      - "It tells TESTGB2LXXX the outcome of its request."
+      - "It asks TESTGB2LXXX to send the payment again."
+    answer: 1
+    explanation: "The camt.029 carries the answer. It can give details of a return, but the money itself goes back separately, for example with a pacs.004."
+    lesson: cancel-a-payment
+  - id: question-and-answer
+    prompt: "A bank has sent many cancellation requests and opened a case for each. A camt.029 arrives. How can the bank see which request it answers?"
+    options:
+      - "By the case number, which is the same in the request and in the answer."
+      - "By the order of arrival, because the first answer belongs to the first request."
+      - "By the reason code, because each request has a different one."
+    answer: 0
+    explanation: "The case ties the question and the answer together. The same reason, for example a duplicate payment, can appear in many requests. A case is optional, but here the bank opened one for each request."
+    lesson: cancel-a-payment
+  - id: which-message
+    prompt: "A bank finds that it sent the same payment twice by mistake. Which message does it send to the bank that received the payment?"
+    options:
+      - "pacs.002, to report that the payment is a mistake."
+      - "pacs.004, to return the payment."
+      - "camt.056, to ask for the payment to be cancelled."
+    answer: 2
+    explanation: "The bank that sent the payment asks to undo it with a camt.056. The pacs.002 and the pacs.004 come from the bank that received the payment."
+    lesson: cancel-a-payment

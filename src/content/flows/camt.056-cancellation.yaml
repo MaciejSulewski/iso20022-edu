@@ -2,7 +2,7 @@ id: camt.056-cancellation
 message: camt.056.001.12
 title: Asking to cancel a credit transfer
 summary: Follow a credit transfer, the camt.056 request to cancel it and the camt.029 answer to that request.
-lesson: follow-the-flow
+lesson: cancel-a-payment
 sources:
   - title: ISO 20022 message definitions (pacs.008.001.14)
     url: https://www.iso20022.org/iso-20022-message-definitions

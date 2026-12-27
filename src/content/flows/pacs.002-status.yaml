@@ -2,7 +2,7 @@ id: pacs.002-status
 message: pacs.002.001.16
 title: A credit transfer and its status report
 summary: Follow a credit transfer from one bank to another and the pacs.002 status report that the receiving bank sends back.
-lesson: follow-the-flow
+lesson: payment-status
 sources:
   - title: ISO 20022 message definitions (pacs.008.001.14)
     url: https://www.iso20022.org/iso-20022-message-definitions
