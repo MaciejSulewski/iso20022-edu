@@ -131,23 +131,25 @@ export default function Course({
             </span>
           </div>
           <p class="mt-2 text-muted">{m.question}</p>
-          <ol class="mt-4 list-decimal space-y-2 pl-6">
-            {m.lessons.map((l) => (
-              <li key={l.slug}>
-                <div class="flex items-start gap-3">
-                  <input
-                    type="checkbox"
-                    aria-label={labels.mark.replace("{title}", l.title)}
-                    checked={done.includes(l.slug)}
-                    disabled={!stored}
-                    onChange={() => toggle(l.slug)}
-                    class="mt-0.5 size-5 shrink-0 accent-accent"
-                  />
-                  {/* self-baseline: the list number lines up with the title, not the checkbox */}
-                  <a href={l.href} lang={l.lang} class="min-w-0 self-baseline">
-                    {l.title}
-                  </a>
-                </div>
+          {/* a real number, not ::marker: a phone drew the marker over the checkbox on first load (probably iOS Safari). role: Safari drops list semantics without a marker */}
+          <ol role="list" class="mt-4 list-none space-y-2">
+            {m.lessons.map((l, i) => (
+              <li key={l.slug} class="flex items-start gap-1">
+                {/* self-baseline on the number and the title: they line up with each other, not the checkbox */}
+                <span class="w-5 shrink-0 self-baseline text-right tabular-nums">
+                  {`${i + 1}.`}
+                </span>
+                <input
+                  type="checkbox"
+                  aria-label={labels.mark.replace("{title}", l.title)}
+                  checked={done.includes(l.slug)}
+                  disabled={!stored}
+                  onChange={() => toggle(l.slug)}
+                  class="mt-0.5 mr-2 size-5 shrink-0 accent-accent"
+                />
+                <a href={l.href} lang={l.lang} class="min-w-0 self-baseline">
+                  {l.title}
+                </a>
               </li>
             ))}
           </ol>

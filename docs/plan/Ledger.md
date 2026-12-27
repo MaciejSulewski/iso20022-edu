@@ -26,7 +26,7 @@ Order: T-112 first, then one message per task with the `add-message` skill (each
 
 ### Stage 3: course for beginners
 Order: one PR per task, top to bottom ([[2026-12-26-course-design]]). T-133 merges right after T-132.
-- [ ] T-141 Review modules 0 and 1 and the new Polish UI strings (after T-133) #me #stage/3
+- [ ] T-141 Review modules 0 and 1 and the new Polish UI strings (after T-133) #me #stage/3 Reviewed so far: lesson `who-is-who` (English and Polish, no findings); home page, numbers over the checkboxes on a phone, fixed in [PR #122](https://github.com/MaciejSulewski/iso20022-edu/pull/122), to be confirmed on the phone.
 - [ ] T-142 Review the pacs.009 content and the cover samples (after T-135) #me #stage/3
 - [ ] T-143 Review module 3, settlement (after T-136); the one that matters most #me #stage/3
 - [ ] T-144 Review module 2 (after T-137) #me #stage/3
