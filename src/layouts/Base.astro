@@ -20,7 +20,7 @@ interface Props {
   description?: string;
   noindex?: boolean;
   pagefind?: boolean;
-  twin?: boolean; // false: no page in the other locale (404, dev), so no switch or hreflang
+  twin?: boolean; // false: no page in the other locale (404, dev), so no language list or hreflang
 }
 const {
   locale,
@@ -200,7 +200,7 @@ const ogImage = new URL(`${import.meta.env.BASE_URL}og.png`, Astro.site);
               {twins.map((a) => (
                 <li>
                   <a
-                    class="flex items-center justify-between gap-3 px-3 py-1 text-fg no-underline hover:bg-surface aria-[current]:font-semibold"
+                    class="flex items-center justify-between gap-3 px-3 py-2 text-fg no-underline hover:bg-surface aria-[current]:font-semibold"
                     href={a.path}
                     hreflang={a.lang}
                     lang={a.lang}
@@ -234,7 +234,8 @@ const ogImage = new URL(`${import.meta.env.BASE_URL}og.png`, Astro.site);
         // on the document: Safari does not focus a clicked summary
         document.addEventListener("keydown", (e) => {
           if (e.key !== "Escape" || !list.open) return;
-          e.preventDefault(); // the Workspace must not also clear its selection
+          // either this or the focus() below keeps the Workspace from also clearing its selection
+          e.preventDefault();
           close();
           list.querySelector("summary")!.focus();
         });

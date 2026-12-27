@@ -4,7 +4,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { chromium, type BrowserContextOptions, type Page } from "playwright";
-import { LOCALE_NAMES, LOCALES, switchHref } from "../src/i18n/locale.ts";
+import { LOCALE_NAMES, LOCALES, type Locale } from "../src/i18n/locale.ts";
 import { BASE, serveDist } from "./serve-dist.ts";
 import { throttle, verifying } from "./ui-wait.ts";
 
@@ -17,10 +17,12 @@ const ui = Object.fromEntries(
     >,
   ]),
 );
-const home = Object.fromEntries(
-  LOCALES.map((l) => [l, switchHref(BASE, l, BASE)]),
-);
-const lesson = `${BASE}lessons/${readdirSync("src/content/lessons/en")[0]!.replace(/\.md$/, "")}/`;
+// built here, not with switchHref: that is what is under test
+const address = (l: Locale, tail: string) =>
+  `${BASE}${l === "en" ? "" : `${l}/`}${tail}`;
+const home = Object.fromEntries(LOCALES.map((l) => [l, address(l, "")]));
+const tail = `lessons/${readdirSync("src/content/lessons/en")[0]!.replace(/\.md$/, "")}/`;
+const lesson = address("en", tail);
 
 const { server, url } = await serveDist();
 const origin = new URL(url).origin;
@@ -35,6 +37,7 @@ const settle = verifying(check);
 const newPage = async (options: BrowserContextOptions = {}) => {
   const p = await (await browser.newContext(options)).newPage();
   p.setDefaultTimeout(5000);
+  p.setDefaultNavigationTimeout(30_000); // a loaded runner is slow to reach network idle
   await throttle(p);
   return p;
 };
@@ -216,6 +219,7 @@ try {
     "summary",
   );
   await k.keyboard.press("Space");
+  await list(k, "2. Space opens the list", true, "summary");
   for (let i = 0; i <= LOCALES.length; i++) await k.keyboard.press("Tab");
   await list(k, "2. tabbing past the list closes it", false, "outside");
   await summary.click();
@@ -229,11 +233,46 @@ try {
   await k.keyboard.press("Escape");
   await list(k, "2. Escape still closes it then", false, "summary");
 
+  // 2b. on a message page, Escape that closes the list is not also the Workspace's "clear the selection"
+  const w = await newPage();
+  await go(w, `${BASE}messages/pacs.008.001.14/`);
+  const workspace = () => ({
+    open: document.querySelector<HTMLDetailsElement>("header details")!.open,
+    onBody: document.activeElement === document.body,
+    selected: document.querySelectorAll("[data-id][aria-current=true]").length,
+  });
+  const state = (what: string, open: boolean, selected: number) =>
+    settle(
+      w,
+      what,
+      workspace,
+      (s) => s.open === open && s.selected === selected,
+    );
+  const blur = () =>
+    w.evaluate(() => (document.activeElement as HTMLElement).blur());
+  await w.locator("[data-id]").first().click();
+  await state("2b. an element of the message is selected", false, 1);
+  await w.locator("header summary").click();
+  await blur();
+  await settle(
+    w,
+    "2b. the list is open and focus is on the body",
+    workspace,
+    (s) => s.open && s.onBody && s.selected === 1,
+  );
+  await w.keyboard.press("Escape");
+  await state("2b. Escape closes the list and keeps the selection", false, 1);
+  // the control: with the list closed the same key does clear it
+  await blur();
+  await w.keyboard.press("Escape");
+  await state("2b. a second Escape clears the selection", false, 0);
+  await w.context().close();
+
   // 3. the links lead to the same page in the other language, and back
   await summary.click();
   await k.locator("header details a[hreflang=pl]").focus();
   await k.keyboard.press("Enter");
-  const pl = switchHref(lesson, "pl", BASE);
+  const pl = address("pl", tail);
   await arrives(k, `3. Enter on ${LOCALE_NAMES.pl} goes to ${pl}`, pl);
   await k.locator("header summary").click();
   await k.locator("header details a[hreflang=en]").click();
@@ -287,6 +326,22 @@ try {
     false,
   );
   await h.context().close();
+
+  // 6b. forced colours replace backgrounds: the thumb must stay visible
+  const f = await newPage();
+  await f.emulateMedia({ forcedColors: "active" });
+  await go(f, BASE);
+  await settle(
+    f,
+    "6b. forced colours: the thumb's colour is not the page's",
+    () => [
+      getComputedStyle(document.body).backgroundColor,
+      getComputedStyle(document.querySelector("header [data-thumb]")!)
+        .backgroundColor,
+    ],
+    ([page, thumb]) => thumb !== page,
+  );
+  await f.context().close();
 
   // 7. contrast of the switch, and axe with the list open
   for (const l of LOCALES)

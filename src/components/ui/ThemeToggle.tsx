@@ -56,7 +56,7 @@ export default function ThemeToggle({ label }: { label: string }) {
       {/* covers the other theme's icon: the one left to see is the current theme */}
       <span
         data-thumb
-        class="absolute top-[3px] left-[3px] size-6 rounded-full bg-muted motion-safe:transition-transform dark:translate-x-6"
+        class="absolute top-[3px] left-[3px] size-6 rounded-full bg-muted motion-safe:transition-transform dark:translate-x-6 forced-colors:bg-[ButtonText]"
       />
     </button>
   );

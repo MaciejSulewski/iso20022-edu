@@ -5,7 +5,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { parse as parseYaml } from "yaml";
 import { chromium, type Page } from "playwright";
-import { LOCALE_NAMES, LOCALES, switchHref } from "../src/i18n/locale.ts";
+import { LOCALE_NAMES, LOCALES } from "../src/i18n/locale.ts";
 import { BASE, DIST, serveDist } from "./serve-dist.ts";
 import { throttle, verifying } from "./ui-wait.ts";
 
@@ -134,7 +134,11 @@ try {
       for (const l of s.links.filter((l) => !l.startsWith(PL)))
         leaks.push(`${p} -> ${l}`);
     const here = isPl ? "pl" : "en";
-    const to = LOCALES.map((l) => [l, switchHref(p, l, BASE)] as const);
+    // built here, not with switchHref: that is what is under test
+    const tail = p.slice((isPl ? PL : BASE).length);
+    const to = LOCALES.map(
+      (l) => [l, `${BASE}${l === "en" ? "" : `${l}/`}${tail}`] as const,
+    );
     const want = {
       list: to.map(([l, href]) => [
         LOCALE_NAMES[l],
@@ -145,7 +149,7 @@ try {
         l === here,
       ]),
       current: LOCALE_NAMES[here],
-      alternates: [...to, ["x-default", switchHref(p, "en", BASE)]],
+      alternates: [...to, ["x-default", `${BASE}${tail}`]],
     };
     const got = {
       list: s.list,

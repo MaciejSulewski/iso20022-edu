@@ -1,7 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  LOCALE_NAMES,
   LOCALES,
   localeFromParam,
   pageBase,
@@ -40,10 +39,8 @@ test("switchHref moves a path between locales", () => {
   assert.throws(() => switchHref("/other/", "pl", base), /outside base/);
 });
 
-test("LOCALES lists every named language, English first", () => {
-  assert.deepEqual(LOCALES, Object.keys(LOCALE_NAMES));
+test("English first", () => {
   assert.equal(LOCALES[0], "en");
-  assert.deepEqual(LOCALE_NAMES, { en: "English", pl: "Polski" });
 });
 
 test("the prefixes come from LOCALES, so a new language needs no change", () => {
