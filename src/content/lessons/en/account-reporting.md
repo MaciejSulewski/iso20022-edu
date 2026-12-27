@@ -87,12 +87,12 @@ The payer's bank can report in the same way. TESTGB2LXXX could send Example Debt
 
 ## The whole story in four messages
 
-| Message  | From               | To                    | What it says                       |
-| -------- | ------------------ | --------------------- | ---------------------------------- |
-| pain.001 | Example Debtor Ltd | TESTGB2LXXX           | Please pay EUR 1000.00             |
-| pacs.008 | TESTGB2LXXX        | TESTDEFFXXX           | Here is a payment for your customer |
-| camt.054 | TESTDEFFXXX        | Example Creditor GmbH | EUR 1000.00 was added              |
-| camt.053 | TESTDEFFXXX        | Example Creditor GmbH | Here is your day, with balances    |
+| Message  | Who tells whom                       | What it says                        |
+| -------- | ------------------------------------ | ----------------------------------- |
+| pain.001 | Example Debtor Ltd tells TESTGB2LXXX | Please pay EUR 1000.00              |
+| pacs.008 | TESTGB2LXXX tells TESTDEFFXXX        | Here is a payment for your customer |
+| camt.054 | TESTDEFFXXX tells Example Creditor GmbH | EUR 1000.00 was added            |
+| camt.053 | TESTDEFFXXX tells Example Creditor GmbH | Here is your day, with balances  |
 
 That is a payment that works, from the first request to the last report. The links below show the same story step by step and open the statement in the workspace. Both are optional.
 
