@@ -83,7 +83,7 @@ Such accounts have names of their own. You will meet them in module 3.
 
 ## Through a central bank
 
-Two banks do not need an account at each other. Both can hold accounts at a third place that they both use, often the **central bank**, the public institution where the banks of a country or currency area hold accounts of their own. There the payer's bank's balance goes down and the payee's bank's balance goes up by the same amount, and each bank updates its own customer's balance.
+Two banks do not need to have accounts with each other. Both can hold accounts at a third place that they both use, often the **central bank**, the public institution where the banks of a country or currency area hold accounts of their own. There the payer's bank's balance goes down and the payee's bank's balance goes up by the same amount, and each bank updates its own customer's balance.
 
 Here too, banks have accounts, and paying between them changes records.
 

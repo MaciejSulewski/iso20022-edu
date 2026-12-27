@@ -59,7 +59,7 @@ Pierwszy punkt załatwia komunikat. Drugi wymaga wyjaśnienia, więc omówimy go
 
 Bank może otworzyć rachunek w innym banku. Może to brzmieć dziwnie: to przecież bank prowadzi rachunki, więc po co mu rachunek gdzie indziej?
 
-Powód jest taki: każdy bank może dokonywać zapisów tylko we własnych księgach. TESTGB2LXXX nie może sam zwiększyć salda odbiorcy. Może to zrobić tylko TESTDEFFXXX, a do tego musi dostać pieniądze od TESTGB2LXXX. Jednym ze sposobów jest rachunek: TESTGB2LXXX trzyma pieniądze na rachunku w TESTDEFFXXX, a TESTDEFFXXX na zlecenie TESTGB2LXXX wykonuje z niego płatności.
+Powód jest taki: każdy bank może dokonywać zapisów tylko we własnych księgach. TESTGB2LXXX nie może sam zwiększyć salda odbiorcy. Może to zrobić tylko TESTDEFFXXX, a żeby to zrobić, musi dostać pieniądze od TESTGB2LXXX. Jednym ze sposobów jest rachunek: TESTGB2LXXX trzyma pieniądze na rachunku w TESTDEFFXXX, a TESTDEFFXXX na zlecenie TESTGB2LXXX wykonuje z niego płatności.
 
 W TESTDEFFXXX bank TESTGB2LXXX jest wtedy klientem, podobnie jak ty w swoim banku. Ma saldo, a to saldo jest kwotą, którą TESTDEFFXXX jest mu winien. Zwykle na rachunku musi być dość pieniędzy, zanim TESTDEFFXXX wykona z niego płatność.
 
@@ -74,7 +74,7 @@ W naszej historii TESTGB2LXXX ma taki rachunek. Oto co zmienia nasza płatność
 Wiersz po wierszu:
 
 1. Bank płatnika odejmuje 1000,00 EUR od salda własnego klienta.
-2. Bank odbiorcy odejmuje 1000,00 EUR od salda banku płatnika. Jest mu teraz winien o 1000,00 EUR mniej i właśnie w ten sposób bank płatnika mu zapłacił. W tym kroku pieniądze przechodzą z jednego banku do drugiego.
+2. Bank odbiorcy odejmuje 1000,00 EUR od salda banku płatnika. Jest mu teraz winien o 1000,00 EUR mniej. Właśnie w ten sposób bank płatnika zapłacił bankowi odbiorcy. W tym kroku pieniądze przechodzą z jednego banku do drugiego.
 3. Bank odbiorcy dodaje 1000,00 EUR do salda odbiorcy.
 
 Dwa ostatnie wiersze są w tych samych księgach, więc dla TESTDEFFXXX wygląda to jak opisana wyżej płatność w jednym banku: saldo jednego klienta maleje, a drugiego rośnie. W tych księgach różnica polega na tym, że jednym z klientów jest bank.
