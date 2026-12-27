@@ -1,4 +1,5 @@
-@import "tailwindcss";
+/* Only src/: Tailwind would also pick up class names from words in docs/. */
+@import "tailwindcss" source("../");
 
 /* Dark mode follows a .dark class on <html>, set by the Base head script and ThemeToggle. */
 @custom-variant dark (&:where(.dark, .dark *));

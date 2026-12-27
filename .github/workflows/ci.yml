@@ -24,9 +24,9 @@ jobs:
           # A pull request is checked out as a merge commit: its first parent is the base.
           BASE: ${{ github.event_name == 'push' && github.event.before || 'HEAD^1' }}
         run: |
-          files=$(git diff --name-only --no-renames "$BASE" HEAD) || files=
+          # Any difference outside docs/, or a git error, runs everything.
           docs_only=false
-          if [ -n "$files" ] && ! grep -qv "^docs/" <<< "$files"; then docs_only=true; fi
+          if git diff --quiet "$BASE" HEAD -- . ":(exclude)docs"; then docs_only=true; fi
           echo "docs_only=$docs_only" | tee -a "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v7
         with:
