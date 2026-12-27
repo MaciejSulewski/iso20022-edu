@@ -7,6 +7,7 @@ elements:
   - Stmt/Ntry/Sts
 related:
   - end-to-end-identification
+lesson: account-reporting
 lastReviewed:
   date: "2026-12-26"
   by: Claude (AI review, delegated by the owner, T-123)

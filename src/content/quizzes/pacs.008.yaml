@@ -24,7 +24,7 @@ questions:
       - "Debtor agent: Ana's bank. Creditor agent: an intermediary bank between the two."
     answer: 0
     explanation: "The debtor agent services the payer's account and the creditor agent services the payee's account. Ana pays, so her bank is the debtor agent. An intermediary agent is a different bank, placed between the two. Both agents are required in the message."
-    lesson: what-is-pacs008
+    lesson: who-is-who
     elements:
       - CdtTrfTxInf/DbtrAgt
       - CdtTrfTxInf/CdtrAgt
@@ -84,7 +84,7 @@ questions:
       - "Settlement happens through a payment clearing system."
     answer: 2
     explanation: "In the schema's code list, COVE means settlement through a separate cover payment. The other three options are the other codes: INDA, INGA and CLRG."
-    lesson: follow-the-flow
+    lesson: settlement-methods
     elements:
       - GrpHdr/SttlmInf/SttlmMtd
   - id: remittance
