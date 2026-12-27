@@ -111,7 +111,7 @@
   "ws.resize.treeDetails": "Resize the schema tree and the element details",
   "ws.resize.value": "{left} {l} %, {right} {r} %",
   "tree.title": "Full schema tree",
-  "tree.lead": "Every element the message can carry, including the many the sample leaves out. Open a branch to load what sits inside it. Link straight to an element with its path, for example #GrpHdr/MsgId.",
+  "tree.lead": "Every element the message can carry, including the many the sample leaves out. Open a branch with ▸ or the Right arrow key to load what sits inside it. Link straight to an element with its path, for example #GrpHdr/MsgId.",
   "tree.tree": "Message schema",
   "tree.search": "Find an element",
   "tree.search.hint": "By tag, name or path, for example Dbtr or Debtor.",
