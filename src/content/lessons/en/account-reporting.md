@@ -30,7 +30,7 @@ This lesson shows two kinds of report:
 - a **notice**: "this has just happened on your account";
 - a **statement**: "this is everything we booked in this period, and this is your balance".
 
-## Four words first
+## A few words first
 
 An **entry** is one line in the records of an account. It says that an amount was added or taken away.
 

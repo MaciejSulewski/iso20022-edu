@@ -84,7 +84,7 @@ In our two messages it looks like this:
 | `EndToEndId` | `E2E-INV-0457`               | The same        |
 | `UETR`       | A code beginning `3f1d7c52`  | The same        |
 
-Suppose Sample Supplier GmbH asks where its money is. The `MsgId` of the first message does not help TESTDEFFXXX, because TESTDEFFXXX never received that message. The end-to-end reference is in both messages. So once TESTDEFFXXX has received the second message, it can find the payment by that reference. Before that, it knows nothing about the payment.
+Suppose Sample Supplier GmbH asks where its money is. The `MsgId` of the first message does not help TESTDEFFXXX, because TESTDEFFXXX never received that message. The end-to-end reference is in both messages. So once TESTDEFFXXX has received the second message, it can find the payment by that reference. Until then, no pacs.008 has told it about this payment.
 
 ## And the money?
 
