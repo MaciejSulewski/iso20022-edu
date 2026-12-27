@@ -12,6 +12,8 @@ Rules:
 
 ## Now
 (max 3 open tasks)
+- [ ] T-151 Clear the small course leftovers of [[2026-12-27]]: the Polish search check clears the field between titles, a lesson can name more than one message (camt.029 and camt.054 link their lessons), `tree.lead` says how to open a branch, `check-annotated-xml.ts` and `check-quiz.ts` use the faster axe mode. Done when: each is fixed and `verify` passes #agent #phase/9
+- [ ] T-152 Go through the open Dependabot PRs 9, 94, 95, 96 and 97. Done when: each is merged with green gates or has a written reason to wait #agent #phase/9
 
 ## Waiting on me
 
