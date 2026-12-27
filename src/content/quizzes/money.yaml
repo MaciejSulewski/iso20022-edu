@@ -18,11 +18,11 @@ questions:
   - id: creditor-agent
     prompt: "What is the creditor agent?"
     options:
-      - "The bank that looks after an account for the creditor."
-      - "The bank that looks after an account for the debtor."
-      - "A person who collects debts for the creditor."
+      - "The bank that looks after the payee's account."
+      - "The bank that looks after the payer's account."
+      - "A person who collects debts for the payee."
     answer: 0
-    explanation: "The creditor agent looks after an account for the creditor, the debtor agent for the debtor."
+    explanation: "The creditor is the payee, the one who is due the money, so the creditor agent is the bank that looks after the payee's account. The debtor agent looks after the payer's account."
     lesson: who-is-who
   - id: balance
     prompt: "What is the balance in your bank account?"
@@ -46,7 +46,7 @@ questions:
     prompt: "The payer and payee use different banks. What has to happen?"
     options:
       - "Only the payee's bank has to be told; no money has to move between the banks."
-      - "The payee's bank has to learn about the payment, and money has to get from one bank to the other."
+      - "The payee's bank has to be notified of the payment, and money has to get from one bank to the other."
       - "The payer's bank writes the new balance directly into the payee's bank's books."
     answer: 1
     explanation: "One bank cannot write in another's books. The payee's bank needs the information, and the money has to move, for example when the payer's bank has an account at the payee's bank, or through accounts both hold at a central bank."

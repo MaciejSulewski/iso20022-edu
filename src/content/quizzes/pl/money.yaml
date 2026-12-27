@@ -15,10 +15,10 @@ questions:
   - id: creditor-agent
     prompt: "Co to jest creditor agent?"
     options:
-      - "Bank, który prowadzi rachunek odbiorcy płatności (creditor)."
-      - "Bank, który prowadzi rachunek płatnika (debtor)."
-      - "Osoba, która ściąga długi dla odbiorcy płatności (creditor)."
-    explanation: "Creditor agent, czyli bank odbiorcy, prowadzi rachunek odbiorcy płatności (creditor). Debtor agent, czyli bank płatnika, prowadzi rachunek płatnika (debtor)."
+      - "Bank, który prowadzi rachunek odbiorcy płatności."
+      - "Bank, który prowadzi rachunek płatnika."
+      - "Osoba, która ściąga długi dla odbiorcy płatności."
+    explanation: "Creditor to odbiorca płatności, czyli strona, której należą się pieniądze. Creditor agent to więc bank, który prowadzi rachunek odbiorcy. Debtor agent prowadzi rachunek płatnika."
   - id: balance
     prompt: "Co to jest saldo rachunku bankowego?"
     options:
@@ -37,7 +37,7 @@ questions:
     prompt: "Płatnik i odbiorca płatności korzystają z różnych banków. Co musi się stać?"
     options:
       - "Wystarczy powiadomić bank odbiorcy; między bankami nie muszą przejść żadne pieniądze."
-      - "Bank odbiorcy musi dowiedzieć się o płatności, a pieniądze muszą trafić z jednego banku do drugiego."
+      - "Bank odbiorcy musi zostać powiadomiony o płatności, a pieniądze muszą trafić z jednego banku do drugiego."
       - "Bank płatnika wpisuje nowe saldo bezpośrednio do ksiąg banku odbiorcy."
     explanation: "Jeden bank nie może dokonywać zapisów w księgach drugiego. Bank odbiorcy potrzebuje informacji, a pieniądze muszą przejść między bankami, na przykład gdy bank płatnika ma rachunek w banku odbiorcy albo przez rachunki, które oba banki mają w banku centralnym."
   - id: intermediary

@@ -16,9 +16,15 @@ sources:
   - title: ISO 20022 eRepository, edition 2026-09-04 (intermediary agent and settlement method definitions)
     url: https://www.iso20022.org/iso-20022-message-definitions
     retrieved: "2026-12-26"
+  - title: "European Central Bank: Tenth survey on correspondent banking in euro (February 2017)"
+    url: https://www.ecb.europa.eu/pub/pdf/other/surveycorrespondentbankingineuro201702.en.pdf
+    retrieved: "2026-12-26"
+  - title: "BIS Committee on Payments and Market Infrastructures: Correspondent banking (July 2016)"
+    url: https://www.bis.org/cpmi/publ/d147.htm
+    retrieved: "2026-12-26"
 lastReviewed:
   date: "2026-12-27"
-  by: "Claude (AI-drafted translation, AI review in T-140; human review pending, T-147)"
+  by: "Claude (AI-drafted translation, AI review in T-141; human review pending, T-147)"
 ---
 
 ## Czym jest saldo?
@@ -47,11 +53,39 @@ W naszej historii rachunki są w różnych bankach: płatnika w TESTGB2LXXX, a o
 1. Bank odbiorcy musi się dowiedzieć o płatności: dla kogo jest i na jaką kwotę. W tym celu wysyła się mu informacje.
 2. Pieniądze muszą trafić z banku płatnika do banku odbiorcy.
 
-W naszej historii banki mogą zrobić to drugie bezpośrednio: bank płatnika, TESTGB2LXXX, ma rachunek w banku odbiorcy, TESTDEFFXXX. Bank odbiorcy zmniejsza saldo tego rachunku o 1000,00 EUR i o tę samą kwotę zwiększa saldo Example Creditor GmbH. Bank płatnika ze swojej strony odejmuje 1000,00 EUR od salda Example Debtor Ltd.
+Pierwszy punkt to wiadomość. Drugi jest mniej oczywisty, więc omówimy go krok po kroku.
+
+## Banki też mają rachunki
+
+Bank może otworzyć rachunek w innym banku. Może to brzmieć dziwnie: to przecież bank prowadzi rachunki, więc po co mu rachunek gdzie indziej?
+
+Dlatego, że każdy bank może zapisywać tylko we własnych księgach. Jeśli TESTGB2LXXX chce mieć pieniądze, które TESTDEFFXXX może komuś przekazać, te pieniądze muszą być w księgach TESTDEFFXXX. Ma więc tam rachunek, a TESTDEFFXXX na jego zlecenie wykonuje z niego płatności.
+
+W TESTDEFFXXX bank TESTGB2LXXX jest wtedy klientem, podobnie jak ty w swoim banku. Ma saldo, a to saldo jest kwotą, którą TESTDEFFXXX jest mu winien. Te pieniądze muszą się skądś wziąć, dlatego TESTGB2LXXX zwykle wpłaca je, zanim zacznie z nich płacić.
+
+W naszej historii TESTGB2LXXX ma taki rachunek. Oto co zmienia nasza płatność:
+
+| Czyj rachunek i w którym banku      | Przed (EUR) | Po (EUR) |
+| ----------------------------------- | ----------- | -------- |
+| Example Debtor Ltd w TESTGB2LXXX    | 5000,00     | 4000,00  |
+| TESTGB2LXXX w TESTDEFFXXX           | 20000,00    | 19000,00 |
+| Example Creditor GmbH w TESTDEFFXXX | 200,00      | 1200,00  |
+
+Wiersz po wierszu:
+
+1. Bank płatnika odejmuje 1000,00 EUR od salda własnego klienta.
+2. Bank odbiorcy odejmuje 1000,00 EUR od salda banku płatnika. W tym kroku pieniądze przechodzą z jednego banku do drugiego.
+3. Bank odbiorcy dodaje 1000,00 EUR do salda odbiorcy.
+
+Dwa ostatnie wiersze są w tych samych księgach, więc dla TESTDEFFXXX wygląda to jak opisana wyżej płatność w jednym banku: saldo jednego klienta maleje, a drugiego rośnie. Różnica jest tylko taka, że jednym z klientów jest bank.
+
+Takie rachunki mają własne nazwy. Poznasz je w module 3.
+
+## Przez bank centralny
 
 Dwa banki często postępują też inaczej: oba mają rachunki w trzecim miejscu, z którego wspólnie korzystają. Często jest to **bank centralny**, czyli instytucja publiczna, w której własne rachunki mają banki danego kraju lub obszaru walutowego. Tam saldo banku płatnika maleje, a saldo banku odbiorcy rośnie o tę samą kwotę. Każdy z banków zmienia też saldo swojego klienta.
 
-Zasada jest taka sama jak w jednym banku: banki też mają rachunki, a płatność między nimi to zmiana zapisów.
+Tu też banki mają rachunki, a płatność między nimi to zmiana zapisów.
 
 Pokazujemy tu naszą płatność osobno. W praktyce często sumuje się wiele płatności, a banki przekazują łączną kwotę.
 
@@ -72,4 +106,5 @@ Dzieją się tu dwie różne rzeczy: wędruje wiadomość o płatności i zmieni
 - Co oznacza liczba, którą widzisz na swoim rachunku bankowym?
 - Płatnik i odbiorca mają rachunki w jednym banku. Co się zmienia, gdy dochodzi do płatności?
 - Dlaczego płatność między dwoma bankami jest trudniejsza niż płatność w jednym banku?
+- Po co bank miałby otwierać rachunek w innym banku?
 - Czym jest bank pośredniczący?
