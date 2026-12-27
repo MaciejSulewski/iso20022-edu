@@ -12,7 +12,6 @@ Rules:
 
 ## Now
 (max 3 open tasks)
-- [ ] T-137 Module 2 (a payment that works): pain.001 and account reporting lessons, the two kept lessons revised, quiz #agent #stage/3
 - [ ] T-138 Module 4 (when something goes wrong): pacs.002, pacs.004, camt.056 with camt.029, quiz #agent #stage/3
 - [ ] T-139 Modules 5 and 6: revise the kept lessons for a reader who arrives through the course #agent #stage/3
 
@@ -41,6 +40,7 @@ Order: one PR per task, top to bottom ([[2026-12-26-course-design]]). T-133 merg
 - [ ] T-148 Review the plain message titles and the payment map (after T-134) #me #stage/3
 
 ## Done
+- [x] T-137 Module 2 (a payment that works): pain.001 and account reporting lessons, the two kept lessons revised, quiz #agent #stage/3 ✅ 2026-12-27 [PR #109](https://github.com/MaciejSulewski/iso20022-edu/pull/109): module 2, A payment that works: lessons on pain.001 and account reporting, the two kept lessons revised, and a quiz.
 - [x] T-136 Module 3 (how banks settle): nostro, vostro and loro, `INDA`/`INGA`/`CLRG`/`COVE`, pacs.009, cover payments; quiz and glossary terms. Needs T-135 and a public source for the account terms #agent #stage/3 ✅ 2026-12-27 [PR #107](https://github.com/MaciejSulewski/iso20022-edu/pull/107): module 3, How banks settle: five lessons, a quiz and seven glossary terms; a glossary term can rest on public sources instead of a message.
 - [x] T-135 Add pacs.009.001.13 with the `add-message` skill, the samples `pacs.009-basic`, `pacs.008-cover` and `pacs.009-cover`, and link the cover flow to them #agent #stage/3 ✅ 2026-12-26 [PR #106](https://github.com/MaciejSulewski/iso20022-edu/pull/106): pacs.009.001.13 with three samples; the cover flow links a matching pacs.008 and pacs.009, and flow links open the step's own sample.
 - [x] T-134 Messages page: payment map, groups by role, plain titles; message pages show the purpose and link their lessons and flows. Done when: every message with a page is on the map and the map fits 375 px #agent #stage/3 ✅ 2026-12-26 [PR #105](https://github.com/MaciejSulewski/iso20022-edu/pull/105): the Messages page opens with a map of one payment and lists messages by role; message pages show the purpose and link lessons and flows.
