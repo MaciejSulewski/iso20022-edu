@@ -14,6 +14,20 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      # The site is not built from docs/, so a docs-only change skips the browser
+      # checks. Not paths-ignore: the required "build" check would never report.
+      - name: Detect a docs-only change
+        id: changes
+        env:
+          # A pull request is checked out as a merge commit: its first parent is the base.
+          BASE: ${{ github.event_name == 'push' && github.event.before || 'HEAD^1' }}
+        run: |
+          # Any difference outside docs/, or a git error, runs everything.
+          docs_only=false
+          if git diff --quiet "$BASE" HEAD -- . ":(exclude)docs"; then docs_only=true; fi
+          echo "docs_only=$docs_only" | tee -a "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
@@ -29,9 +43,13 @@ jobs:
       - run: npm run build
       - run: npm run check:size
       - uses: actions/cache@v6
+        if: steps.changes.outputs.docs_only != 'true'
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
       - run: npx playwright install --with-deps chromium
+        if: steps.changes.outputs.docs_only != 'true'
       - run: npm run check:a11y
+        if: steps.changes.outputs.docs_only != 'true'
       - run: npm run check:ui
+        if: steps.changes.outputs.docs_only != 'true'
