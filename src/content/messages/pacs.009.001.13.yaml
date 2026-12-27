@@ -13,7 +13,7 @@ purpose: >-
   A bank sends it to move money when both the payer and the payee are financial
   institutions. It can also carry the cover for a customer payment: the customer
   payment travels in a pacs.008 with the settlement method COVE, and this message
-  moves the funds.
+  asks for the funds to be moved.
 mtEquivalent: MT 202, MT 202 COV
 sources:
   - title: ISO 20022 message definitions (pacs.009.001.13)

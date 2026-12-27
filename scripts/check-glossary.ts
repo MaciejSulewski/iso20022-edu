@@ -1,5 +1,5 @@
 // Browser check for the glossary: the list against the YAML, every internal link, the Details pane link,
-// an element without a term, no sideways scroll at 390px. Needs a built dist (npm run build).
+// an element without a term, the sources of a term outside any message, no sideways scroll at 390px. Needs a built dist (npm run build).
 import { readdirSync, readFileSync } from "node:fs";
 import { parse as parseYaml } from "yaml";
 import { chromium } from "playwright";
@@ -11,10 +11,20 @@ import { throttle, verifying } from "./ui-wait.ts";
 const { server, url } = await serveDist();
 const BASE = "/iso20022-edu/";
 const DIR = "src/content/glossary";
-type Term = { id: string; term: string; message: string; elements: string[] };
+type Term = {
+  id: string;
+  term: string;
+  message?: string;
+  elements: string[];
+  sources?: { title: string; url: string }[];
+};
 const terms = readdirSync(DIR)
   .filter((f) => f.endsWith(".yaml"))
-  .map((f) => parseYaml(readFileSync(`${DIR}/${f}`, "utf8")) as Term);
+  .map((f): Term => ({
+    elements: [], // a term outside any message has no `elements` key
+    ...parseYaml(readFileSync(`${DIR}/${f}`, "utf8")),
+  }));
+const free = terms.filter((t) => !t.message);
 const schemas = new Map<string, Schema>();
 const schemaOf = (message: string) => {
   if (!schemas.has(message))
@@ -182,7 +192,7 @@ try {
   const ps = terms.find((t) => t.id === "payment-status")!;
   const psDefs = ps.elements.map((p) => ({
     path: p,
-    def: resolvePath(schemaOf(ps.message), p)!.definition!,
+    def: resolvePath(schemaOf(ps.message!), p)!.definition!,
   }));
   const pp = await open(1280, `${url}glossary/${ps.id}/`);
   await settle(
@@ -239,8 +249,40 @@ try {
     FREE,
   );
 
-  // (f) no sideways scroll at 390px
-  for (const to of [`${url}glossary/`, `${url}glossary/${smTerm.id}/`]) {
+  // (f) a term outside any message: its sources, no official section, no workspace link
+  check(free.length > 0, `${free.length} terms stand outside any message`);
+  const fp = await open(1280, `${url}glossary/`);
+  for (const t of free)
+    for (const lang of ["", "pl/"]) {
+      const to = `${lang}glossary/${t.id}/`;
+      await fp.goto(url + to, { waitUntil: "networkidle" });
+      await settle(
+        fp,
+        `${to} links its ${t.sources!.length} sources and nothing in the workspace`,
+        () => ({
+          h1: document.querySelector("h1")?.textContent ?? "",
+          official: !!document.querySelector("#official"),
+          workspace: document.querySelectorAll('article a[href*="/messages/"]')
+            .length,
+          sources: [...document.querySelectorAll("#sources ~ ul a")].map(
+            (a) => [a.textContent, a.getAttribute("href")],
+          ),
+        }),
+        (s) =>
+          s.h1 === t.term &&
+          !s.official &&
+          s.workspace === 0 &&
+          JSON.stringify(s.sources) ===
+            JSON.stringify(t.sources!.map((x) => [x.title, x.url])),
+      );
+    }
+
+  // (g) no sideways scroll at 390px
+  for (const to of [
+    `${url}glossary/`,
+    `${url}glossary/${smTerm.id}/`,
+    ...free.map((t) => `${url}glossary/${t.id}/`),
+  ]) {
     const m = await open(390, to);
     await settle(
       m,

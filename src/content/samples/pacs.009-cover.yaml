@@ -9,7 +9,8 @@ scenario: >-
   bank and the German bank (TESTDEFFXXX) each have an account. The debtor and
   the creditor of this transfer are the UK and the German bank; the customers
   appear only inside the underlying customer credit transfer. The pacs.008 tells
-  the German bank about the payment, and this message moves the money, on the
-  books of the US bank: with INDA (the instructed bank settles), it debits the
-  UK bank's account and credits the German bank's account. All parties are
+  the German bank about the payment, and this message asks the US bank to
+  move the money. With INDA (the instructed bank settles), the US bank does that
+  on its own books: it debits the UK bank's account and credits the German
+  bank's account. All parties are
   fictional.

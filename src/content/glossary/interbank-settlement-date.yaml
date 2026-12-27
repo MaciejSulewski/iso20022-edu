@@ -1,11 +1,12 @@
 id: interbank-settlement-date
 term: Interbank settlement date
 plain: >-
-  The day the money actually changes hands between the two banks. It must be given in one of two places: once for the whole message, or in each payment.
+  The day the money is due to move between the two banks. It must be given in one of two places: once for the whole message, or in each payment.
 message: pacs.008.001.14
 elements:
   - CdtTrfTxInf/IntrBkSttlmDt
 related:
+  - settlement
   - interbank-settlement-amount
   - settlement-method
 lastReviewed:

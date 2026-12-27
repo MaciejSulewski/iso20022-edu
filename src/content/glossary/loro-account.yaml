@@ -1,0 +1,18 @@
+id: loro-account
+term: Loro account
+plain: >-
+  A word used in two ways. The European Central Bank uses it for an account that a bank keeps for another bank, the same as a vostro account. Wikipedia describes it as one bank's record of an account that a third party has at another bank, and says this is rarely used.
+sources:
+  - title: "European Central Bank: Tenth survey on correspondent banking in euro (February 2017)"
+    url: https://www.ecb.europa.eu/pub/pdf/other/surveycorrespondentbankingineuro201702.en.pdf
+    retrieved: "2026-12-26"
+  - title: "Nostro and vostro accounts (Wikipedia)"
+    url: https://en.wikipedia.org/wiki/Nostro_and_vostro_accounts
+    retrieved: "2026-12-27"
+related:
+  - vostro-account
+  - nostro-account
+lesson: nostro-vostro-loro
+lastReviewed:
+  date: "2026-12-26"
+  by: Claude (AI-drafted, AI review in T-136; human review pending, T-143)

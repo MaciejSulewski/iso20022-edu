@@ -87,7 +87,7 @@ variants:
     title: Cover
     intro: >-
       The customer payment message goes toward the creditor agent, and a second
-      message moves the funds through the banks in between. This variant shows a
+      message asks for the funds to be moved through the banks in between. This variant shows a
       payment of its own, with its own samples: USD 3100.00 for invoice
       INV-2026-0458.
     notice: This outline follows the ISO definition of pacs.008. The matching in the last step comes from one bank software manual, which describes the older MT messages. It is not an ISO 20022 rule.

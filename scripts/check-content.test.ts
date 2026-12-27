@@ -641,6 +641,38 @@ test("clean glossary passes and is counted", () => {
   assert.equal(r.glossary, 2);
 });
 
+const sourcedGlossary = (edit?: (b: Record<string, unknown>) => void) =>
+  withGlossary((_, b) => {
+    const data = b.data as Record<string, unknown>;
+    delete data.message;
+    data.elements = [];
+    data.sources = [
+      {
+        title: "A report",
+        url: "https://example.org/r",
+        retrieved: "2026-12-26",
+      },
+    ];
+    edit?.(data);
+  });
+
+test("a glossary term without a message passes", () => {
+  const r = checkContent(sourcedGlossary());
+  assert.deepEqual(r.errors, []);
+  assert.equal(r.glossary, 2);
+});
+
+test("a term without a message still has related and lesson checked", () => {
+  const out = errs(
+    sourcedGlossary((b) => {
+      b.related = ["zzz"];
+      b.lesson = "nope";
+    }),
+  );
+  assert.match(out, /related "zzz" is not a term id/);
+  assert.match(out, /lesson "nope" is not a lesson id/);
+});
+
 test("glossary term with bad data fails", () => {
   assert.match(errs(withGlossary((a) => (a.data.elements = []))), /a\.yaml/);
 });

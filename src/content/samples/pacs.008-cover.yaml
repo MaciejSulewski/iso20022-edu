@@ -10,6 +10,6 @@ scenario: >-
   not move through this message. Both banks have an account with a US bank
   (TESTUS33XXX), which is named as the instructing reimbursement agent. The
   pacs.009 sample "Cover for a customer payment" is the matching cover: this
-  message tells the creditor agent about the payment, and that one moves the
-  money, on the books of the US bank. Fees are shared (SHAR). All parties are
+  message tells the creditor agent about the payment, and that one asks the US
+  bank to move the money, on its own books. Fees are shared (SHAR). All parties are
   fictional.

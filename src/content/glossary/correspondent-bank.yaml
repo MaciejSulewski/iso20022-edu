@@ -1,0 +1,19 @@
+id: correspondent-bank
+term: Correspondent bank
+plain: >-
+  A bank that holds accounts for other banks and makes payments for them. Two banks that have no account with each other can pay through a correspondent bank where both have one.
+sources:
+  - title: "BIS Committee on Payments and Market Infrastructures: Correspondent banking (July 2016)"
+    url: https://www.bis.org/cpmi/publ/d147.htm
+    retrieved: "2026-12-26"
+  - title: "European Central Bank: Tenth survey on correspondent banking in euro (February 2017)"
+    url: https://www.ecb.europa.eu/pub/pdf/other/surveycorrespondentbankingineuro201702.en.pdf
+    retrieved: "2026-12-26"
+related:
+  - nostro-account
+  - vostro-account
+  - cover-payment
+lesson: nostro-vostro-loro
+lastReviewed:
+  date: "2026-12-26"
+  by: Claude (AI-drafted, AI review in T-136; human review pending, T-143)

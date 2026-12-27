@@ -6,9 +6,12 @@ message: pacs.008.001.14
 elements:
   - GrpHdr/SttlmInf/SttlmMtd
 related:
+  - settlement
   - interbank-settlement-amount
   - interbank-settlement-date
-lesson: follow-the-flow
+  - clearing-system
+  - cover-payment
+lesson: settlement-methods
 lastReviewed:
   date: "2026-12-26"
   by: Claude (AI review, delegated by the owner, T-093)

@@ -1,0 +1,20 @@
+id: settlement
+term: Settlement
+plain: >-
+  The step in which the money itself moves between the banks, for example when one bank takes it from the account another bank holds with it and adds it to the account a third bank holds with it. The message about a payment is a separate thing: it can reach a bank before the money does, and by another route.
+sources:
+  - title: "BIS Committee on Payments and Market Infrastructures: Correspondent banking (July 2016)"
+    url: https://www.bis.org/cpmi/publ/d147.htm
+    retrieved: "2026-12-26"
+  - title: "European Central Bank: Tenth survey on correspondent banking in euro (February 2017)"
+    url: https://www.ecb.europa.eu/pub/pdf/other/surveycorrespondentbankingineuro201702.en.pdf
+    retrieved: "2026-12-26"
+related:
+  - settlement-method
+  - interbank-settlement-date
+  - clearing-system
+  - cover-payment
+lesson: message-is-not-money
+lastReviewed:
+  date: "2026-12-26"
+  by: Claude (AI-drafted, AI review in T-136; human review pending, T-143)
