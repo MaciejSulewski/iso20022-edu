@@ -12,6 +12,7 @@ Rules:
 
 ## Now
 (max 3 open tasks)
+- [ ] T-156 Header controls: a magnifier on Search, a language list with a globe, a light/dark switch with sun and moon ([[2026-12-27-t-156-header-controls-design]]). Done when: all three work by keyboard and on a phone in both languages, a new locale needs no header change, and `verify` passes #agent #stage/3
 
 ## Waiting on me
 
