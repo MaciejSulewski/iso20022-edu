@@ -1,5 +1,7 @@
 // Runs axe on every built page, light and dark, at desktop and phone width, served under the site base path.
 // A11Y_WORKERS (default: one per CPU) page views are scanned at once in one browser.
+// Arguments limit the run to the built pages whose path starts with one of them:
+// node scripts/check-a11y.ts lessons/payment-return pl/lessons
 import { readdirSync, readFileSync } from "node:fs";
 import { availableParallelism } from "node:os";
 import AxeBuilder from "@axe-core/playwright";
@@ -8,9 +10,18 @@ import { parse as parseYaml } from "yaml";
 import { DIST, serveDist } from "./serve-dist.ts";
 import { settled } from "./ui-wait.ts";
 
-const pages = (readdirSync(DIST, { recursive: true }) as string[])
+const built = (readdirSync(DIST, { recursive: true }) as string[])
   .filter((f) => f.endsWith(".html"))
   .map((f) => f.replaceAll("\\", "/"));
+const only = process.argv.slice(2);
+for (const arg of only)
+  if (!built.some((p) => p.startsWith(arg))) {
+    console.error(`check:a11y: no built page matches "${arg}"`);
+    process.exit(1);
+  }
+const pages = only.length
+  ? built.filter((p) => only.some((arg) => p.startsWith(arg)))
+  : built;
 
 const { server, url } = await serveDist();
 
@@ -40,8 +51,17 @@ async function scanView({ page, width, theme }: (typeof jobs)[number]) {
     viewport: { width, height: 800 },
   });
   const scan = async (label: string) => {
-    const { violations } = await new AxeBuilder({ page: tab }).analyze();
+    // legacy mode skips the extra blank page per scan that joins cross-origin frame results
+    const { violations } = await new AxeBuilder({ page: tab })
+      .setLegacyMode(true)
+      .analyze();
     scans++;
+    if (await tab.locator("iframe, frame").count()) {
+      bad++;
+      lines.push(
+        `FAIL ${page} (${label}): the page has a frame, and axe in legacy mode does not look into cross-origin frames`,
+      );
+    }
     lines.push(
       `${violations.length ? "FAIL" : "ok  "} ${page} (${label}): ${violations.length} violation(s)`,
     );
