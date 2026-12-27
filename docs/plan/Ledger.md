@@ -12,7 +12,6 @@ Rules:
 
 ## Now
 (max 3 open tasks)
-- [ ] T-154 Go through the new Dependabot PRs 95 (astro 7.5.3) and 97 (@astrojs/sitemap 3.7.8). Done when: each is merged with green gates or has a written reason to wait, and the audit section in [[maintenance]] still matches `npm audit` #agent #phase/9
 
 ## Waiting on me
 
@@ -37,6 +36,7 @@ Order: one PR per task, top to bottom ([[2026-12-26-course-design]]). T-133 merg
 - [ ] T-148 Review the plain message titles and the payment map (after T-134) #me #stage/3
 
 ## Done
+- [x] T-154 Go through the new Dependabot PRs 95 (astro 7.5.3) and 97 (@astrojs/sitemap 3.7.8). Done when: each is merged with green gates or has a written reason to wait, and the audit section in [[maintenance]] still matches `npm audit` #agent #phase/9 ✅ 2026-12-27 [PR #120](https://github.com/MaciejSulewski/iso20022-edu/pull/120): both applied together, built pages unchanged; the audit section still holds.
 - [x] T-153 Clear the `npm audit` findings (11 on 2026-12-27, one critical in `cross-spawn`): apply the non-breaking fixes and write down why each remaining one waits. Done when: `npm audit` reports only findings with a written reason and `verify` passes #agent #phase/9 ✅ 2026-12-27 [PR #118](https://github.com/MaciejSulewski/iso20022-edu/pull/118): `cross-spawn` and `minimatch` updated (11 findings to 9, none critical); the rest wait, reasons in [[maintenance]].
 - [x] T-152 Go through the open Dependabot PRs 9, 94, 95, 96 and 97. Done when: each is merged with green gates or has a written reason to wait #agent #phase/9 ✅ 2026-12-27 [PR #116](https://github.com/MaciejSulewski/iso20022-edu/pull/116): the updates of PRs 94 to 97 applied together; PR 9 (TypeScript 7) waits, the reason is a comment on it.
 - [x] T-151 Clear the small course leftovers of [[2026-12-27]]: the Polish search check clears the field between titles, a lesson can name more than one message (camt.029 and camt.054 link their lessons), `tree.lead` says how to open a branch, `check-annotated-xml.ts` and `check-quiz.ts` use the faster axe mode. Done when: each is fixed and `verify` passes #agent #phase/9 ✅ 2026-12-27 [PR #115](https://github.com/MaciejSulewski/iso20022-edu/pull/115): the Polish search check empties the field between titles; a lesson can name further messages, so camt.029 and camt.054 link their lessons; `tree.lead` says how to open a branch; two checks use the faster axe mode.
