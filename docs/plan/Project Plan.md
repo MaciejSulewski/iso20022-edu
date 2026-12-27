@@ -6,7 +6,7 @@ Personal, public, non-affiliated project: a static interactive site teaching ISO
 Decisions made:
 - **Stage 1 scope: pacs.008 only.** Other messages come in Stage 2.
 - **Base ISO 20022 definitions** (CBPR+ is not public). Version: pacs.008.001.14, the latest on iso20022.org ([[sources]]).
-- **English content.** Code keeps locale-keyed text so Polish can be added later.
+- **English content.** The course and its quizzes are also in Polish ([[ADR-022 Polish locale]]).
 - **Full message tree**, every element explorable.
 - **GitHub Pages** hosting.
 - **Licences:** code MIT, own content CC BY 4.0, disclaimer "educational, not affiliated with ISO/Swift".
