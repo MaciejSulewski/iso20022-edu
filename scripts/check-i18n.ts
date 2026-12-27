@@ -278,17 +278,27 @@ try {
 
   // 9. search on a Polish page finds the Polish lessons, each by its own title
   await c.keyboard.press("Control+K");
+  const pageRows = (name: string) =>
+    [...document.querySelectorAll("dialog[data-palette] [role=group]")]
+      .filter((g) => g.firstElementChild?.textContent === name)
+      .flatMap((g) => [...g.querySelectorAll("[role=option]")])
+      .map((o) => o.textContent ?? "");
   for (const slug of idsIn("lessons/pl", ".md")) {
     const { title } = lesson(`pl/${slug}.md`);
+    // the previous title's rows may still be up: they must be gone before the next search
+    await c.getByRole("combobox").fill("");
+    await settle(
+      c,
+      `9. /pl/: an empty search lists nothing under ${ui["palette.group.pages"]}`,
+      pageRows,
+      (rows) => rows.length === 0,
+      ui["palette.group.pages"],
+    );
     await c.getByRole("combobox").fill(title);
     await settle(
       c,
       `9. /pl/: searching "${title}" lists that lesson under ${ui["palette.group.pages"]}`,
-      (name) =>
-        [...document.querySelectorAll("dialog[data-palette] [role=group]")]
-          .filter((g) => g.firstElementChild?.textContent === name)
-          .flatMap((g) => [...g.querySelectorAll("[role=option]")])
-          .map((o) => o.textContent ?? ""),
+      pageRows,
       (rows) => rows.some((r) => r.startsWith(title)),
       ui["palette.group.pages"],
     );
