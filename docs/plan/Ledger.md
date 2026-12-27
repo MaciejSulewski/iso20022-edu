@@ -26,7 +26,6 @@ Order: T-112 first, then one message per task with the `add-message` skill (each
 
 ### Stage 3: course for beginners
 Order: one PR per task, top to bottom ([[2026-12-26-course-design]]). T-133 merges right after T-132.
-- [ ] T-140 Polish lessons and quizzes for the whole course #agent #stage/3
 - [ ] T-141 Review modules 0 and 1 and the new Polish UI strings (after T-133) #me #stage/3
 - [ ] T-142 Review the pacs.009 content and the cover samples (after T-135) #me #stage/3
 - [ ] T-143 Review module 3, settlement (after T-136); the one that matters most #me #stage/3
@@ -37,6 +36,7 @@ Order: one PR per task, top to bottom ([[2026-12-26-course-design]]). T-133 merg
 - [ ] T-148 Review the plain message titles and the payment map (after T-134) #me #stage/3
 
 ## Done
+- [x] T-140 Polish lessons and quizzes for the whole course #agent #stage/3 ✅ 2026-12-27 [PR #113](https://github.com/MaciejSulewski/iso20022-edu/pull/113): the whole course in Polish, 19 lessons and 6 quizzes; a Polish quiz holds text only and takes its answers from the English one.
 - [x] T-139 Modules 5 and 6: revise the kept lessons for a reader who arrives through the course #agent #stage/3 ✅ 2026-12-27 [PR #112](https://github.com/MaciejSulewski/iso20022-edu/pull/112): modules 5 and 6 rewritten for a reader who comes from the course and has never seen XML; the reading quiz follows them.
 - [x] T-150 Run the independent gates of `npm run verify` side by side (one build, then the `check:ui` scripts a few at a time, then `check:a11y`), same coverage. Done when: `verify` still runs every gate, prints each exit code, fails when one fails, and is clearly faster; `check:a11y` can scan named pages only, for use while building #agent #phase/9 ✅ 2026-12-27 [PR #111](https://github.com/MaciejSulewski/iso20022-edu/pull/111): `verify` runs independent gates side by side and takes about 8.5 minutes instead of 14; `check:a11y` can scan named pages.
 - [x] T-138 Module 4 (when something goes wrong): pacs.002, pacs.004, camt.056 with camt.029, quiz #agent #stage/3 ✅ 2026-12-27 [PR #110](https://github.com/MaciejSulewski/iso20022-edu/pull/110): module 4, When something goes wrong: lessons on payment status, returns and cancellation, and a quiz.
