@@ -12,6 +12,7 @@ Rules:
 
 ## Now
 (max 3 open tasks)
+- [ ] T-154 Go through the new Dependabot PRs 95 (astro 7.5.3) and 97 (@astrojs/sitemap 3.7.8). Done when: each is merged with green gates or has a written reason to wait, and the audit section in [[maintenance]] still matches `npm audit` #agent #phase/9
 
 ## Waiting on me
 
