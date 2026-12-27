@@ -1,6 +1,13 @@
 import type { ComponentChildren } from "preact";
 import { useEffect, useState } from "preact/hooks";
-import { firstOpen, loadDone, saveDone } from "../lib/progress";
+import {
+  firstOpen,
+  loadDone,
+  loadResults,
+  passed,
+  saveDone,
+  type Result,
+} from "../lib/progress";
 
 export type CourseView = {
   id: string;
@@ -14,7 +21,8 @@ export type CourseView = {
     href: string;
     lang?: string | undefined;
   }[];
-  quizHref?: string | undefined;
+  // total: the quiz's present number of questions
+  quiz?: { id: string; href: string; total: number } | undefined;
 }[];
 
 type Labels = {
@@ -26,6 +34,8 @@ type Labels = {
   storage: string;
   mark: string; // contains {title}
   quiz: string;
+  quizPassed: string; // contains {n} and {total}
+  quizBest: string; // contains {n} and {total}
 };
 
 const fill = (text: string, done: number, total: number) =>
@@ -42,8 +52,12 @@ export default function Course({
 }) {
   // null until the storage is read after mount, so server and first client render match
   const [stored, setStored] = useState<string[] | null>(null);
+  const [results, setResults] = useState(new Map<string, Result>());
   useEffect(() => {
-    const read = () => setStored(loadDone());
+    const read = () => {
+      setStored(loadDone());
+      setResults(loadResults());
+    };
     // back/forward cache and other tabs: progress may have changed since this page was drawn
     const restored = (e: PageTransitionEvent) => e.persisted && read();
     read();
@@ -70,6 +84,35 @@ export default function Course({
   const open = firstOpen(slugs, done);
   const next = lessons.find((l) => l.slug === open);
   const [contBefore, contAfter] = labels.continue.split("{title}");
+
+  // the best result of a quiz, unless it is from a time when the quiz had another number of questions
+  function quizResult({ id, total }: { id: string; total: number }) {
+    const best = results.get(id);
+    if (best?.total !== total) return null;
+    const ok = passed(best);
+    const text = (ok ? labels.quizPassed : labels.quizBest)
+      .replace("{n}", String(best.correct))
+      .replace("{total}", String(total));
+    return ok ? (
+      <span
+        data-quiz-best="passed"
+        class="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 py-0.5 text-sm font-medium"
+      >
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 16 16"
+          class="size-3.5 shrink-0 fill-none stroke-accent stroke-[2.5]"
+        >
+          <path d="m2.5 8.5 3.5 3.5 7.5-8" />
+        </svg>
+        {text}
+      </span>
+    ) : (
+      <span data-quiz-best="best" class="text-sm text-muted">
+        {text}
+      </span>
+    );
+  }
 
   return (
     <>
@@ -153,9 +196,10 @@ export default function Course({
               </li>
             ))}
           </ol>
-          {m.quizHref && (
-            <p class="mt-3">
-              <a href={m.quizHref}>{labels.quiz}</a>
+          {m.quiz && (
+            <p class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1">
+              <a href={m.quiz.href}>{labels.quiz}</a>
+              {quizResult(m.quiz)}
             </p>
           )}
         </section>

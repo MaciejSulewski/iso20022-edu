@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "preact/hooks";
+import { saveResult } from "../lib/progress";
 import { score, type Verdict } from "../lib/quiz";
 
 export interface QuizQuestion {
@@ -30,10 +31,12 @@ const btn =
   "rounded border border-line bg-bg px-4 py-2 text-sm font-medium aria-disabled:cursor-not-allowed aria-disabled:text-muted aria-disabled:opacity-60";
 
 export default function Quiz({
+  id,
   questions,
   labels,
   elementBase,
 }: {
+  id: string;
   questions: QuizQuestion[];
   labels: QuizLabels;
   /** Element links are `${elementBase}#<path>`. */
@@ -65,7 +68,11 @@ export default function Quiz({
       aria-label={labels.form}
       onSubmit={(e) => {
         e.preventDefault();
+        if (checked) return;
         setChecked(true);
+        // a check with nothing picked is not an attempt
+        if (picks.some((p) => p !== undefined))
+          saveResult(id, score(questions, picks));
       }}
     >
       <ol class="space-y-6">
