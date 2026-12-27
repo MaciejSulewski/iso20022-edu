@@ -26,13 +26,13 @@ Order: T-112 first, then one message per task with the `add-message` skill (each
 
 ### Stage 3: course for beginners
 Order: one PR per task, top to bottom ([[2026-12-26-course-design]]). T-133 merges right after T-132.
-- [ ] T-141 Review modules 0 and 1 and the new Polish UI strings (after T-133) #me #stage/3 Reviewed so far: lesson `who-is-who` (English and Polish, no findings); home page, numbers over the checkboxes on a phone, fixed in [PR #122](https://github.com/MaciejSulewski/iso20022-edu/pull/122), to be confirmed on the phone.
+- [ ] T-141 Review modules 0 and 1 and the new Polish UI strings (after T-133) #me #stage/3 Module 0 is reviewed (both lessons and the quiz, English and Polish): lesson `who-is-who` had no findings; lesson `how-money-moves` and quiz `money` were changed in [PR #123](https://github.com/MaciejSulewski/iso20022-edu/pull/123); the numbers over the checkboxes on a phone were fixed in [PR #122](https://github.com/MaciejSulewski/iso20022-edu/pull/122) and confirmed on an iPhone. Open: module 1 and the Polish UI strings.
 - [ ] T-142 Review the pacs.009 content and the cover samples (after T-135) #me #stage/3
 - [ ] T-143 Review module 3, settlement (after T-136); the one that matters most #me #stage/3
 - [ ] T-144 Review module 2 (after T-137) #me #stage/3
 - [ ] T-145 Review module 4 (after T-138) #me #stage/3
 - [ ] T-146 Review modules 5 and 6 (after T-139) #me #stage/3
-- [ ] T-147 Review the Polish lessons and quizzes (after T-140) #me #stage/3
+- [ ] T-147 Review the Polish lessons and quizzes (after T-140) #me #stage/3 Module 0 is reviewed, see T-141.
 - [ ] T-148 Review the plain message titles and the payment map (after T-134) #me #stage/3
 
 ## Done
