@@ -48,14 +48,14 @@ iso20022-edu/
       flows/*.yaml              # [[ADR-017 Flows as YAML content]]
       mappings/*.yaml           # MT 103 -> pacs.008
       glossary/*.yaml           # one term per file, [[ADR-018 Glossary as YAML content]]
-      quizzes/*.yaml            # [[ADR-019 Quiz as YAML content]]
+      quizzes/*.yaml            # [[ADR-019 Quiz as YAML content]]; pl/*.yaml holds translated text only
     lib/                        # unit-tested: resolver, schema-tree, xml-tree, xml-view, tree-view, workspace, palette, messages,
                                 # flow, glossary, quiz (score), content-schemas, lessons (locale resolver with English fallback);
                                 # also course (modules and what comes next, build time only), progress (finished lessons and best quiz results in localStorage),
                                 # nav (header section of a path), lesson-tools (a lesson's tool link), reveal (DOM)
     components/                 # Preact islands: Workspace (owns selection, hash and details; ADR-014) with
                                 # AnnotatedXml, SchemaTree, ElementPanel; Palette (Ctrl+K on every page, ADR-015);
-                                # FlowPlayer; Quiz; Course (home page modules and progress); FallbackNotice.astro (pl pages with English content).
+                                # FlowPlayer; Quiz; Course (home page modules, progress, quiz results); FallbackNotice.astro (pl pages with English content).
                                 # ui/: Button, Badge (.astro), Tabs, Sheet, ThemeToggle
     i18n/ui.en.json, ui.pl.json # all UI text goes through t(key, locale); pl has every en key (t.test.ts)
     i18n/t.ts, i18n/locale.ts   # t(); Locale, LOCALE_NAMES, LOCALES, localeFromParam, pageBase (page-link prefix), switchHref
@@ -135,11 +135,12 @@ Visual and UX principles are in section 4a ([[ADR-010 UX direction]]).
 - **Full tree explorer:** a collapsible tree of the whole message, including elements the sample doesn't use. It filters by mandatory-only and searches by tag or name. It shares ElementPanel with the XML view.
 - **Flow player:** an SVG sequence diagram you step through with Next/Prev; it becomes a vertical step list on mobile.
 - **Mapping table:** MT tag ↔ MX path; each path links into the tree.
-- **Quiz:** scored in the browser, with an explanation after each answer.
+- **Quiz:** scored in the browser, with an explanation after each answer. The best result is kept in the browser and shown on the home page, with a badge from 80% right; the quiz is never locked ([[ADR-024 Quiz results in the browser]]).
 
 ## 4a. UX and visual design
 With scope cut to pacs.008, the effort goes into depth and experience. See [[ADR-010 UX direction]].
-- **Style:** clean docs-style, content first. Sans body, mono XML, one accent colour. Light and dark follow the system, with a toggle. WCAG AA contrast.
+- **Style:** clean docs-style, content first. Sans body, mono XML, one accent colour. Light and dark follow the system until the reader uses the switch. WCAG AA contrast.
+- **Header:** navigation, Search with a magnifier, a language list with a globe and plain language names (no flags), and a light/dark switch with sun and moon, in one row on a phone ([[2026-12-27-t-156-header-controls-design]]).
 - **XML colour system:** mandatory, optional, choice and repeating elements have distinct badges. A legend is always visible. Never colour alone: each state also has an icon and a label.
 - **Landing page:** what ISO 20022 is and the course in modules, each with its question, lessons and quiz. Lessons lead to one another; progress per lesson is kept in `localStorage` ([[ADR-023 Course in modules]]), and so is the best result of each quiz, shown next to its link ([[ADR-024 Quiz results in the browser]]).
 - **Workspace (desktop):** resizable split panes XML | tree | details. On mobile: one pane with tabs plus the bottom sheet. Beginner mode hides optional, unannotated branches; full mode shows everything.
@@ -149,7 +150,7 @@ With scope cut to pacs.008, the effort goes into depth and experience. See [[ADR
 - **Budget:** pages stay under about 100 KB of JS; the tree loads lazily.
 
 ## 5. Phased plan (each phase is roughly one session)
-Status: Phases 0 to 8 are done; Phase 9 is in progress (T-100). See [[Ledger]].
+Status on 2026-12-27: all agent tasks of Phases 0 to 9, Stage 2 and Stage 3 are done. The owner's reviews are open (T-141 to T-148); module 0 is reviewed. See [[Ledger]].
 0. **Repo, GitHub and working rules.**
    - **Local:** `git init` in `iso20022-edu`, `.gitignore` (node_modules, dist, `docs/.obsidian/workspace*.json`), default branch `main`.
    - **GitHub auth (you):** install the GitHub CLI and run `gh auth login` (browser OAuth; it stores the token in Windows Credential Manager, so no token is ever pasted into a chat). If you prefer a personal access token, create a **fine-grained token** limited to the single repo with Contents, Pages, Workflows and Administration (create repo) = read/write, a 90-day expiry, and a calendar reminder to rotate it. Never commit it or paste it into a session.
@@ -236,6 +237,7 @@ Initial tasks:
 ## Test and CI strategy
 - Every PR runs every gate in one CI job, `build` (lint, format, tests, ledger check, xmllint, build with check-content and `astro check`, JS size, axe, browser checks); T-026 makes it required. Locally `npm run verify` runs the same gates.
 - xmllint on samples (T-040), axe and a JS-size check (T-037) run in CI from Phase 1. Unit tests (`npm test`) cover every `lib/` module and the import, extract, diff, ledger and guard scripts.
+- The browser checks run in Chromium only. A Safari bug can pass every gate (the lesson numbers over the checkboxes, [PR #122](https://github.com/MaciejSulewski/iso20022-edu/pull/122)), so the owner tries layout and header changes on an iPhone after deployment.
 - Phase 9 is a final pass, not the first check.
 
 ## Verification

@@ -1,6 +1,6 @@
 # ISO 20022 Learning Site
 
-A static, interactive site that teaches ISO 20022 (pacs.008 first) to new bank staff. It is a personal, public project.
+A static, interactive site that teaches ISO 20022 to someone starting from zero: a course in modules, in English and Polish, with a workspace for each message. It is a personal, public project.
 
 - [[Project Plan]]: stack, data model, phases, risks, maintenance
 - [[Ledger]]: tasks for me (#me) and for agents (#agent)
