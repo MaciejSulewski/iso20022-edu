@@ -1,0 +1,63 @@
+id: exceptions
+title: "Gdy coś pójdzie nie tak: quiz"
+summary: "Osiem pytań jednokrotnego wyboru o raportach o statusie, zwrotach i prośbach o anulowanie. Wynik pojawia się po naciśnięciu jednego przycisku."
+lastReviewed:
+  date: "2026-12-27"
+  by: "Claude (AI-drafted translation, AI review in T-140; human review pending, T-147)"
+questions:
+  - id: what-accp-leaves-open
+    prompt: "TESTGB2LXXX otrzymuje pacs.002 ze statusem ACCP dla swojej płatności. Czego nadal nie wie?"
+    options:
+      - "Czy płatność przeszła kontrolę techniczną."
+      - "Której z jego płatności dotyczy raport."
+      - "Czy płatność jest rozliczona."
+    explanation: "ACCP mówi, że dwie kontrole wypadły pomyślnie: techniczna i kontrola profilu klienta. Nie mówi nic o rozrachunku. Raport wskazuje płatność, powtarzając jej referencje."
+  - id: rejection-or-return
+    prompt: "Bank otrzymał płatność i została ona rozliczona. Teraz okazuje się, że rachunek odbiorcy jest zamknięty. Jaki krok jest właściwy?"
+    options:
+      - "Zwrot, bo pieniądze już przeszły między bankami."
+      - "Odrzucenie, bo płatności nie można dokończyć."
+      - "Prośba o anulowanie, bo płatność należy cofnąć."
+    explanation: "Gdy płatność jest rozliczona, pieniądze muszą przejść z powrotem, a to jest zwrot (pacs.004). Odrzucenie mówi tylko, że bank nie wykonuje płatności. Prośba o anulowanie pochodzi od banku, który wysłał płatność."
+  - id: return-route
+    prompt: "Płatność przeszła z Banku A przez Bank B do Banku C. Bank C musi zwrócić pieniądze. Dokąd wysyła pacs.004?"
+    options:
+      - "Do płatnika, bo to jemu należą się pieniądze."
+      - "Do Banku B, czyli banku, z którego przyszła płatność."
+      - "Do Banku A, bo tam zaczęła się płatność."
+    explanation: "Zwrot trafia do poprzedniego banku w łańcuchu. Następnie Bank B zwraca pieniądze Bankowi A."
+  - id: payer-hears
+    prompt: "Zwrócone pieniądze są znów na rachunku Example Debtor Ltd. Jak firma może się o tym dowiedzieć z komunikatu?"
+    options:
+      - "Bank odbiorcy wysyła firmie pacs.002."
+      - "Jej własny bank przekazuje firmie pacs.004."
+      - "Jej własny bank wysyła firmie powiadomienie (camt.054) albo wyciąg (camt.053)."
+    explanation: "Według ISO pacs.004 nie należy używać między bankami a takimi klientami jak ta firma. O uznaniu rachunku informuje własny bank klienta, w powiadomieniu albo wyciągu."
+  - id: does-camt056-move-money
+    prompt: "TESTGB2LXXX wysyła do TESTDEFFXXX camt.056 dotyczący płatności na 1000,00 EUR. Co dzieje się z pieniędzmi za sprawą samego tego komunikatu?"
+    options:
+      - "Nic. Komunikat jest prośbą, a drugi bank musi odpowiedzieć."
+      - "TESTGB2LXXX od razu dostaje je z powrotem, bo to on wysłał płatność."
+      - "Zostają pobrane z rachunku odbiorcy i zatrzymane, aż banki się porozumieją."
+    explanation: "camt.056 to prośba. TESTDEFFXXX może odpowiedzieć „tak” albo „nie”. Po odpowiedzi „tak”, jeśli płatność była już rozliczona, pieniądze wracają w osobnym kroku."
+  - id: what-camt029-is-for
+    prompt: "TESTDEFFXXX zgodził się anulować płatność, która była już rozliczona. Wysyła camt.029. Co robi ten komunikat?"
+    options:
+      - "Przenosi pieniądze z powrotem do TESTGB2LXXX."
+      - "Informuje TESTGB2LXXX o wyniku jego prośby."
+      - "Prosi TESTGB2LXXX o ponowne wysłanie płatności."
+    explanation: "camt.029 zawiera odpowiedź. Może podać szczegóły zwrotu, ale same pieniądze wracają osobno, na przykład przez pacs.004."
+  - id: question-and-answer
+    prompt: "Bank wysłał wiele próśb o anulowanie i dla każdej otworzył sprawę. Przychodzi camt.029. Po czym bank może poznać, na którą prośbę to odpowiedź?"
+    options:
+      - "Po numerze sprawy, który jest taki sam w prośbie i w odpowiedzi."
+      - "Po kolejności, bo pierwsza odpowiedź dotyczy pierwszej prośby."
+      - "Po kodzie przyczyny, bo każda prośba ma inny."
+    explanation: "Sprawa łączy pytanie z odpowiedzią. Ta sama przyczyna, na przykład duplikat płatności, może wystąpić w wielu prośbach. Sprawa jest opcjonalna, ale tutaj bank otworzył ją dla każdej prośby."
+  - id: which-message
+    prompt: "Bank zauważa, że przez pomyłkę wysłał tę samą płatność dwa razy. Jaki komunikat wysyła do banku, który otrzymał płatność?"
+    options:
+      - "pacs.002, aby poinformować, że płatność to pomyłka."
+      - "pacs.004, aby zwrócić płatność."
+      - "camt.056, aby poprosić o anulowanie płatności."
+    explanation: "Bank, który wysłał płatność, prosi o jej cofnięcie komunikatem camt.056. W naszej historii pacs.002 i pacs.004 pochodzą od banku, który otrzymał płatność."

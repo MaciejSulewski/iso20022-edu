@@ -32,7 +32,7 @@ So far a customer paid a customer, and the banks worked for them. But a bank can
 
 Then no customer is involved. The bank is not handling the payment for someone else. It is the one paying.
 
-ISO 20022 has a separate message for this, the **pacs.009**. Its full name is FinancialInstitutionCreditTransfer. ISO says it is used to move funds "where both debtor and creditor are financial institutions". As before, read "financial institution" as a bank or a similar firm.
+ISO 20022 has a separate message for this, the **pacs.009**. Its full name is `FinancialInstitutionCreditTransfer`. ISO says it is used to move funds "where both debtor and creditor are financial institutions". As before, read "financial institution" as a bank or a similar firm.
 
 ## A loan is paid back
 

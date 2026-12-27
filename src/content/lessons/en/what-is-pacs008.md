@@ -43,7 +43,7 @@ Compare the two messages of our story:
 | -------------------- | ----------------------- | --------------------- |
 | From                 | Example Debtor Ltd      | TESTGB2LXXX           |
 | To                   | TESTGB2LXXX             | TESTDEFFXXX           |
-| Own reference        | `PAIN-2026-0001`        | `MSG-2026-0001`       |
+| Message reference    | `PAIN-2026-0001`        | `MSG-2026-0001`       |
 | Payer                | Example Debtor Ltd      | Example Debtor Ltd    |
 | Payee                | Example Creditor GmbH   | Example Creditor GmbH |
 | Amount               | EUR 1000.00             | EUR 1000.00           |

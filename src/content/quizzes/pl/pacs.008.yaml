@@ -1,0 +1,66 @@
+id: pacs.008
+title: "Czytanie komunikatu: quiz"
+summary: "Osiem pytań jednokrotnego wyboru o pacs.008: do czego służy i jak go czytać. Wynik pojawia się po naciśnięciu jednego przycisku."
+lastReviewed:
+  date: "2026-12-27"
+  by: "Claude (AI-drafted translation, AI review in T-140; human review pending, T-147)"
+questions:
+  - id: purpose
+    prompt: "Do czego służy pacs.008?"
+    options:
+      - "To polecenie płatności, które klient składa we własnym banku."
+      - "To komunikat, który bank wysyła do kolejnego banku, aby przekazać dalej polecenie przelewu klienta."
+      - "To komunikat używany tylko wewnątrz jednego banku, nigdy między bankami."
+    explanation: "Banki wysyłają pacs.008 do siebie nawzajem, aby przekazać płatność dalej. Polecenie samego klienta należy do innej rodziny komunikatów, pain."
+  - id: agents
+    prompt: "Example Debtor Ltd ma rachunek w TESTGB2LXXX i płaci na rzecz Example Creditor GmbH, która ma rachunek w TESTDEFFXXX. Który bank to debtor agent, a który creditor agent?"
+    options:
+      - "Debtor agent: TESTGB2LXXX. Creditor agent: TESTDEFFXXX."
+      - "Debtor agent: TESTDEFFXXX. Creditor agent: TESTGB2LXXX."
+      - "Debtor agent: TESTGB2LXXX. Creditor agent: inny bank, pomiędzy tymi dwoma."
+    explanation: "Debtor agent to bank płatnika, który prowadzi jego rachunek, a creditor agent to bank odbiorcy, który prowadzi rachunek odbiorcy płatności. Płaci Example Debtor Ltd, więc debtor agent to bank tej firmy."
+  - id: blocks
+    prompt: "pacs.008 ma dwa główne bloki. Które zdanie jest prawdziwe?"
+    options:
+      - "GrpHdr może się powtarzać, a CdtTrfTxInf występuje raz."
+      - "Powtarzają się i GrpHdr, i CdtTrfTxInf, po jednym na każdą płatność."
+      - "GrpHdr występuje raz, a CdtTrfTxInf może się powtarzać, jeden blok na każdą płatność."
+    explanation: "Nagłówek grupy występuje raz i zawiera to, co wspólne dla wszystkich płatności. Każda płatność ma własny blok transakcji i ten blok może się powtarzać. Drzewo pokazuje CdtTrfTxInf jako [1..n]."
+  - id: optional
+    prompt: "Obok elementu widzisz [0..1]. Czy można go pominąć?"
+    options:
+      - "Nie. Musi wystąpić dokładnie raz."
+      - "Tak. Pierwsza liczba to minimum, więc 0 oznacza, że element jest opcjonalny, a wystąpić może najwyżej raz."
+      - "Tak, ale jeśli się go użyje, może się powtarzać dowolną liczbę razy."
+      - "Nie. Minimum to druga liczba, a tutaj jest nią 1."
+    explanation: "Te dwie liczby to najmniejsza i największa liczba wystąpień elementu w jego elemencie nadrzędnym. O tym, czy można go pominąć, decyduje pierwsza. 0 oznacza element opcjonalny, a 1 po nim oznacza najwyżej jedno wystąpienie. W niektórych przypadkach elementu może i tak wymagać osobna reguła biznesowa."
+  - id: choice
+    prompt: "Co symbol ◆ mówi o OrgId i PrvtId?"
+    options:
+      - "Komunikat używa obu, jednego po drugim."
+      - "Każdy z nich może się powtarzać tyle razy, ile trzeba."
+      - "To ten sam element zapisany na dwa sposoby."
+      - "To możliwości do wyboru: komunikat używa jednej z nich, dla organizacji albo dla osoby."
+    explanation: "◆ oznacza grupę możliwości, z których używa się tylko jednej. OrgId jest dla organizacji, a PrvtId dla osoby. Przy każdym jest [1..1], bo wybrany element występuje jeden raz."
+  - id: references
+    prompt: "Płatność przechodzi przez kilka banków. Która referencja pozostaje taka sama przez całą drogę, a która jest nowa w każdym komunikacie?"
+    options:
+      - "EndToEndId pozostaje taka sama. MsgId każdy nadawca nadaje od nowa."
+      - "MsgId pozostaje taka sama. EndToEndId każdy nadawca nadaje od nowa."
+      - "Obie pozostają takie same od początku do końca."
+    explanation: "EndToEndId ustala strona, która zainicjowała płatność, a według ISO ta referencja jest przekazywana bez zmian przez cały łańcuch. MsgId nadaje nadawca każdego komunikatu, więc następny komunikat w łańcuchu dostaje nową."
+  - id: cover
+    prompt: "W komunikacie SttlmMtd ma wartość COVE. Co to znaczy?"
+    options:
+      - "Rozrachunku dokonuje bank, który otrzymuje komunikat."
+      - "Rozrachunku dokonuje bank wysyłający, który przekazuje płatność dalej."
+      - "Rozrachunek między dwoma bankami z tego komunikatu odbywa się przez osobną płatność pokrywającą."
+      - "Rozrachunek odbywa się przez system rozliczeniowy."
+    explanation: "COVE oznacza, że pieniądze dostarcza osobna płatność pokrywająca. Pozostałe trzy odpowiedzi opisują inne kody: INDA, INGA i CLRG."
+  - id: remittance
+    prompt: "Czym różnią się RmtInf/Ustrd i RmtInf/Strd?"
+    options:
+      - "Ustrd jest podzielony na nazwane elementy, a Strd to dowolny tekst."
+      - "Ustrd to dowolny tekst. Strd jest podzielony na nazwane elementy, na przykład referencję odbiorcy."
+      - "Ustrd jest wymagany, a Strd opcjonalny."
+    explanation: "Oba zawierają tytuł płatności, który mówi odbiorcy, czego dotyczy płatność. Ustrd ma postać dowolnego tekstu. Strd składa się z nazwanych elementów, na przykład referencji odbiorcy w Strd/CdtrRefInf/Ref. W schemacie oba są opcjonalne."

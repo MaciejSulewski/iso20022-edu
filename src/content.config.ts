@@ -9,6 +9,7 @@ import {
   MappingSchema,
   MessageSchema,
   QuizSchema,
+  QuizTextSchema,
   SampleSchema,
 } from "./lib/content-schemas.ts";
 
@@ -52,6 +53,11 @@ export const collections = {
   quizzes: defineCollection({
     loader: yaml("src/content/quizzes"),
     schema: QuizSchema,
+  }),
+  // Polish text of a quiz, same id as the quiz
+  quizTexts: defineCollection({
+    loader: yaml("src/content/quizzes/pl"),
+    schema: QuizTextSchema,
   }),
   changelog: defineCollection({
     loader: yaml("src/content/changelog"),

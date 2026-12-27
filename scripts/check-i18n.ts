@@ -1,8 +1,10 @@
 // Browser check for the Polish mirror: every page has a twin, the right lang, Polish links, a switch to its
-// twin; the Polish lesson and an English fallback lesson; the Polish home page. Needs a built dist.
-import { readdirSync, readFileSync } from "node:fs";
+// twin; every lesson and quiz in Polish when it has a translation, else in English with the notice; the score
+// of each translated quiz; a glossary page (still English); the Polish home page; search in Polish. Expected values come from
+// the content files. Needs a built dist.
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { parse as parseYaml } from "yaml";
-import { chromium } from "playwright";
+import { chromium, type Page } from "playwright";
 import { BASE, DIST, serveDist } from "./serve-dist.ts";
 import { throttle, verifying } from "./ui-wait.ts";
 
@@ -13,20 +15,35 @@ const ui = JSON.parse(readFileSync("src/i18n/ui.pl.json", "utf8")) as Record<
   | "nav.course"
   | "nav.messages"
   | "nav.flows"
-  | "nav.glossary",
+  | "nav.glossary"
+  | "palette.group.pages"
+  | "quiz.check"
+  | "quiz.score",
   string
 >;
 const en_ui = JSON.parse(
   readFileSync("src/i18n/ui.en.json", "utf8"),
 ) as typeof ui;
-const title = (lang: string, slug: string) =>
-  (
-    parseYaml(
-      readFileSync(`src/content/lessons/${lang}/${slug}.md`, "utf8").split(
-        /^---$/m,
-      )[1]!,
-    ) as { title: string }
-  ).title;
+type Text = { title: string; summary: string };
+type Quiz = Text & {
+  questions: {
+    id: string;
+    prompt: string;
+    options: string[];
+    answer: number;
+    explanation: string;
+  }[];
+};
+const lesson = (file: string) =>
+  parseYaml(
+    readFileSync(`src/content/lessons/${file}`, "utf8").split(/^---$/m)[1]!,
+  ) as Text;
+const quiz = (file: string) =>
+  parseYaml(readFileSync(`src/content/quizzes/${file}`, "utf8")) as Quiz;
+const idsIn = (dir: string, ext: string) =>
+  readdirSync(`src/content/${dir}`)
+    .filter((f) => f.endsWith(ext))
+    .map((f) => f.slice(0, -ext.length));
 
 // dist file -> site path: "lessons/x/index.html" -> "/iso20022-edu/lessons/x/"
 const files = (readdirSync(DIST, { recursive: true }) as string[])
@@ -125,49 +142,159 @@ try {
     await p.goto(origin + to, { waitUntil: "networkidle" });
     return p;
   };
-  const lessonState = () => ({
-    h1: document.querySelector("h1")?.textContent?.trim() ?? "",
-    h1Lang:
-      document.querySelector("h1")?.closest("[lang]")?.getAttribute("lang") ??
-      "",
-    notices: [...document.querySelectorAll("main p")].map(
-      (e) => e.textContent?.trim() ?? "",
-    ),
-  });
+  const textState = () => {
+    const langOf = (e: Element | null) =>
+      e?.closest("[lang]")?.getAttribute("lang") ?? "";
+    const h1 = document.querySelector("main h1");
+    const summary = h1?.nextElementSibling ?? null;
+    return {
+      h1: h1?.textContent?.trim() ?? "",
+      h1Lang: langOf(h1),
+      summary: summary?.textContent?.trim() ?? "",
+      summaryLang: langOf(summary),
+      paras: [...document.querySelectorAll("main p")].map(
+        (e) => e.textContent?.trim() ?? "",
+      ),
+    };
+  };
+  // the page of a lesson or quiz: Polish without the notice when translated, else English with it
+  const checkText = (p: Page, where: string, text: Text, lang: string) =>
+    settle(
+      p,
+      `${where} shows "${text.title}" and its summary in lang="${lang}", ${lang === "pl" ? "no" : "with the"} fallback notice`,
+      textState,
+      (s) =>
+        s.h1 === text.title &&
+        s.h1Lang === lang &&
+        s.summary === text.summary &&
+        s.summaryLang === lang &&
+        s.paras.includes(ui["lang.fallback"]) === (lang === "en"),
+    );
 
-  // 5. the Polish lesson
-  const plTitle = title("pl", "what-is-pacs008");
-  const a = await open(`${PL}lessons/what-is-pacs008/`);
-  await settle(
-    a,
-    `5. /pl/lessons/what-is-pacs008/ shows h1 "${plTitle}" and no fallback notice`,
-    lessonState,
-    (s) => s.h1 === plTitle && !s.notices.includes(ui["lang.fallback"]),
+  // 5. every lesson
+  const lessons = idsIn("lessons/en", ".md");
+  for (const slug of lessons) {
+    const lang = existsSync(`src/content/lessons/pl/${slug}.md`) ? "pl" : "en";
+    const p = await open(`${PL}lessons/${slug}/`);
+    const where = `5. /pl/lessons/${slug}/`;
+    await checkText(p, where, lesson(`${lang}/${slug}.md`), lang);
+    await p.context().close();
+  }
+
+  // 6. every quiz; a translated one also shows its questions and gives full marks for the right answers
+  const quizzes = idsIn("quizzes", ".yaml");
+  const plQuizzes = idsIn("quizzes/pl", ".yaml");
+  check(
+    idsIn("lessons/pl", ".md").length > 0 && plQuizzes.length > 0,
+    "5-6. there is a Polish lesson and a Polish quiz to check",
   );
+  for (const id of quizzes) {
+    const translated = plQuizzes.includes(id);
+    const english = quiz(`${id}.yaml`);
+    const text = translated ? quiz(`pl/${id}.yaml`) : english;
+    const p = await open(`${PL}quiz/${id}/`);
+    const where = `6. /pl/quiz/${id}/`;
+    await checkText(p, where, text, translated ? "pl" : "en");
+    if (translated) {
+      const want = text.questions.map((q, i) => ({
+        prompt: `${i + 1}. ${q.prompt}`,
+        options: q.options,
+      }));
+      const ready = await settle(
+        p,
+        `${where} shows the ${want.length} Polish questions with their options`,
+        () => ({
+          hydrated: !document.querySelector("astro-island[ssr]"),
+          questions: [...document.querySelectorAll("[data-quiz-question]")].map(
+            (li) => ({
+              prompt: li.querySelector("legend")?.textContent ?? "",
+              options: [...li.querySelectorAll("label")].map(
+                (l) => l.textContent ?? "",
+              ),
+            }),
+          ),
+        }),
+        (s) =>
+          s.hydrated && JSON.stringify(s.questions) === JSON.stringify(want),
+      );
+      if (ready) {
+        for (const q of english.questions)
+          await p
+            .locator(
+              `[data-quiz-question="${q.id}"] input[value="${q.answer}"]`,
+            )
+            .check();
+        await p.getByRole("button", { name: ui["quiz.check"] }).click();
+        const total = String(english.questions.length);
+        const score = ui["quiz.score"]
+          .replace("{n}", total)
+          .replace("{total}", total);
+        await settle(
+          p,
+          `${where} with every right answer says "${score}" and shows the Polish explanations`,
+          () => ({
+            status:
+              document.querySelector("[data-quiz-status]")?.textContent ?? "",
+            results: [...document.querySelectorAll("[data-quiz-result]")].map(
+              (r) =>
+                [...r.querySelectorAll("p")].map((e) => e.textContent ?? ""),
+            ),
+          }),
+          (s) =>
+            s.status === score &&
+            s.results.length === text.questions.length &&
+            s.results.every((r, i) =>
+              r.includes(text.questions[i]!.explanation),
+            ),
+        );
+      }
+    }
+    await p.context().close();
+  }
 
-  // 6. an English fallback lesson
-  const enTitle = title("en", "read-the-xml");
-  const b = await open(`${PL}lessons/read-the-xml/`);
+  // 7. a glossary page: the glossary has no translations, so the notice stays covered when the course is all Polish
+  const termId = idsIn("glossary", ".yaml")[0]!;
+  const { term } = parseYaml(
+    readFileSync(`src/content/glossary/${termId}.yaml`, "utf8"),
+  ) as { term: string };
   await settle(
-    b,
-    `6. /pl/lessons/read-the-xml/ shows the fallback notice and h1 "${enTitle}" inside lang="en"`,
-    lessonState,
+    await open(`${PL}glossary/${termId}/`),
+    `7. /pl/glossary/${termId}/ shows "${term}" in lang="en" with the fallback notice`,
+    textState,
     (s) =>
-      s.h1 === enTitle &&
+      s.h1 === term &&
       s.h1Lang === "en" &&
-      s.notices.includes(ui["lang.fallback"]),
+      s.paras.includes(ui["lang.fallback"]),
   );
 
-  // 7. the Polish home page, JS on
+  // 8. the Polish home page, JS on
   const c = await open(PL);
   await settle(
     c,
-    `7. /pl/ shows the h1 "${ui["home.title"]}"`,
+    `8. /pl/ shows the h1 "${ui["home.title"]}"`,
     () => document.querySelector("main h1")?.textContent?.trim() ?? "",
     (h) => h === ui["home.title"],
   );
 
-  // 8. the header navigation on a phone: all four links on screen, no sideways scroll
+  // 9. search on a Polish page finds the Polish lessons, each by its own title
+  await c.keyboard.press("Control+K");
+  for (const slug of idsIn("lessons/pl", ".md")) {
+    const { title } = lesson(`pl/${slug}.md`);
+    await c.getByRole("combobox").fill(title);
+    await settle(
+      c,
+      `9. /pl/: searching "${title}" lists that lesson under ${ui["palette.group.pages"]}`,
+      (name) =>
+        [...document.querySelectorAll("dialog[data-palette] [role=group]")]
+          .filter((g) => g.firstElementChild?.textContent === name)
+          .flatMap((g) => [...g.querySelectorAll("[role=option]")])
+          .map((o) => o.textContent ?? ""),
+      (rows) => rows.some((r) => r.startsWith(title)),
+      ui["palette.group.pages"],
+    );
+  }
+
+  // 10. the header navigation on a phone: all four links on screen, no sideways scroll
   for (const [home, strings] of [
     [BASE, en_ui],
     [PL, ui],
@@ -183,7 +310,7 @@ try {
     await m.goto(origin + home, { waitUntil: "networkidle" });
     await settle(
       m,
-      `8. ${home} at 375 px: the header shows ${want.join(", ")}; no sideways scroll`,
+      `10. ${home} at 375 px: the header shows ${want.join(", ")}; no sideways scroll`,
       () => ({
         wide:
           document.documentElement.scrollWidth -

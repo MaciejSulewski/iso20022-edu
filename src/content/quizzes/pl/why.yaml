@@ -1,0 +1,49 @@
+id: why
+title: "Po co jest ISO 20022: quiz"
+summary: "Sześć pytań jednokrotnego wyboru o wspólnym standardzie, rodzinach komunikatów i czytaniu ich nazw. Wynik pojawia się po naciśnięciu jednego przycisku."
+lastReviewed:
+  date: "2026-12-27"
+  by: "Claude (AI-drafted translation, AI review in T-140; human review pending, T-147)"
+questions:
+  - id: what-is-it
+    prompt: "Który opis pasuje do ISO 20022?"
+    options:
+      - "Sieć, która przenosi pieniądze z jednego banku do drugiego."
+      - "Standard ze wspólnymi elementami składowymi, z których definiuje się komunikaty finansowe."
+      - "Jeden komunikat, który każdy bank wysyła w każdym celu."
+    explanation: "ISO 20022 to standard, a nie sieć ani jeden komunikat. Komunikaty definiuje się z jego wspólnych elementów składowych."
+  - id: named-places
+    prompt: "Co zyskuje program, gdy miejscowość w adresie ma własne, nazwane miejsce?"
+    options:
+      - "Może odnaleźć nazwę miejscowości bez zgadywania, gdzie się ona zaczyna i kończy."
+      - "Nie musi już wiedzieć, co oznacza jakakolwiek inna część komunikatu."
+      - "Może sprawdzić, czy adres naprawdę istnieje."
+    explanation: "Dzięki nazwanym miejscom program od razu znajduje każdą część. W ciągu znaków musi ustalić, gdzie kończy się jedna część, a zaczyna następna."
+  - id: mx
+    prompt: "Co zwykle oznacza skrót MX?"
+    options:
+      - "Starszą rodzinę komunikatów Swift."
+      - "Komunikaty w formacie ISO 20022."
+      - "Sieć, która przenosi pieniądze między bankami."
+    explanation: "MX to nazwa używana dla komunikatów w formacie ISO 20022. Starsza rodzina to MT."
+  - id: initiation-family
+    prompt: "Example Debtor Ltd wysyła do swojego banku prośbę o zapłatę jako komunikat ISO 20022. Z której rodziny jest ten komunikat?"
+    options:
+      - "camt"
+      - "pacs"
+      - "pain"
+    explanation: "pain to inicjowanie płatności: klient zleca płatność i dowiaduje się o jej statusie. pacs służy instytucjom finansowym między sobą, a camt to zarządzanie środkami pieniężnymi."
+  - id: statement-family
+    prompt: "Bank wysyła klientowi komunikat ISO 20022 z listą tego, co zaksięgowano na rachunku. Z której rodziny jest ten komunikat?"
+    options:
+      - "camt"
+      - "pacs"
+      - "pain"
+    explanation: "Wyciągi należą do zarządzania środkami pieniężnymi, czyli camt. Komunikat z wyciągiem to camt.053."
+  - id: version-part
+    prompt: "Co mówi liczba 13 w nazwie pain.001.001.13?"
+    options:
+      - "Że to trzynasty komunikat w rodzinie."
+      - "O które wydanie definicji komunikatu chodzi."
+      - "Ile płatności zawiera komunikat."
+    explanation: "Kolejne części to obszar biznesowy, funkcja komunikatu, wariant i na końcu wersja."

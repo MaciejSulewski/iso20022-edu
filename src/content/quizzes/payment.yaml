@@ -72,7 +72,7 @@ questions:
   - id: closing-balance
     prompt: "The statement in our story opens with EUR 5000.00 and has one entry, a credit of EUR 1000.00. Why does it close with EUR 6000.00?"
     options:
-      - "Because a credit is money the company owes to the bank, so the bank lists it on top."
+      - "Because a credit is money the company owes the bank, and the statement adds up its debts."
       - "Because the credit adds EUR 1000.00 to the opening balance, and nothing else was booked."
       - "Because the bank adds pending payments to the balance in advance."
     answer: 1

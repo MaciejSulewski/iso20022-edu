@@ -42,7 +42,7 @@ The word "settled" is what sets it apart from the rejection in the last lesson:
 | Which message?              | pacs.002, status report         | pacs.004                  |
 | Does money move because of it? | No                           | Yes                       |
 
-ISO says "settled" only of the return. Using "rejection" for a payment that has not settled is how this course keeps the two apart. In everyday talk people often mix them up.
+Of the two, ISO says "settled" only of the return. Using "rejection" for a payment that has not settled is how this course keeps the two apart. In everyday talk people often mix them up.
 
 ## What the return says
 

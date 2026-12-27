@@ -1,0 +1,63 @@
+id: payment
+title: "Płatność, która się udaje: quiz"
+summary: "Osiem pytań jednokrotnego wyboru o jednej płatności, od polecenia klienta do wyciągu z rachunku. Wynik pojawia się po naciśnięciu jednego przycisku."
+lastReviewed:
+  date: "2026-12-27"
+  by: "Claude (AI-drafted translation, AI review in T-140; human review pending, T-147)"
+questions:
+  - id: what-pain001-does
+    prompt: "Firma Example Debtor Ltd właśnie wysłała do swojego banku pain.001 na 1000,00 EUR. Co jest prawdą w tej chwili?"
+    options:
+      - "Bank odbiorcy też otrzymał ten komunikat."
+      - "Bank został poproszony o zapłatę, a samo wysłanie nie zmieniło żadnego salda."
+      - "1000,00 EUR opuściło rachunek, bo komunikat przenosi pieniądze."
+    explanation: "pain.001 to prośba klienta do banku. Salda zmieniają się, gdy bank zmienia swoje księgi. Bank odbiorcy dowiaduje się o płatności później, z innego komunikatu."
+  - id: who-may-send
+    prompt: "W dużej grupie jedna firma wysyła polecenia płatności wszystkich pozostałych. Czy może użyć pain.001 do płatności z rachunku innej firmy?"
+    options:
+      - "Nie. Może go wysłać tylko firma, której rachunek jest obciążany."
+      - "Nie. pain.001 może wysłać tylko bank."
+      - "Tak, jeśli ma upoważnienie do działania w imieniu tamtej firmy."
+    explanation: "Nadawca nazywa się stroną inicjującą. Może nią być płatnik albo ktoś, kto ma upoważnienie do wysłania komunikatu w jego imieniu."
+  - id: what-goes-on
+    prompt: "TESTGB2LXXX otrzymał pain.001. Odbiorca płatności ma rachunek w TESTDEFFXXX. Co TESTGB2LXXX wysyła do TESTDEFFXXX?"
+    options:
+      - "Nowy, własny komunikat, pacs.008."
+      - "pain.001 od klienta, bez zmian."
+      - "camt.053 z płatnością jako zapisem."
+    explanation: "pain.001 nie służy do wykonania płatności między bankami. Do tego bank płatnika tworzy pacs.008. camt.053 to wyciąg, który bank wysyła klientowi."
+  - id: what-pacs008-names
+    prompt: "TESTDEFFXXX czyta pacs.008 z naszej historii. Czego może się z niego dowiedzieć?"
+    options:
+      - "Jakie jest saldo rachunku Example Debtor Ltd po płatności."
+      - "Tylko nazw dwóch banków, bo nazwy klientów zostają w banku płatnika."
+      - "Kto płaci, kto ma otrzymać płatność, które banki prowadzą ich rachunki i jaka to kwota."
+    explanation: "pacs.008 podaje płatnika i odbiorcę płatności, ich dwa banki oraz kwotę, która ma przejść między bankami. TESTDEFFXXX potrzebuje tego, żeby dodać pieniądze do właściwego rachunku. Salda płatnika w nim nie ma."
+  - id: three-banks
+    prompt: "Płatność idzie z banku płatnika przez jeden bank pośredniczący do banku odbiorcy. Każdy bank wysyła swój komunikat do następnego. Ile jest komunikatów pacs.008?"
+    options:
+      - "Jeden, który bank pośredniczący przesyła dalej bez zmian."
+      - "Dwa, po jednym na każdy etap między dwoma bankami."
+      - "Trzy, po jednym na każdy bank."
+    explanation: "Między trzema bankami z rzędu są dwa etapy. Każdy etap ma własny pacs.008, utworzony przez bank, który go wysyła. Bank odbiorcy jest ostatni, więc nie wysyła go dalej."
+  - id: same-or-new
+    prompt: "W tej płatności bank pośredniczący tworzy drugi pacs.008. Co robi z referencjami?"
+    options:
+      - "Nadaje nowy MsgId i zachowuje EndToEndId."
+      - "Zachowuje MsgId i nadaje nowy EndToEndId."
+      - "Nadaje obie od nowa, bo komunikat jest nowy."
+    explanation: "MsgId należy do jednego komunikatu, więc nowy komunikat dostaje nowy. EndToEndId należy do płatności. Ustala go strona, która zainicjowała płatność, i jest on przekazywany bez zmian."
+  - id: notice-or-statement
+    prompt: "Na koniec dnia firma chce sprawdzić, czy jej księgi i księgi banku się zgadzają, łącznie z saldem. Co jej pomoże i dlaczego?"
+    options:
+      - "Powiadomienie, camt.054, bo wymienia też zapisy oczekujące."
+      - "Powiadomienie, camt.054, bo podaje saldo po każdym zapisie."
+      - "Wyciąg, camt.053, bo podaje zaksięgowane zapisy i salda."
+    explanation: "Tylko wyciąg zawiera informacje o saldzie. camt.054 informuje o zapisach, zaksięgowanych lub oczekujących, ale nie zawiera sald."
+  - id: closing-balance
+    prompt: "Wyciąg w naszej historii zaczyna się od 5000,00 EUR i ma jeden zapis, uznanie na 1000,00 EUR. Dlaczego kończy się kwotą 6000,00 EUR?"
+    options:
+      - "Bo uznanie to pieniądze, które firma jest winna bankowi, a wyciąg sumuje jej długi."
+      - "Bo uznanie dodaje 1000,00 EUR do salda początkowego, a niczego więcej nie zaksięgowano."
+      - "Bo bank z góry dodaje do salda płatności oczekujące."
+    explanation: "Dla właściciela rachunku uznanie dodaje pieniądze: 5000,00 + 1000,00 = 6000,00. camt.053 zawiera wyłącznie zapisy zaksięgowane, więc płatności oczekujących w nim nie ma."

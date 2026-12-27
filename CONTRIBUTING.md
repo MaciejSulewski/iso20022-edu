@@ -25,6 +25,13 @@ The project plan, task ledger and decisions live in the `docs/` folder (an Obsid
 - Keep links inside a lesson relative (as `follow-the-flow.md` does): an absolute `/iso20022-edu/...` link leads a Polish reader to English (`check-i18n` fails on it).
 - Untranslated lessons show the English text with a notice, so a partial translation never breaks the build. See `docs/decisions/ADR-022 Polish locale.md`.
 
+## Adding a translated quiz
+
+- English quizzes in `src/content/quizzes/` define the set; the Polish text of a quiz goes in `src/content/quizzes/pl/` with the same file name and `id`.
+- The file holds text only: `id`, `title`, `summary`, `lastReviewed` and, for each question, `id`, `prompt`, `options` and `explanation`. The right answer, the lesson and the elements come from the English file; `check-content` rejects them here.
+- Keep the questions and the options in the English order. `check-content` compares the question ids and the number of options, but it cannot see two options that changed places, and then the wrong one counts as right.
+- Use the vocabulary table in `docs/superpowers/specs/2026-12-27-t-140-polish-course-design.md`, one Polish word for each term.
+
 ## Reporting a content error
 
 Open a GitHub issue with the "Report a content error" template: say which page and element is wrong and what the correct text should be, with a public source.
