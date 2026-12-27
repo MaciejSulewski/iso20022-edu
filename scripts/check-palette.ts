@@ -532,7 +532,9 @@ try {
   }
 
   // 16. the quiz page is found in the Pages group, and Enter opens it
-  const QUIZ = "pacs.008 quiz";
+  const QUIZ = parseYaml(
+    readFileSync("src/content/quizzes/pacs.008.yaml", "utf8"),
+  ).title as string;
   const isQuiz = (r: { group: string; text: string }) =>
     r.group === "Pages" && r.text.startsWith(QUIZ);
   const qz = await fresh(1280, 900, `${url}glossary/`);

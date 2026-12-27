@@ -1,11 +1,11 @@
 id: pacs.008
 message: pacs.008.001.14
-title: "pacs.008 quiz"
-summary: "Eight multiple-choice questions on pacs.008, scored when you press one button, with the reason behind every answer."
+title: "Reading a message: quiz"
+summary: "Eight multiple-choice questions on the pacs.008, what it is for and how to read it, scored when you press one button."
 module: reading
 lastReviewed:
-  date: "2026-12-26"
-  by: Claude (AI review, delegated by the owner, T-093)
+  date: "2026-12-27"
+  by: Claude (AI-drafted, AI review in T-139; human review pending, T-146)
 questions:
   - id: purpose
     prompt: "What is pacs.008 for?"
@@ -17,13 +17,13 @@ questions:
     explanation: "Banks send pacs.008 to each other, so a payment can be passed along. The customer's own instruction is a different message family, pain."
     lesson: what-is-pacs008
   - id: agents
-    prompt: "In a payment from Ana to Ben, which bank is the debtor agent and which is the creditor agent?"
+    prompt: "Example Debtor Ltd has its account at TESTGB2LXXX and pays Example Creditor GmbH, whose account is at TESTDEFFXXX. Which bank is the debtor agent, and which is the creditor agent?"
     options:
-      - "Debtor agent: Ana's bank. Creditor agent: Ben's bank."
-      - "Debtor agent: Ben's bank. Creditor agent: Ana's bank."
-      - "Debtor agent: Ana's bank. Creditor agent: an intermediary bank between the two."
+      - "Debtor agent: TESTGB2LXXX. Creditor agent: TESTDEFFXXX."
+      - "Debtor agent: TESTDEFFXXX. Creditor agent: TESTGB2LXXX."
+      - "Debtor agent: TESTGB2LXXX. Creditor agent: another bank between the two."
     answer: 0
-    explanation: "The debtor agent services the payer's account and the creditor agent services the payee's account. Ana pays, so her bank is the debtor agent. An intermediary agent is a different bank, placed between the two. Both agents are required in the message."
+    explanation: "The debtor agent services the payer's account and the creditor agent services the payee's account. Example Debtor Ltd pays, so its bank is the debtor agent. A bank between the two would be an intermediary agent. A pacs.008 must name both the debtor agent and the creditor agent."
     lesson: who-is-who
     elements:
       - CdtTrfTxInf/DbtrAgt
@@ -36,7 +36,7 @@ questions:
       - "GrpHdr appears once, and CdtTrfTxInf can repeat, one block per payment."
     answer: 2
     explanation: "The group header appears once and holds what is shared by every payment. Each payment gets its own transaction block, and that block can repeat. The tree shows CdtTrfTxInf as [1..n]."
-    lesson: what-is-pacs008
+    lesson: read-the-xml
     elements:
       - GrpHdr
       - CdtTrfTxInf
@@ -64,13 +64,13 @@ questions:
       - CdtTrfTxInf/Dbtr/Id/OrgId
       - CdtTrfTxInf/Dbtr/Id/PrvtId
   - id: references
-    prompt: "Which reference does the schema say stays the same from payer to payee, and which one is new in each message?"
+    prompt: "A payment passes through several banks. Which reference stays the same all the way, and which one is new in each message?"
     options:
       - "EndToEndId stays the same. MsgId is assigned afresh by each sender."
       - "MsgId stays the same. EndToEndId is assigned afresh by each sender."
       - "Both stay the same from start to end."
     answer: 0
-    explanation: "The party that started the payment sets EndToEndId, and the schema says it is passed on unchanged through the whole chain. The sender of each message assigns MsgId, so the next message in the chain gets a new one."
+    explanation: "The party that started the payment sets EndToEndId, and ISO says it is passed on unchanged through the whole chain. The sender of each message assigns MsgId, so the next message in the chain gets a new one."
     lesson: follow-the-flow
     elements:
       - CdtTrfTxInf/PmtId/EndToEndId
@@ -83,7 +83,7 @@ questions:
       - "Settlement between the two banks of that message happens through a separate cover payment."
       - "Settlement happens through a payment clearing system."
     answer: 2
-    explanation: "In the schema's code list, COVE means settlement through a separate cover payment. The other three options are the other codes: INDA, INGA and CLRG."
+    explanation: "COVE means that a separate cover payment brings the money. The other three options describe the other codes: INDA, INGA and CLRG."
     lesson: settlement-methods
     elements:
       - GrpHdr/SttlmInf/SttlmMtd
@@ -94,8 +94,8 @@ questions:
       - "Ustrd is free text. Strd is split into named elements, such as the creditor's reference."
       - "Ustrd is required, and Strd is optional."
     answer: 1
-    explanation: "Both carry remittance information, the details a payee uses to match a payment to an invoice. Ustrd holds it as free text. Strd holds it as named elements, for example the creditor's reference in Strd/CdtrRefInf/Ref. In the schema both are optional."
-    lesson: from-mt103
+    explanation: "Both carry remittance information, which tells the payee what the payment is for. Ustrd holds it as free text. Strd holds it as named elements, for example the creditor's reference in Strd/CdtrRefInf/Ref. In the schema both are optional."
+    lesson: explore-the-tree
     elements:
       - CdtTrfTxInf/RmtInf/Ustrd
       - CdtTrfTxInf/RmtInf/Strd
