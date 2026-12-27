@@ -12,7 +12,6 @@ Rules:
 
 ## Now
 (max 3 open tasks)
-- [ ] T-152 Go through the open Dependabot PRs 9, 94, 95, 96 and 97. Done when: each is merged with green gates or has a written reason to wait #agent #phase/9
 
 ## Waiting on me
 
@@ -37,6 +36,7 @@ Order: one PR per task, top to bottom ([[2026-12-26-course-design]]). T-133 merg
 - [ ] T-148 Review the plain message titles and the payment map (after T-134) #me #stage/3
 
 ## Done
+- [x] T-152 Go through the open Dependabot PRs 9, 94, 95, 96 and 97. Done when: each is merged with green gates or has a written reason to wait #agent #phase/9 ✅ 2026-12-27 [PR #116](https://github.com/MaciejSulewski/iso20022-edu/pull/116): the updates of PRs 94 to 97 applied together; PR 9 (TypeScript 7) waits, the reason is a comment on it.
 - [x] T-151 Clear the small course leftovers of [[2026-12-27]]: the Polish search check clears the field between titles, a lesson can name more than one message (camt.029 and camt.054 link their lessons), `tree.lead` says how to open a branch, `check-annotated-xml.ts` and `check-quiz.ts` use the faster axe mode. Done when: each is fixed and `verify` passes #agent #phase/9 ✅ 2026-12-27 [PR #115](https://github.com/MaciejSulewski/iso20022-edu/pull/115): the Polish search check empties the field between titles; a lesson can name further messages, so camt.029 and camt.054 link their lessons; `tree.lead` says how to open a branch; two checks use the faster axe mode.
 - [x] T-140 Polish lessons and quizzes for the whole course #agent #stage/3 ✅ 2026-12-27 [PR #113](https://github.com/MaciejSulewski/iso20022-edu/pull/113): the whole course in Polish, 19 lessons and 6 quizzes; a Polish quiz holds text only and takes its answers from the English one.
 - [x] T-139 Modules 5 and 6: revise the kept lessons for a reader who arrives through the course #agent #stage/3 ✅ 2026-12-27 [PR #112](https://github.com/MaciejSulewski/iso20022-edu/pull/112): modules 5 and 6 rewritten for a reader who comes from the course and has never seen XML; the reading quiz follows them.
