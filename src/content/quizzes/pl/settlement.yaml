@@ -1,0 +1,63 @@
+id: settlement
+title: "Jak banki się rozliczają: quiz"
+summary: "Osiem pytań jednokrotnego wyboru o tym, kiedy i gdzie pieniądze przechodzą między bankami. Wynik pojawia się po naciśnięciu jednego przycisku."
+lastReviewed:
+  date: "2026-12-27"
+  by: "Claude (AI-drafted translation, AI review in T-140; human review pending, T-147)"
+questions:
+  - id: news-or-money
+    prompt: "21 listopada TESTDEFFXXX otrzymuje pacs.008 na 1000,00 EUR. Data rozrachunku w nim to 23 listopada. Co TESTDEFFXXX ma 21 listopada?"
+    options:
+      - "1000,00 EUR, bo pieniądze przychodzą razem z komunikatem."
+      - "Zupełnie nic, bo komunikat zaczyna się liczyć dopiero 23 listopada."
+      - "Wiadomość o płatności. Pieniądze mają przejść między bankami dwa dni później."
+    explanation: "Komunikat to informacja. Pieniądze przechodzą, gdy zmieniają się salda w księgach banku, a ten komunikat mówi, że ma się to stać 23 listopada."
+  - id: whose-word
+    prompt: "TESTGB2LXXX ma pieniądze na rachunku w TESTDEFFXXX. O tym rachunku mówi ktoś, kto pracuje w TESTDEFFXXX. Które słowo pasuje?"
+    options:
+      - "Vostro, bo pieniądze należą do drugiego banku."
+      - "Nostro, bo TESTDEFFXXX prowadzi księgi."
+      - "Nostro, bo rachunek jest w TESTDEFFXXX."
+    explanation: "Nostro mówi właściciel pieniędzy, niezależnie od tego, gdzie prowadzone są księgi. TESTDEFFXXX prowadzi rachunek dla innego banku, więc z jego strony to vostro: wasz rachunek u nas."
+  - id: inda-books
+    prompt: "TESTGB2LXXX wysyła do TESTDEFFXXX pacs.008 na 1000,00 EUR z kodem INDA. Co dzieje się między tymi dwoma bankami w naszej historii?"
+    options:
+      - "TESTGB2LXXX dodaje 1000,00 EUR do rachunku, który ma u niego TESTDEFFXXX."
+      - "TESTDEFFXXX pobiera 1000,00 EUR z rachunku, który ma u niego TESTGB2LXXX."
+      - "Trzeci bank pobiera 1000,00 EUR od TESTGB2LXXX i przekazuje je TESTDEFFXXX."
+    explanation: "Przy INDA rozrachunku dokonuje bank przyjmujący zlecenie. To bank, który otrzymuje komunikat, czyli TESTDEFFXXX. W naszej historii zmniejsza on saldo rachunku, który TESTGB2LXXX ma w jego księgach."
+  - id: inga-books
+    prompt: "North Bank i South Bank mają rachunki u siebie nawzajem. North Bank wysyła do South Bank płatność z kodem INGA. Gdzie szukać zapisu tej płatności między nimi?"
+    options:
+      - "W księgach North Bank, gdzie saldo South Bank rośnie."
+      - "W księgach South Bank, gdzie saldo North Bank maleje."
+      - "W obu, bo każdy bank dokonuje połowy rozrachunku."
+    explanation: "Przy INGA rozrachunku dokonuje bank zlecający, czyli ten, który wysyła komunikat. North Bank prowadzi rachunek dla South Bank, więc może zapłacić, zwiększając jego saldo. Zapis w księgach South Bank pasowałby do INDA."
+  - id: clrg-meaning
+    prompt: "pacs.008 zawiera kod CLRG. Co mówi to bankowi, który go otrzymuje?"
+    options:
+      - "Powinien pobrać pieniądze z rachunku nadawcy we własnych księgach."
+      - "Nadawca poprosił jeden inny bank o przekazanie pieniędzy drugim komunikatem."
+      - "Pieniądze przechodzą przez system wspólny dla wielu banków."
+    explanation: "CLRG oznacza rozrachunek przez system rozliczeniowy. Pierwsza odpowiedź pasowałaby do INDA, a druga opisuje płatność pokrywającą, COVE."
+  - id: bank-as-debtor
+    prompt: "TESTGB2LXXX pożyczył pieniądze od TESTDEFFXXX i oddaje je za pomocą pacs.009. Kto jest płatnikiem (debtor), a kto odbiorcą płatności (creditor)?"
+    options:
+      - "Płatnikiem jest TESTDEFFXXX, który udzielił pożyczki, a odbiorcą TESTGB2LXXX."
+      - "Płatnikiem jest TESTGB2LXXX, a odbiorcą TESTDEFFXXX."
+      - "Nie ma ich, bo oba banki są tu tylko agentami."
+    explanation: "Płatnik jest winien pieniądze, a odbiorcy się one należą. TESTGB2LXXX spłaca własny dług, więc tutaj te dwa banki są płatnikiem i odbiorcą, a nie agentami klientów."
+  - id: which-moves
+    prompt: "Bank stosuje do płatności klienta metodę z pokryciem i wysyła pacs.008 oraz pacs.009. Który z nich prowadzi do zmiany sald, które banki obu klientów mają w trzecim banku?"
+    options:
+      - "pacs.009."
+      - "pacs.008."
+      - "Oba: pacs.008 w sprawie kwoty, a pacs.009 w sprawie opłat."
+    explanation: "pacs.008 powiadamia bank odbiorcy o płatności. pacs.009 idzie do banku, w którym oba te banki mają rachunek, i to on zmienia oba salda."
+  - id: why-third-bank
+    prompt: "Dwa banki nie mają u siebie nawzajem rachunku w walucie płatności. Dlaczego w metodzie z pokryciem pojawia się trzeci bank?"
+    options:
+      - "Bo tylko trzeci bank może czytać nazwy klientów."
+      - "Bo bank odbiorcy nie może otrzymać pacs.008 od banku płatnika."
+      - "Bo oba mają w nim rachunek, więc może on zmniejszyć jedno saldo i zwiększyć drugie."
+    explanation: "Pieniądze przechodzą między bankami przez zmianę sald w czyichś księgach. Jeśli żaden z dwóch banków nie prowadzi drugiemu odpowiedniego rachunku, zapisów może dokonać bank, który prowadzi rachunki obu. pacs.008 nadal może iść prosto do banku odbiorcy."

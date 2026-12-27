@@ -16,7 +16,7 @@ sources:
     retrieved: "2026-12-27"
 lastReviewed:
   date: "2026-12-27"
-  by: Claude (AI-drafted, AI review in T-137; human review pending, T-144)
+  by: "Claude (AI-drafted translation, AI review in T-140; human review pending, T-147)"
 ---
 
 ## Co bank płatnika robi z poleceniem?
@@ -25,13 +25,13 @@ TESTGB2LXXX ma już polecenie od Example Debtor Ltd: zapłacić 1000,00 EUR na r
 
 Nie wysyła dalej komunikatu klienta. Tworzy nowy, własny komunikat, przeznaczony do wymiany między bankami. Tym komunikatem jest **pacs.008**. Jego pełna nazwa ISO to `FIToFICustomerCreditTransfer`, gdzie „FI to FI” oznacza „od instytucji finansowej do instytucji finansowej”.
 
-W ISO 20022 płatnik to **dłużnik** (debtor), a odbiorca płatności to **wierzyciel** (creditor). Według ISO komunikat pacs.008 <span lang="en">"is used to move funds from a debtor account to a creditor"</span>, czyli służy do przeniesienia środków z rachunku dłużnika do wierzyciela. Taki jest jego cel. Sam komunikat przenosi informacje, a salda zmieniają się w księgach banków.
+W ISO 20022 płatnik to <span lang="en">**debtor**</span> (dosłownie „dłużnik”), a odbiorca płatności to <span lang="en">**creditor**</span> (dosłownie „wierzyciel”). Według ISO komunikat pacs.008 <span lang="en">"is used to move funds from a debtor account to a creditor"</span>, czyli służy do przeniesienia środków z rachunku płatnika do odbiorcy. Taki jest jego cel. Sam komunikat przenosi informacje, a salda zmieniają się w księgach banków.
 
 ## Kto go wysyła i do kogo
 
-Krótkie przypomnienie: **bank zleceniodawcy** (debtor agent) to bank płatnika, a **bank beneficjenta** (creditor agent) to bank odbiorcy płatności.
+Krótkie przypomnienie: **bank płatnika** to w ISO <span lang="en">debtor agent</span>, a **bank odbiorcy** to <span lang="en">creditor agent</span>.
 
-Według ISO komunikat jest wysyłany <span lang="en">"by the debtor agent to the creditor agent, directly or through other agents and/or a payment clearing and settlement system"</span>, czyli przez bank zleceniodawcy do banku beneficjenta, bezpośrednio albo przez innych agentów i/lub system rozliczeń i rozrachunku płatności. (Agent to bank, który obsługuje płatność dla innych). W naszej historii idzie bezpośrednio, z TESTGB2LXXX do TESTDEFFXXX. Następna lekcja pokazuje płatność z jeszcze jednym bankiem pośrodku.
+ISO opisuje drogę tego komunikatu tak: <span lang="en">"by the debtor agent to the creditor agent, directly or through other agents and/or a payment clearing and settlement system"</span>, czyli wysyła go bank płatnika do banku odbiorcy, bezpośrednio albo za pośrednictwem innych agentów i/lub systemu rozliczenia i rozrachunku płatności. (Agent to bank, który obsługuje płatność dla innych). W naszej historii idzie bezpośrednio, z TESTGB2LXXX do TESTDEFFXXX. Następna lekcja pokazuje płatność z jeszcze jednym bankiem pośrodku.
 
 Klient nie wysyła pacs.008 ani go nie otrzymuje. Ten komunikat pozostaje między bankami.
 
@@ -39,7 +39,7 @@ Klient nie wysyła pacs.008 ani go nie otrzymuje. Ten komunikat pozostaje międz
 
 Porównaj dwa komunikaty z naszej historii:
 
-| Co porównujemy         | pain.001 od klienta   | pacs.008 od banku     |
+| Dane                   | pain.001 od klienta   | pacs.008 od banku     |
 | ---------------------- | --------------------- | --------------------- |
 | Od kogo                | Example Debtor Ltd    | TESTGB2LXXX           |
 | Do kogo                | TESTGB2LXXX           | TESTDEFFXXX           |
@@ -49,20 +49,20 @@ Porównaj dwa komunikaty z naszej historii:
 | Kwota                  | 1000,00 EUR           | 1000,00 EUR           |
 | Referencja end-to-end  | `E2E-0001`            | `E2E-0001`            |
 
-Pierwsze trzy wiersze się różnią, bo to nowy komunikat, z nowym nadawcą i nowym odbiorcą. Płatnik, odbiorca płatności i referencja end-to-end są takie same, bo oba komunikaty opisują tę samą płatność. TESTGB2LXXX przepisał referencję end-to-end z polecenia i każdy kolejny bank powinien ją otrzymać dokładnie taką, jaką podała strona płatnika.
+Pierwsze trzy wiersze się różnią, bo to nowy komunikat, z nowym nadawcą i nowym adresatem. Płatnik, odbiorca płatności i referencja end-to-end są takie same, bo oba komunikaty opisują tę samą płatność. TESTGB2LXXX przepisał referencję end-to-end z polecenia i każdy kolejny bank powinien ją otrzymać dokładnie taką, jaką podała strona płatnika.
 
 Kwota w naszej historii też jest taka sama, ale nie musi tak być. pain.001 podaje kwotę, którą zlecił klient. pacs.008 podaje kwotę przenoszoną między dwoma bankami. Przewalutowanie albo opłaty mogą sprawić, że ta druga będzie inna.
 
 ## Co przenosi
 
-Mówiąc prosto, pacs.008 informuje bank, który go odbiera:
+Mówiąc prosto, pacs.008 informuje bank, który go otrzymuje:
 
 - kto płaci i kto otrzymuje płatność;
 - które banki prowadzą ich rachunki;
 - ile pieniędzy ma przejść między dwoma bankami, które wymieniają ten komunikat, i którego dnia;
 - jakie referencje ma płatność.
 
-Może też zawierać inne dane, na przykład numery rachunków i tytuł płatności (<span lang="en">remittance information</span>), czyli czego płatność dotyczy.
+Może też zawierać inne dane, na przykład numery rachunków i tytuł płatności, czyli to, czego ona dotyczy.
 
 Jeden pacs.008 może zawierać kilka płatności. Każda ma wtedy własny blok, z własnym płatnikiem, odbiorcą i kwotą. Dane dotyczące całego komunikatu, na przykład jego własna referencja, są zapisane raz, na początku.
 
@@ -75,9 +75,9 @@ Te nazwy nie są potrzebne do dalszej nauki. Przydadzą się, jeśli później z
 | `GrpHdr/MsgId`                   | Referencja, którą bank wysyłający nadaje temu komunikatowi                            |
 | `CdtTrfTxInf/PmtId/EndToEndId`   | Referencja ustalona przez stronę, która zainicjowała płatność, przekazywana bez zmian |
 | `CdtTrfTxInf/IntrBkSttlmAmt`     | Kwota przenoszona między dwoma bankami, które wymieniają ten komunikat                |
-| `CdtTrfTxInf/DbtrAgt`, `CdtrAgt` | Bank płatnika i bank odbiorcy płatności (oba wymagane)                                |
+| `CdtTrfTxInf/DbtrAgt`, `CdtrAgt` | Bank płatnika i bank odbiorcy (oba wymagane)                                |
 
-Jeśli znasz starsze komunikaty MT, dalsza lekcja, <a href="../from-mt103/" lang="en">From MT 103 to pacs.008</a>, porównuje pacs.008 z jednym z nich.
+Jeśli znasz starsze komunikaty MT, dalsza lekcja, [Od MT 103 do pacs.008](../from-mt103/), porównuje pacs.008 z jednym z nich.
 
 ## Sprawdź się
 
