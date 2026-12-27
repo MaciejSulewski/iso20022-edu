@@ -96,6 +96,8 @@ export const LessonSchema = z
     /** Position inside the module. */
     order: z.number().int().min(1),
     message: z.string().min(1).optional(),
+    /** Further messages the lesson is about; `relatedElements` resolve in `message` only. */
+    alsoMessages: z.array(z.string().min(1)).default([]),
     /** The tool the lesson sends the reader to. */
     tool: z
       .strictObject({
@@ -109,6 +111,9 @@ export const LessonSchema = z
   })
   .refine((l) => l.message || l.relatedElements.length === 0, {
     message: "relatedElements needs a message",
+  })
+  .refine((l) => l.message || l.alsoMessages.length === 0, {
+    message: "alsoMessages needs a message",
   });
 
 const FlowStep = z.strictObject({

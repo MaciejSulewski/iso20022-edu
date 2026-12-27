@@ -4,6 +4,7 @@ summary: Bank, który wysłał płatność przez pomyłkę, może poprosić drug
 module: exceptions
 order: 3
 message: camt.056.001.12
+alsoMessages: [camt.029.001.14]
 tool:
   kind: flow
   id: camt.056-cancellation

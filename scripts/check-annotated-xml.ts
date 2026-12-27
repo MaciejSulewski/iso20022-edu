@@ -67,7 +67,9 @@ async function axe(p: Page, what: string) {
       (t) => document.documentElement.classList.toggle("dark", t === "dark"),
       theme,
     );
-    const { violations } = await new AxeBuilder({ page: p }).analyze();
+    const { violations } = await new AxeBuilder({ page: p })
+      .setLegacyMode(true) // as in check-a11y.ts: no extra blank page per scan
+      .analyze();
     check(violations.length === 0, `axe ${what} (${theme})`);
     for (const v of violations)
       console.log(`  ${v.id} [${v.impact}] ${v.help}`);

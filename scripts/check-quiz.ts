@@ -280,7 +280,9 @@ try {
       (s) => verdictsOk(s, picks),
     );
     if (ready) {
-      const { violations } = await new AxeBuilder({ page: p }).analyze();
+      const { violations } = await new AxeBuilder({ page: p })
+        .setLegacyMode(true) // as in check-a11y.ts: no extra blank page per scan
+        .analyze();
       check(
         violations.length === 0,
         `axe ${width} ${scheme}, results state: ${violations.length} violation(s) ${violations

@@ -111,6 +111,19 @@ test("relatedElements without a message fails", () => {
   assert.match(r.error!.message, /relatedElements needs a message/);
 });
 
+test("alsoMessages defaults to empty, takes ids and needs a message", () => {
+  assert.deepEqual(LessonSchema.safeParse(lesson).data?.alsoMessages, []);
+  const alsoMessages = ["camt.029.001.14"];
+  assert.ok(LessonSchema.safeParse({ ...lesson, alsoMessages }).success);
+  const r = LessonSchema.safeParse({
+    ...lesson,
+    message: undefined,
+    relatedElements: [],
+    alsoMessages,
+  });
+  assert.match(r.error!.message, /alsoMessages needs a message/);
+});
+
 test("a lesson with no message and no elements passes", () => {
   const bare = { ...lesson, message: undefined, relatedElements: [] };
   assert.ok(LessonSchema.safeParse(bare).success);

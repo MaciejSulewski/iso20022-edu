@@ -227,6 +227,7 @@ const lessonFile = (name: string, module: string, order: number) => ({
     module,
     order,
     relatedElements: ["GrpHdr/MsgId"],
+    alsoMessages: [] as string[],
     sources: [
       { title: "t", url: "https://example.com", retrieved: "2026-11-22" },
     ],
@@ -300,6 +301,7 @@ for (const [field, edit] of [
   ["message", (d) => (d.message = "pacs.002.001.16")],
   ["tool", (d) => (d.tool = { kind: "message", id })],
   ["relatedElements", (d) => (d.relatedElements = [])],
+  ["alsoMessages", (d) => (d.alsoMessages = [id])],
 ] as [string, (d: ReturnType<typeof lessonFile>["data"]) => void][])
   test(`a Polish lesson must keep its twin's ${field}`, () => {
     const pl = lessonFile("a.md", "money", 1);
@@ -1173,6 +1175,18 @@ test("lesson relatedElements resolve in the lesson's message", () => {
   assert.match(
     errs(i),
     /a\.md: message "pacs.999.001.01" is not a known message id/,
+  );
+});
+
+test("a lesson's alsoMessages must be known message ids", () => {
+  const l = lessonFile("a.md", "money", 1);
+  l.data.alsoMessages = [id2];
+  const i = { ...withSecond(), lessons: [l] };
+  assert.deepEqual(checkContent(i).errors, []);
+  l.data.alsoMessages = [id2, "pacs.999.001.01"];
+  assert.match(
+    errs(i),
+    /a\.md: alsoMessages "pacs\.999\.001\.01" is not a known message id/,
   );
 });
 

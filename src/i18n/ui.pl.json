@@ -111,7 +111,7 @@
   "ws.resize.treeDetails": "Zmień proporcje drzewa schematu i szczegółów elementu",
   "ws.resize.value": "{left} {l} %, {right} {r} %",
   "tree.title": "Pełne drzewo schematu",
-  "tree.lead": "Każdy element, który może zawierać komunikat, także wiele takich, których przykład nie używa. Otwarcie gałęzi wczytuje jej zawartość. Do konkretnego elementu można linkować przez jego ścieżkę, na przykład #GrpHdr/MsgId.",
+  "tree.lead": "Każdy element, który może zawierać komunikat, także wiele takich, których przykład nie używa. Otwarcie gałęzi (znakiem ▸ lub klawiszem strzałki w prawo) wczytuje jej zawartość. Do konkretnego elementu można linkować przez jego ścieżkę, na przykład #GrpHdr/MsgId.",
   "tree.tree": "Schemat komunikatu",
   "tree.search": "Znajdź element",
   "tree.search.hint": "Według znacznika, nazwy lub ścieżki, na przykład Dbtr lub Debtor.",
