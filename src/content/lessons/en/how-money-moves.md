@@ -59,9 +59,9 @@ The first point is a message. The second is less obvious, so let us take it slow
 
 A bank can open an account at another bank. That may sound odd: a bank is the place that keeps accounts, so why would it need one somewhere else?
 
-Because each bank can write only in its own books. If TESTGB2LXXX wants money that TESTDEFFXXX can pass on to someone, that money has to be in the books of TESTDEFFXXX. So it has an account there, and TESTDEFFXXX makes payments from it on request.
+The reason is that each bank can write only in its own books. TESTGB2LXXX cannot raise the payee's balance itself. Only TESTDEFFXXX can, and it needs to get the money from TESTGB2LXXX for that. One way to arrange this is an account: TESTGB2LXXX keeps money in an account at TESTDEFFXXX, and TESTDEFFXXX makes payments from it when TESTGB2LXXX asks.
 
-At TESTDEFFXXX, TESTGB2LXXX is then a customer, much like you at your bank. It has a balance, and that balance is what TESTDEFFXXX owes it. The money has to come from somewhere, so TESTGB2LXXX normally puts it in before it pays.
+At TESTDEFFXXX, TESTGB2LXXX is then a customer, much like you at your bank. It has a balance, and that balance is what TESTDEFFXXX owes it. Normally there has to be enough money in the account before TESTDEFFXXX makes a payment from it.
 
 In our story TESTGB2LXXX has such an account. This is what our payment changes:
 
@@ -74,20 +74,20 @@ In our story TESTGB2LXXX has such an account. This is what our payment changes:
 Read it line by line:
 
 1. The payer's bank takes EUR 1000.00 off its own customer's balance.
-2. The payee's bank takes EUR 1000.00 off the balance of the payer's bank. This is the step where money gets from one bank to the other.
+2. The payee's bank takes EUR 1000.00 off the balance of the payer's bank. It now owes that bank EUR 1000.00 less, and that is how the payer's bank has paid it. In this step money gets from one bank to the other.
 3. The payee's bank adds EUR 1000.00 to the payee's balance.
 
-The last two lines are in the same books, so for TESTDEFFXXX this is like the payment inside one bank above: one customer's balance goes down, another's goes up. The only difference is that one of the customers is a bank.
+The last two lines are in the same books, so for TESTDEFFXXX this is like the payment inside one bank above: one customer's balance goes down, another's goes up. In these books, the difference is that one of the customers is a bank.
 
 Such accounts have names of their own. You will meet them in module 3.
 
 ## Through a central bank
 
-The other common way, for two banks in general, is for both to hold accounts at a third place that they both use, often the **central bank**, the public institution where the banks of a country or currency area hold accounts of their own. There the payer's bank's balance goes down and the payee's bank's balance goes up by the same amount, and each bank updates its own customer's balance.
+Two banks do not need an account at each other. Both can hold accounts at a third place that they both use, often the **central bank**, the public institution where the banks of a country or currency area hold accounts of their own. There the payer's bank's balance goes down and the payee's bank's balance goes up by the same amount, and each bank updates its own customer's balance.
 
 Here too, banks have accounts, and paying between them changes records.
 
-This shows our payment moving on its own. In practice many payments are often added together, and the banks move the combined amount.
+Both examples follow a single payment. In practice many payments are often added together, and the banks move the combined amount.
 
 ## A bank in between
 

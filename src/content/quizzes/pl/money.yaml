@@ -3,7 +3,7 @@ title: "Jak płyną pieniądze: quiz"
 summary: "Sześć pytań jednokrotnego wyboru o to, kto bierze udział w płatności i jak pieniądze trafiają z banku do banku. Wynik pojawia się po naciśnięciu jednego przycisku."
 lastReviewed:
   date: "2026-12-27"
-  by: Claude (AI-drafted translation, AI review in T-140; human review pending, T-147)
+  by: "Claude (AI-drafted translation, AI review in T-141; human review pending, T-147)"
 questions:
   - id: debtor
     prompt: "Marta płaci Jorisowi 50,00 EUR przelewem. Kto jest tu dłużnikiem (debtor)?"

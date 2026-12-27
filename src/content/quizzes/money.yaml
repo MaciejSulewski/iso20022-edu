@@ -3,8 +3,8 @@ title: "How money moves: quiz"
 summary: "Six multiple-choice questions on who takes part in a payment and how money gets from bank to bank, scored when you press one button."
 module: money
 lastReviewed:
-  date: "2026-12-26"
-  by: Claude (AI review, T-133; owner review open, T-141)
+  date: "2026-12-27"
+  by: "Claude (AI-drafted, AI review in T-141; owner review open, T-141)"
 questions:
   - id: debtor
     prompt: "Marta pays Joris EUR 50.00 by bank transfer. Who is the debtor?"

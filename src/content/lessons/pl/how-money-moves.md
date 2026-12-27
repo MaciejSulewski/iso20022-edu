@@ -53,15 +53,15 @@ W naszej historii rachunki są w różnych bankach: płatnika w TESTGB2LXXX, a o
 1. Bank odbiorcy musi się dowiedzieć o płatności: dla kogo jest i na jaką kwotę. W tym celu wysyła się mu informacje.
 2. Pieniądze muszą trafić z banku płatnika do banku odbiorcy.
 
-Pierwszy punkt to wiadomość. Drugi jest mniej oczywisty, więc omówimy go krok po kroku.
+Pierwszy punkt załatwia komunikat. Drugi wymaga wyjaśnienia, więc omówimy go krok po kroku.
 
 ## Banki też mają rachunki
 
 Bank może otworzyć rachunek w innym banku. Może to brzmieć dziwnie: to przecież bank prowadzi rachunki, więc po co mu rachunek gdzie indziej?
 
-Dlatego, że każdy bank może zapisywać tylko we własnych księgach. Jeśli TESTGB2LXXX chce mieć pieniądze, które TESTDEFFXXX może komuś przekazać, te pieniądze muszą być w księgach TESTDEFFXXX. Ma więc tam rachunek, a TESTDEFFXXX na jego zlecenie wykonuje z niego płatności.
+Powód jest taki: każdy bank może dokonywać zapisów tylko we własnych księgach. TESTGB2LXXX nie może sam zwiększyć salda odbiorcy. Może to zrobić tylko TESTDEFFXXX, a do tego musi dostać pieniądze od TESTGB2LXXX. Jednym ze sposobów jest rachunek: TESTGB2LXXX trzyma pieniądze na rachunku w TESTDEFFXXX, a TESTDEFFXXX na zlecenie TESTGB2LXXX wykonuje z niego płatności.
 
-W TESTDEFFXXX bank TESTGB2LXXX jest wtedy klientem, podobnie jak ty w swoim banku. Ma saldo, a to saldo jest kwotą, którą TESTDEFFXXX jest mu winien. Te pieniądze muszą się skądś wziąć, dlatego TESTGB2LXXX zwykle wpłaca je, zanim zacznie z nich płacić.
+W TESTDEFFXXX bank TESTGB2LXXX jest wtedy klientem, podobnie jak ty w swoim banku. Ma saldo, a to saldo jest kwotą, którą TESTDEFFXXX jest mu winien. Zwykle na rachunku musi być dość pieniędzy, zanim TESTDEFFXXX wykona z niego płatność.
 
 W naszej historii TESTGB2LXXX ma taki rachunek. Oto co zmienia nasza płatność:
 
@@ -74,20 +74,20 @@ W naszej historii TESTGB2LXXX ma taki rachunek. Oto co zmienia nasza płatność
 Wiersz po wierszu:
 
 1. Bank płatnika odejmuje 1000,00 EUR od salda własnego klienta.
-2. Bank odbiorcy odejmuje 1000,00 EUR od salda banku płatnika. W tym kroku pieniądze przechodzą z jednego banku do drugiego.
+2. Bank odbiorcy odejmuje 1000,00 EUR od salda banku płatnika. Jest mu teraz winien o 1000,00 EUR mniej i właśnie w ten sposób bank płatnika mu zapłacił. W tym kroku pieniądze przechodzą z jednego banku do drugiego.
 3. Bank odbiorcy dodaje 1000,00 EUR do salda odbiorcy.
 
-Dwa ostatnie wiersze są w tych samych księgach, więc dla TESTDEFFXXX wygląda to jak opisana wyżej płatność w jednym banku: saldo jednego klienta maleje, a drugiego rośnie. Różnica jest tylko taka, że jednym z klientów jest bank.
+Dwa ostatnie wiersze są w tych samych księgach, więc dla TESTDEFFXXX wygląda to jak opisana wyżej płatność w jednym banku: saldo jednego klienta maleje, a drugiego rośnie. W tych księgach różnica polega na tym, że jednym z klientów jest bank.
 
 Takie rachunki mają własne nazwy. Poznasz je w module 3.
 
 ## Przez bank centralny
 
-Dwa banki często postępują też inaczej: oba mają rachunki w trzecim miejscu, z którego wspólnie korzystają. Często jest to **bank centralny**, czyli instytucja publiczna, w której własne rachunki mają banki danego kraju lub obszaru walutowego. Tam saldo banku płatnika maleje, a saldo banku odbiorcy rośnie o tę samą kwotę. Każdy z banków zmienia też saldo swojego klienta.
+Dwa banki nie muszą mieć rachunków u siebie nawzajem. Oba mogą mieć rachunki w trzecim miejscu, z którego wspólnie korzystają. Często jest to **bank centralny**, czyli instytucja publiczna, w której własne rachunki mają banki danego kraju lub obszaru walutowego. Tam saldo banku płatnika maleje, a saldo banku odbiorcy rośnie o tę samą kwotę. Każdy z banków zmienia też saldo swojego klienta.
 
 Tu też banki mają rachunki, a płatność między nimi to zmiana zapisów.
 
-Pokazujemy tu naszą płatność osobno. W praktyce często sumuje się wiele płatności, a banki przekazują łączną kwotę.
+Oba przykłady pokazują jedną płatność. W praktyce często sumuje się wiele płatności, a banki przekazują łączną kwotę.
 
 ## Jeszcze jeden bank pośrodku
 
