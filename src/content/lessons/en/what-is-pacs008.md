@@ -25,13 +25,13 @@ TESTGB2LXXX now has the instruction from Example Debtor Ltd: pay EUR 1000.00 to 
 
 It does not send the customer's message on. It writes a new message of its own, made for use between banks. That message is **pacs.008**. Its full ISO name is `FIToFICustomerCreditTransfer`, where "FI to FI" means from financial institution to financial institution.
 
-ISO says it "is used to move funds from a debtor account to a creditor". That is its purpose. The message itself carries information, and the balances change in the banks' books.
+In ISO 20022 the payer is the **debtor** and the payee is the **creditor**. ISO says a pacs.008 "is used to move funds from a debtor account to a creditor". That is its purpose. The message itself carries information, and the balances change in the banks' books.
 
 ## Who sends it, and to whom
 
 A quick reminder: the **debtor agent** is the payer's bank, and the **creditor agent** is the payee's bank.
 
-ISO says the message is sent "by the debtor agent to the creditor agent, directly or through other agents and/or a payment clearing and settlement system". In our story it goes directly, from TESTGB2LXXX to TESTDEFFXXX. The next lesson shows a payment with another bank in between.
+ISO says the message is sent "by the debtor agent to the creditor agent, directly or through other agents and/or a payment clearing and settlement system". (An agent is a bank that handles a payment for others.) In our story it goes directly, from TESTGB2LXXX to TESTDEFFXXX. The next lesson shows a payment with another bank in between.
 
 A customer does not send a pacs.008, and does not receive one. It stays between the banks.
 
@@ -49,7 +49,9 @@ Compare the two messages of our story:
 | Amount               | EUR 1000.00             | EUR 1000.00           |
 | End-to-end reference | `E2E-0001`              | `E2E-0001`            |
 
-The first three lines are different, because this is a new message with a new sender and a new receiver. The other lines are the same, because it is still the same payment. TESTGB2LXXX has copied the end-to-end reference from the instruction. ISO says this reference is passed on unchanged through the whole chain.
+The first three lines are different, because this is a new message with a new sender and a new receiver. The payer, the payee and the end-to-end reference are the same, because both messages describe the same payment. TESTGB2LXXX has copied the end-to-end reference from the instruction, and every later bank should find it just as the payer's side wrote it.
+
+The amount is also the same in our story, but it does not have to be. The pain.001 gives the amount the customer ordered. The pacs.008 gives the amount that moves between the two banks. A currency exchange or charges can make the second one different.
 
 ## What it carries
 

@@ -21,17 +21,17 @@ lastReviewed:
 
 ## Co bank płatnika robi z poleceniem?
 
-TESTGB2LXXX ma już polecenie od Example Debtor Ltd: zapłacić 1000,00 EUR na rzecz Example Creditor GmbH w TESTDEFFXXX. Rachunek beneficjenta jest w innym banku, więc TESTGB2LXXX musi powiadomić ten bank o płatności.
+TESTGB2LXXX ma już polecenie od Example Debtor Ltd: zapłacić 1000,00 EUR na rzecz Example Creditor GmbH w TESTDEFFXXX. Rachunek odbiorcy jest w innym banku, więc TESTGB2LXXX musi powiadomić ten bank o płatności.
 
 Nie wysyła dalej komunikatu klienta. Tworzy nowy, własny komunikat, przeznaczony do wymiany między bankami. Tym komunikatem jest **pacs.008**. Jego pełna nazwa ISO to `FIToFICustomerCreditTransfer`, gdzie „FI to FI” oznacza „od instytucji finansowej do instytucji finansowej”.
 
-Według ISO komunikat <span lang="en">"is used to move funds from a debtor account to a creditor"</span>, czyli służy do przeniesienia środków z rachunku dłużnika do wierzyciela. Taki jest jego cel. Sam komunikat przenosi informacje, a salda zmieniają się w księgach banków.
+W ISO 20022 płatnik to **dłużnik** (debtor), a odbiorca płatności to **wierzyciel** (creditor). Według ISO komunikat pacs.008 <span lang="en">"is used to move funds from a debtor account to a creditor"</span>, czyli służy do przeniesienia środków z rachunku dłużnika do wierzyciela. Taki jest jego cel. Sam komunikat przenosi informacje, a salda zmieniają się w księgach banków.
 
 ## Kto go wysyła i do kogo
 
-Krótkie przypomnienie: **bank zleceniodawcy** (debtor agent) to bank płatnika, a **bank beneficjenta** (creditor agent) to bank odbiorcy płatności. Płatnik to w ISO 20022 **dłużnik** (debtor), a odbiorca to **wierzyciel** (creditor).
+Krótkie przypomnienie: **bank zleceniodawcy** (debtor agent) to bank płatnika, a **bank beneficjenta** (creditor agent) to bank odbiorcy płatności.
 
-Według ISO komunikat jest wysyłany <span lang="en">"by the debtor agent to the creditor agent, directly or through other agents and/or a payment clearing and settlement system"</span>, czyli przez bank zleceniodawcy do banku beneficjenta, bezpośrednio albo przez innych agentów i/lub system rozliczeń i rozrachunku płatności. W naszej historii idzie bezpośrednio, z TESTGB2LXXX do TESTDEFFXXX. Następna lekcja pokazuje płatność z jeszcze jednym bankiem pośrodku.
+Według ISO komunikat jest wysyłany <span lang="en">"by the debtor agent to the creditor agent, directly or through other agents and/or a payment clearing and settlement system"</span>, czyli przez bank zleceniodawcy do banku beneficjenta, bezpośrednio albo przez innych agentów i/lub system rozliczeń i rozrachunku płatności. (Agent to bank, który obsługuje płatność dla innych). W naszej historii idzie bezpośrednio, z TESTGB2LXXX do TESTDEFFXXX. Następna lekcja pokazuje płatność z jeszcze jednym bankiem pośrodku.
 
 Klient nie wysyła pacs.008 ani go nie otrzymuje. Ten komunikat pozostaje między bankami.
 
@@ -49,7 +49,9 @@ Porównaj dwa komunikaty z naszej historii:
 | Kwota                  | 1000,00 EUR           | 1000,00 EUR           |
 | Referencja end-to-end  | `E2E-0001`            | `E2E-0001`            |
 
-Pierwsze trzy wiersze się różnią, bo to nowy komunikat, z nowym nadawcą i nowym odbiorcą. Pozostałe są takie same, bo to wciąż ta sama płatność. TESTGB2LXXX przepisał referencję end-to-end z polecenia. Według ISO ta referencja jest przekazywana bez zmian przez cały łańcuch.
+Pierwsze trzy wiersze się różnią, bo to nowy komunikat, z nowym nadawcą i nowym odbiorcą. Płatnik, odbiorca płatności i referencja end-to-end są takie same, bo oba komunikaty opisują tę samą płatność. TESTGB2LXXX przepisał referencję end-to-end z polecenia i każdy kolejny bank powinien ją otrzymać dokładnie taką, jaką podała strona płatnika.
+
+Kwota w naszej historii też jest taka sama, ale nie musi tak być. pain.001 podaje kwotę, którą zlecił klient. pacs.008 podaje kwotę przenoszoną między dwoma bankami. Przewalutowanie albo opłaty mogą sprawić, że ta druga będzie inna.
 
 ## Co przenosi
 
@@ -66,7 +68,7 @@ Jeden pacs.008 może zawierać kilka płatności. Każda ma wtedy własny blok, 
 
 ## Dla chętnych: nazwy elementów
 
-Te nazwy nie są potrzebne, aby śledzić kurs. Przydadzą się, jeśli później zechcesz zobaczyć prawdziwy układ komunikatu. Każda część komunikatu ma krótką nazwę i jest nazywana elementem. `GrpHdr` to część na początku, a `CdtTrfTxInf` to blok jednej płatności.
+Te nazwy nie są potrzebne do dalszej nauki. Przydadzą się, jeśli później zechcesz zobaczyć prawdziwy układ komunikatu. Każda część komunikatu ma krótką nazwę i jest nazywana elementem. `GrpHdr` to część na początku, a `CdtTrfTxInf` to blok jednej płatności.
 
 | Element                          | Co mówi bankowi, który odbiera komunikat                                              |
 | -------------------------------- | ------------------------------------------------------------------------------------- |

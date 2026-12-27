@@ -25,12 +25,12 @@ lastReviewed:
 
 Its bank tells it. On 2026-11-23 TESTDEFFXXX adds EUR 1000.00 to the account of Example Creditor GmbH. The company cannot see into the bank's books, so the bank reports what it has done.
 
-There are two common kinds of report:
+This lesson shows two kinds of report:
 
 - a **notice**: "this has just happened on your account";
 - a **statement**: "this is everything we booked in this period, and this is your balance".
 
-## Three words first
+## Four words first
 
 An **entry** is one line in the records of an account. It says that an amount was added or taken away.
 
@@ -38,6 +38,8 @@ For the owner of the account:
 
 - a **credit** is an entry that adds money;
 - a **debit** is an entry that takes money away.
+
+An entry is **booked** when the bank has finished recording it in the account. Until then it is **pending**.
 
 In our story the payee gets a credit of EUR 1000.00 on its account at TESTDEFFXXX. The payer gets a debit of EUR 1000.00 on its account at TESTGB2LXXX.
 
@@ -47,7 +49,7 @@ At 14:05 UTC on 2026-11-23, TESTDEFFXXX sends Example Creditor GmbH a notice. It
 
 The message is **camt.054**. ISO's full name for it is `BankToCustomerDebitCreditNotification`. It can report one entry or several, credits and debits together. It does not say what the balance is.
 
-A camt.054 can also report an entry that is still **pending**, which means that the bank has not finished booking it. So a notice does not always mean that the money is there. The reader has to look at the status of the entry. In our story the entry is booked.
+A camt.054 can also report an entry that is still pending. So a notice does not always mean that the money is there. The reader has to look at the status of the entry. In our story the entry is booked.
 
 ## The statement: camt.053
 
@@ -59,7 +61,7 @@ Shortly after midnight, on 2026-11-24, TESTDEFFXXX sends a second message, the s
 | Credit                | EUR 1000.00 |
 | Closing balance       | EUR 6000.00 |
 
-The lines fit together: 5000.00 + 1000.00 = 6000.00. That lets the company check that no entry is missing. (The EUR 200.00 you saw for this account in the first module was only an illustration.)
+The lines fit together: 5000.00 + 1000.00 = 6000.00. If they did not fit, the company would know that something is missing or wrong. (Other lessons show other balances for this account, such as EUR 200.00. Those are only illustrations.)
 
 The message is **camt.053**, `BankToCustomerStatement`. It contains booked entries only, and it always comes with balance information.
 
@@ -75,7 +77,7 @@ A company that wants to know quickly about money coming in looks at a notice. A 
 
 ## Which payment was it?
 
-Example Creditor GmbH may receive many payments of EUR 1000.00. In our story both reports carry the reference `E2E-0001`. Example Debtor Ltd set it in its instruction, the banks passed it on, and now it has reached the other end. If the payer has told the payee this reference, the payee can see at once which payment has arrived.
+Example Creditor GmbH may receive many payments of EUR 1000.00. In our story both reports carry the reference `E2E-0001`. Example Debtor Ltd set it in its instruction, the banks passed it on, and now it has reached the other end. If the payer has told the payee this reference, the payee can see at once which payment has arrived. A report can also leave the reference out, because it is optional in both messages.
 
 ## What a bank has to send
 

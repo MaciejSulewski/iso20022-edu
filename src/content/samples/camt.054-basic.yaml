@@ -9,6 +9,8 @@ scenario: >-
   DE89370400440532013000). This notification reports that one credit as an
   entry, with no balances. The entry is the same as in the camt.053-basic
   statement and copies the instruction id, end-to-end id and UETR of the
-  payment. Like the pacs.002, pacs.004, camt.056 and camt.029 samples, and the
-  camt.053 statement of the same account, this is one alternative follow-up to
-  pacs.008-basic, not a step in a single story. All parties are fictional.
+  payment.
+  It reports the same credit as the camt.053-basic statement. A bank can
+  send one of them or both, and the two samples can be read one after the
+  other. The pacs.002, pacs.004, camt.056 and camt.029 samples are separate
+  follow-ups to pacs.008-basic. All parties are fictional.

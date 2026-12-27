@@ -52,8 +52,8 @@ There is also another way to use pacs.008 when the two banks have no account wit
 
 ISO has two names for the banks at the two ends of one step:
 
-- The **instructing agent** asks the next bank to carry out the payment.
-- The **instructed agent** is the bank that is asked.
+- The **instructing agent** asks the next bank to carry out the payment. ISO's definition: "Agent that instructs the next party in the chain to carry out the (set of) instruction(s)."
+- The **instructed agent** is the bank that is asked. ISO's definition: "Agent that is instructed by the previous party in the chain to carry out the (set of) instruction(s)."
 
 These roles belong to one message, not to the whole payment:
 
@@ -68,7 +68,15 @@ The other roles do not change. In both messages the debtor is Sample Importer Lt
 
 ## Which reference is which?
 
-A payment that crosses several banks needs a reference that everybody can use. Each message also needs one of its own. So a pacs.008 has room for both kinds:
+A payment that crosses several banks needs a reference that everybody can use. Each message also needs one of its own. So a pacs.008 has room for both kinds.
+
+**`MsgId`** is the reference of one message. The bank that sends the message sets it, for the bank that receives it. The second message is a new message, so TESTUS33XXX gives it a new `MsgId`.
+
+**`EndToEndId`** is the end-to-end reference you know from the customer's instruction. The party that started the payment sets it. In ISO's words, it "is passed on, unchanged, throughout the entire end-to-end chain".
+
+**`UETR`** stands for unique end-to-end transaction reference. It is a long code that is made to be unique, so that it points to this one payment and no other. ISO describes it as "an end-to-end reference of a payment transaction". We read that as: it too stays the same. A pacs.008 can leave it out.
+
+In our two messages it looks like this:
 
 | Reference    | First pacs.008               | Second pacs.008 |
 | ------------ | ---------------------------- | --------------- |
@@ -76,13 +84,7 @@ A payment that crosses several banks needs a reference that everybody can use. E
 | `EndToEndId` | `E2E-INV-0457`               | The same        |
 | `UETR`       | A code beginning `3f1d7c52`  | The same        |
 
-**`MsgId`** is the reference of one message. The bank that sends the message sets it, for the bank that receives it. The second message is a new message, so TESTUS33XXX gives it a new `MsgId`.
-
-**`EndToEndId`** is the end-to-end reference you know from the customer's instruction. The party that started the payment sets it. ISO says it is passed on, unchanged, through the whole chain.
-
-**`UETR`** is a long code that is made to be unique, so that it points to this one payment and no other. ISO describes it as "an end-to-end reference of a payment transaction". We read that as: it too stays the same. A pacs.008 can leave it out.
-
-Suppose Sample Supplier GmbH asks where its money is. The `MsgId` of the first message does not help TESTDEFFXXX, because TESTDEFFXXX never received that message. The end-to-end reference does help, because it is in both.
+Suppose Sample Supplier GmbH asks where its money is. The `MsgId` of the first message does not help TESTDEFFXXX, because TESTDEFFXXX never received that message. The end-to-end reference is in both messages. So once TESTDEFFXXX has received the second message, it can find the payment by that reference. Before that, it knows nothing about the payment.
 
 ## And the money?
 

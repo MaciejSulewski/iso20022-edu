@@ -50,7 +50,7 @@ ISO says the message "is used to request movement of funds from the debtor accou
 
 ## Who sends it?
 
-ISO calls the sender the **initiating party**. There are two cases:
+ISO calls the sender the **initiating party**. Its definition is: "Party that initiates the payment." There are two cases:
 
 - The debtor sends the message itself. This is our story: Example Debtor Ltd is both the debtor and the initiating party.
 - Someone else sends it for the debtor and has the authority to do so. For example, one company in a large group may send the payments of all the others.
