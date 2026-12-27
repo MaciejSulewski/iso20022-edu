@@ -36,6 +36,7 @@ Order: one PR per task, top to bottom ([[2026-12-26-course-design]]). T-133 merg
 - [ ] T-148 Review the plain message titles and the payment map (after T-134) #me #stage/3
 
 ## Done
+- [x] T-155 Show the best quiz result on the home page, with a badge from 80% right ([[ADR-024 Quiz results in the browser]]). Done when: a finished quiz shows its best result next to its link in both languages, kept in the browser, and `verify` passes #agent #stage/3 ✅ 2026-12-27 [PR #124](https://github.com/MaciejSulewski/iso20022-edu/pull/124): the best result stands next to each quiz link, with a badge from 80%; the owner decided against a lock.
 - [x] T-154 Go through the new Dependabot PRs 95 (astro 7.5.3) and 97 (@astrojs/sitemap 3.7.8). Done when: each is merged with green gates or has a written reason to wait, and the audit section in [[maintenance]] still matches `npm audit` #agent #phase/9 ✅ 2026-12-27 [PR #120](https://github.com/MaciejSulewski/iso20022-edu/pull/120): both applied together, built pages unchanged; the audit section still holds.
 - [x] T-153 Clear the `npm audit` findings (11 on 2026-12-27, one critical in `cross-spawn`): apply the non-breaking fixes and write down why each remaining one waits. Done when: `npm audit` reports only findings with a written reason and `verify` passes #agent #phase/9 ✅ 2026-12-27 [PR #118](https://github.com/MaciejSulewski/iso20022-edu/pull/118): `cross-spawn` and `minimatch` updated (11 findings to 9, none critical); the rest wait, reasons in [[maintenance]].
 - [x] T-152 Go through the open Dependabot PRs 9, 94, 95, 96 and 97. Done when: each is merged with green gates or has a written reason to wait #agent #phase/9 ✅ 2026-12-27 [PR #116](https://github.com/MaciejSulewski/iso20022-edu/pull/116): the updates of PRs 94 to 97 applied together; PR 9 (TypeScript 7) waits, the reason is a comment on it.
@@ -157,3 +158,4 @@ Order: one PR per task, top to bottom ([[2026-12-26-course-design]]). T-133 merg
 - [[ADR-021 Changelog as YAML content]]
 - [[ADR-022 Polish locale]]
 - [[ADR-023 Course in modules]]
+- [[ADR-024 Quiz results in the browser]]

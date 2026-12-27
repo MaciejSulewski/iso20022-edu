@@ -12,9 +12,10 @@ export const getStaticPaths = () =>
 
 const locale = localeFromParam(Astro.params.lang);
 const pages = pageBase(locale);
+const quizzes = await getCollection("quizzes");
 const course = buildCourse(
   resolveLessons(await getCollection("lessons"), locale),
-  await getCollection("quizzes"),
+  quizzes,
 );
 const text = (id: string, part: "title" | "question") =>
   t(`course.${id}.${part}` as UiKey, locale);
@@ -32,7 +33,13 @@ const view: CourseView = course.map((m) => ({
     href: `${pages}lessons/${l.slug}/`,
     lang: l.fallback && locale !== "en" ? "en" : undefined,
   })),
-  quizHref: m.quiz ? `${pages}quiz/${m.quiz}/` : undefined,
+  quiz: m.quiz
+    ? {
+        id: m.quiz,
+        href: `${pages}quiz/${m.quiz}/`,
+        total: quizzes.find((q) => q.id === m.quiz)!.data.questions.length,
+      }
+    : undefined,
 }));
 const labels = {
   start: t("course.start", locale),
@@ -43,6 +50,8 @@ const labels = {
   storage: t("course.storage", locale),
   mark: t("course.mark", locale),
   quiz: t("course.quiz", locale),
+  quizPassed: t("course.quizPassed", locale),
+  quizBest: t("course.quizBest", locale),
 };
 ---
 

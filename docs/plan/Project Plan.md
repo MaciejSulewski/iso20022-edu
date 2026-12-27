@@ -11,7 +11,7 @@ Decisions made:
 - **GitHub Pages** hosting.
 - **Licences:** code MIT, own content CC BY 4.0, disclaimer "educational, not affiliated with ISO/Swift".
 - **Reviewer:** the user does the subject-matter review; Claude merges its own PRs under the rule in [[ADR-020 Delegated merging and session loop]].
-- Every decision has an ADR in `decisions/` (ADR-001 to ADR-023), listed in [[Ledger]] under Decisions.
+- Every decision has an ADR in `decisions/` (ADR-001 to ADR-024), listed in [[Ledger]] under Decisions.
 
 Repo: `MaciejSulewski/iso20022-edu` on GitHub (Phase 0 is done). Plans and docs are managed in **Obsidian**, with `iso20022-edu/docs/` as the vault.
 
@@ -51,7 +51,7 @@ iso20022-edu/
       quizzes/*.yaml            # [[ADR-019 Quiz as YAML content]]
     lib/                        # unit-tested: resolver, schema-tree, xml-tree, xml-view, tree-view, workspace, palette, messages,
                                 # flow, glossary, quiz (score), content-schemas, lessons (locale resolver with English fallback);
-                                # also course (modules and what comes next, build time only), progress (finished lessons in localStorage),
+                                # also course (modules and what comes next, build time only), progress (finished lessons and best quiz results in localStorage),
                                 # nav (header section of a path), lesson-tools (a lesson's tool link), reveal (DOM)
     components/                 # Preact islands: Workspace (owns selection, hash and details; ADR-014) with
                                 # AnnotatedXml, SchemaTree, ElementPanel; Palette (Ctrl+K on every page, ADR-015);
@@ -141,7 +141,7 @@ Visual and UX principles are in section 4a ([[ADR-010 UX direction]]).
 With scope cut to pacs.008, the effort goes into depth and experience. See [[ADR-010 UX direction]].
 - **Style:** clean docs-style, content first. Sans body, mono XML, one accent colour. Light and dark follow the system, with a toggle. WCAG AA contrast.
 - **XML colour system:** mandatory, optional, choice and repeating elements have distinct badges. A legend is always visible. Never colour alone: each state also has an icon and a label.
-- **Landing page:** what ISO 20022 is and the course in modules, each with its question, lessons and quiz. Lessons lead to one another; progress per lesson is kept in `localStorage` ([[ADR-023 Course in modules]]).
+- **Landing page:** what ISO 20022 is and the course in modules, each with its question, lessons and quiz. Lessons lead to one another; progress per lesson is kept in `localStorage` ([[ADR-023 Course in modules]]), and so is the best result of each quiz, shown next to its link ([[ADR-024 Quiz results in the browser]]).
 - **Workspace (desktop):** resizable split panes XML | tree | details. On mobile: one pane with tabs plus the bottom sheet. Beginner mode hides optional, unannotated branches; full mode shows everything.
 - **Hover previews:** desktop hover (mobile tap) shows name, mandatory badge and a one-line explanation. A click opens the full ElementPanel. Deep links stay.
 - **Ctrl+K palette:** jump to elements (tag or ISO name), glossary terms and lessons. Keyboard first.

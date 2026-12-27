@@ -87,6 +87,7 @@ const labels = {
     <div class="mt-8">
       <Quiz
         client:load
+        id={quiz.id}
         questions={questions}
         labels={labels}
         elementBase={message ? `${pages}messages/${message}/` : ""}
