@@ -28,7 +28,6 @@ Order: T-112 first, then one message per task with the `add-message` skill (each
 ### Stage 3: course for beginners
 Order: one PR per task, top to bottom ([[2026-12-26-course-design]]). T-133 merges right after T-132.
 - [ ] T-140 Polish lessons and quizzes for the whole course #agent #stage/3
-- [ ] T-150 Run the independent gates of `npm run verify` side by side (one build, then the `check:ui` scripts a few at a time, then `check:a11y`), same coverage. Done when: `verify` still runs every gate, prints each exit code, fails when one fails, and is clearly faster; `check:a11y` can scan named pages only, for use while building #agent #phase/9
 - [ ] T-141 Review modules 0 and 1 and the new Polish UI strings (after T-133) #me #stage/3
 - [ ] T-142 Review the pacs.009 content and the cover samples (after T-135) #me #stage/3
 - [ ] T-143 Review module 3, settlement (after T-136); the one that matters most #me #stage/3
@@ -39,6 +38,7 @@ Order: one PR per task, top to bottom ([[2026-12-26-course-design]]). T-133 merg
 - [ ] T-148 Review the plain message titles and the payment map (after T-134) #me #stage/3
 
 ## Done
+- [x] T-150 Run the independent gates of `npm run verify` side by side (one build, then the `check:ui` scripts a few at a time, then `check:a11y`), same coverage. Done when: `verify` still runs every gate, prints each exit code, fails when one fails, and is clearly faster; `check:a11y` can scan named pages only, for use while building #agent #phase/9 ✅ 2026-12-27 [PR #111](https://github.com/MaciejSulewski/iso20022-edu/pull/111): `verify` runs independent gates side by side and takes about 8.5 minutes instead of 14; `check:a11y` can scan named pages.
 - [x] T-138 Module 4 (when something goes wrong): pacs.002, pacs.004, camt.056 with camt.029, quiz #agent #stage/3 ✅ 2026-12-27 [PR #110](https://github.com/MaciejSulewski/iso20022-edu/pull/110): module 4, When something goes wrong: lessons on payment status, returns and cancellation, and a quiz.
 - [x] T-137 Module 2 (a payment that works): pain.001 and account reporting lessons, the two kept lessons revised, quiz #agent #stage/3 ✅ 2026-12-27 [PR #109](https://github.com/MaciejSulewski/iso20022-edu/pull/109): module 2, A payment that works: lessons on pain.001 and account reporting, the two kept lessons revised, and a quiz.
 - [x] T-136 Module 3 (how banks settle): nostro, vostro and loro, `INDA`/`INGA`/`CLRG`/`COVE`, pacs.009, cover payments; quiz and glossary terms. Needs T-135 and a public source for the account terms #agent #stage/3 ✅ 2026-12-27 [PR #107](https://github.com/MaciejSulewski/iso20022-edu/pull/107): module 3, How banks settle: five lessons, a quiz and seven glossary terms; a glossary term can rest on public sources instead of a message.
