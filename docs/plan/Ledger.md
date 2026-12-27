@@ -16,14 +16,6 @@ Rules:
 ## Waiting on me
 
 ## Next
-### Phase 5: pacs.008 depth
-### Phase 6: flow
-### Phase 7: mapping
-### Phase 8: glossary and quiz
-### Phase 9: hardening
-### Stage 2: more messages
-Order: T-112 first, then one message per task with the `add-message` skill (each with a `#me` review task), then the multi-message flows. pacs.002.001.16 and pacs.004.001.15 XSDs are already in `schemas/`.
-
 ### Stage 3: course for beginners
 Order: one PR per task, top to bottom ([[2026-12-26-course-design]]). T-133 merges right after T-132.
 - [ ] T-141 Review modules 0 and 1 and the new Polish UI strings (after T-133) #me #stage/3 Module 0 is reviewed (both lessons and the quiz, English and Polish): lesson `who-is-who` had no findings; lesson `how-money-moves` and quiz `money` were changed in [PR #123](https://github.com/MaciejSulewski/iso20022-edu/pull/123); the numbers over the checkboxes on a phone were fixed in [PR #122](https://github.com/MaciejSulewski/iso20022-edu/pull/122) and confirmed on an iPhone. Open: the new section "Banks have accounts too" in `how-money-moves`, module 1 and the Polish UI strings (now also the quiz result and the header controls, T-155 and T-156).
